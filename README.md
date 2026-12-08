@@ -4,6 +4,10 @@ My personal website: who I am, the work I've done, and how to reach me. It will 
 
 > **Status:** I'm still building it. For now this page is what you'll see at the domain. The full site comes next.
 
+**Stack:** Next.js · TypeScript · Tailwind CSS
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat&logo=githubpages&logoColor=white)
+
 ## What will be on it
 
 1. **About:** a short intro. I'm a full-stack, AI and DevOps engineer in Mogadishu.
@@ -13,7 +17,7 @@ My personal website: who I am, the work I've done, and how to reach me. It will 
 5. **Education:** BSc in Computer Science (SNU) and the Dugsiiye Full-Stack & AI programme.
 6. **Contact:** email, LinkedIn, GitHub, and my CV to download.
 
-## How I'm building it
+## Stack
 
 | Part | Choice |
 |---|---|
