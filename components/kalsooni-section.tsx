@@ -1,8 +1,7 @@
 // Kalsooni: what the ERP is, where it stands, and what it's being built with.
 import { Building2, Globe } from "lucide-react";
-import { SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+import { type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
 import { CHIP_CLASS } from "./class-names";
 import { FactList } from "./fact-list";
@@ -12,7 +11,8 @@ import { Sentences } from "./sentences";
 import { StatusBadge } from "./status-badge";
 import { findCardTone } from "./tones";
 
-export function KalsooniSection() {
+export function KalsooniSection({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
   const { kalsooni } = profile;
   const { website } = kalsooni;
 
@@ -40,7 +40,7 @@ export function KalsooniSection() {
   ];
 
   return (
-    <PageSection id={SectionId.kalsooni}>
+    <PageSection id={SectionId.kalsooni} locale={locale}>
       <SectionCard
         id={toCardId(SectionId.kalsooni, 0)}
         title={kalsooni.company}

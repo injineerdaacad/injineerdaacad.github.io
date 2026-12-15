@@ -1,8 +1,8 @@
 // Where I've worked, newest first, with the products I built at Taskplete in a table.
 import { BriefcaseBusiness, type LucideIcon, Rocket, School } from "lucide-react";
-import { JobKind, SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+import { JobKind, type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
+import type { Messages } from "@/content/messages-en";
 import type { HighlightInput, JobInput } from "@/content/schema";
 import { CardTable, SectionCard, ToneTile } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
@@ -16,11 +16,6 @@ const JOB_ICONS: Record<JobKind, LucideIcon> = {
   [JobKind.intern]: School,
 };
 
-const HIGHLIGHT_COLUMNS = [
-  { key: "area", label: messages.experience.areaColumn, className: "w-1/3" },
-  { key: "work", label: messages.experience.workColumn },
-];
-
 function JobMeta({ job }: { readonly job: JobInput }) {
   return (
     <div className="flex flex-col text-sm">
@@ -30,9 +25,20 @@ function JobMeta({ job }: { readonly job: JobInput }) {
   );
 }
 
-function HighlightTable({ highlights }: { readonly highlights: readonly HighlightInput[] }) {
+function HighlightTable({
+  highlights,
+  words,
+}: {
+  readonly highlights: readonly HighlightInput[];
+  readonly words: Messages["experience"];
+}) {
+  const columns = [
+    { key: "area", label: words.areaColumn, className: "w-1/3" },
+    { key: "work", label: words.workColumn },
+  ];
+
   return (
-    <CardTable columns={HIGHLIGHT_COLUMNS} label={messages.experience.tableLabel}>
+    <CardTable columns={columns} label={words.tableLabel}>
       {highlights.map((highlight, index) => (
         <tr key={highlight.name} className="group/row">
           <td>
@@ -55,11 +61,12 @@ function HighlightTable({ highlights }: { readonly highlights: readonly Highligh
   );
 }
 
-export function ExperienceSection() {
+export function ExperienceSection({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.experience);
 
   return (
-    <PageSection id={SectionId.experience}>
+    <PageSection id={SectionId.experience} locale={locale}>
       <ol className="flex flex-col gap-4">
         {profile.experience.map((job, index) => (
           <li key={job.company}>
@@ -75,7 +82,9 @@ export function ExperienceSection() {
                 <Sentences>{job.summary}</Sentences>
               </p>
 
-              {job.highlights.length === 0 ? null : <HighlightTable highlights={job.highlights} />}
+              {job.highlights.length === 0 ? null : (
+                <HighlightTable highlights={job.highlights} words={messages.experience} />
+              )}
             </SectionCard>
           </li>
         ))}

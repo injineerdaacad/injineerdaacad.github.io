@@ -1,8 +1,7 @@
 // The introduction: who I am, my photo, what I build, and where to go from here.
 import { ArrowDown, Mail } from "lucide-react";
-import { MAILTO_SCHEME, SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+import { type Locale, MAILTO_SCHEME, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { CONTAINER_CLASS } from "./class-names";
 import { FactList } from "./fact-list";
 import { LinkButton } from "./link-button";
@@ -11,7 +10,8 @@ import { ProfilePhoto } from "./profile-photo";
 import { Sentences } from "./sentences";
 import { findChartTone } from "./tones";
 
-export function AboutSection() {
+export function AboutSection({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
   const { person, intro, now, openTo } = profile;
   const titleId = toTitleId(SectionId.about);
 
@@ -71,7 +71,7 @@ export function AboutSection() {
           </LinkButton>
 
           <LinkButton
-            href={toSectionHref(SectionId.projects)}
+            href={toSectionHref(locale, SectionId.projects)}
             icon={ArrowDown}
             tone={findChartTone(1)}
           >
@@ -81,7 +81,7 @@ export function AboutSection() {
       </div>
 
       <div className="flex min-w-0 flex-col gap-4">
-        <ProfilePhoto />
+        <ProfilePhoto alt={person.name} />
         <FactList facts={facts} isFramed />
       </div>
     </section>

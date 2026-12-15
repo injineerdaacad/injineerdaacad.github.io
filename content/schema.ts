@@ -39,7 +39,6 @@ export const personSchema = z.object({
   name: textSchema,
   alias: textSchema,
   knownAs: textSchema,
-  alternateNames: z.array(textSchema).min(1),
   role: textSchema,
   city: textSchema,
   country: textSchema,
@@ -139,6 +138,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export const profileSchema = z.object({
   person: personSchema,
+  pageTitle: textSchema,
   summary: textSchema,
   intro: z.array(textSchema).min(1),
   now: z.array(textSchema).min(1),
@@ -150,7 +150,6 @@ export const profileSchema = z.object({
   education: z.array(studySchema).min(1),
   awards: z.array(awardSchema).min(1),
   contacts: z.array(contactSchema).min(1),
-  sameAs: z.array(httpsUrlSchema),
   siteSource: httpsUrlSchema,
 });
 export type ProfileInput = z.infer<typeof profileSchema>;

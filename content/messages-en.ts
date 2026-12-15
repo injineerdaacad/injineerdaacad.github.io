@@ -1,9 +1,10 @@
-// Every word the site's screens show that isn't part of the profile itself.
+// Every word the English page shows that isn't part of the profile itself.
 import { SectionId } from "./constants";
 
-export const messages = {
+export const messagesEn = {
   skipToContent: "Skip to the content",
   sectionsLabel: "Sections",
+  languageSwitch: { label: "Language", target: "Soomaali" },
   sections: {
     [SectionId.about]: { title: "About", description: "" },
     [SectionId.kalsooni]: {
@@ -75,4 +76,6 @@ export const messages = {
     dark: "Dark",
     system: "System",
   },
-} as const;
+};
+
+export type Messages = typeof messagesEn;

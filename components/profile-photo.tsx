@@ -5,16 +5,15 @@ import {
   PROFILE_PHOTO_WEBP_PATH,
   PROFILE_PHOTO_WIDTH,
 } from "@/content/constants";
-import { profile } from "@/content/profile";
 
-export function ProfilePhoto() {
+export function ProfilePhoto({ alt }: { readonly alt: string }) {
   return (
     <figure className="mx-auto w-full max-w-60 rounded-lg border border-border border-s-4 border-s-primary bg-surface p-2 md:max-w-none">
       <picture>
         <source srcSet={PROFILE_PHOTO_WEBP_PATH} type="image/webp" />
         <img
           src={PROFILE_PHOTO_PATH}
-          alt={profile.person.name}
+          alt={alt}
           width={PROFILE_PHOTO_WIDTH}
           height={PROFILE_PHOTO_HEIGHT}
           fetchPriority="high"

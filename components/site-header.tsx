@@ -1,13 +1,15 @@
-// The top bar in the brand colour: my name, the menu of sections and the theme switch.
-import { CONTENT_ID, HOME_PATH, SECTION_ORDER } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+// The top bar in the brand colour: my name, the menu of sections, the language and theme switches.
+import { CONTENT_ID, LOCALE_PATHS, type Locale, SECTION_ORDER } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { buildClasses, CONTAINER_CLASS, FOCUS_RING, SEGMENT_CLASS } from "./class-names";
+import { LanguageSwitch } from "./language-switch";
 import { SECTION_ICONS, toSectionHref } from "./page-section";
 import { ThemeSwitch } from "./theme-switch";
 import { findChartTone } from "./tones";
 
-export function SiteHeader() {
+export function SiteHeader({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
+
   return (
     <header className="on-brand z-10 md:sticky md:top-0">
       <div className={`${CONTAINER_CLASS} flex flex-col gap-2 py-3`}>
@@ -23,7 +25,7 @@ export function SiteHeader() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a
-            href={HOME_PATH}
+            href={LOCALE_PATHS[locale]}
             className={buildClasses("flex min-w-0 flex-col rounded-sm", FOCUS_RING)}
           >
             <span className="font-display text-lg leading-tight font-bold break-words">
@@ -32,7 +34,10 @@ export function SiteHeader() {
             <span className="text-sm font-semibold">{profile.person.alias}</span>
           </a>
 
-          <ThemeSwitch />
+          <div className="flex flex-wrap items-center gap-2">
+            <LanguageSwitch locale={locale} />
+            <ThemeSwitch labels={messages.theme} />
+          </div>
         </div>
 
         <nav
@@ -46,7 +51,7 @@ export function SiteHeader() {
               return (
                 <li key={id}>
                   <a
-                    href={toSectionHref(id)}
+                    href={toSectionHref(locale, id)}
                     className={buildClasses(SEGMENT_CLASS, findChartTone(index).toneClass)}
                   >
                     <Icon aria-hidden="true" />

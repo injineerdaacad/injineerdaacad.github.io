@@ -4,7 +4,6 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import { ThemeMode } from "@/content/constants";
-import { messages } from "@/content/messages";
 import { buildClasses, SEGMENT_CLASS, SEGMENTED_CLASS } from "./class-names";
 import { syncThemeMode, THEME_COOKIE, THEME_COOKIE_MAX_AGE_SECONDS } from "./theme";
 import { findChartTone } from "./tones";
@@ -31,12 +30,15 @@ function useThemeMode() {
   return { mode, updateThemeMode };
 }
 
-export function ThemeSwitch({ className }: { readonly className?: string }) {
+export type ThemeLabels = { readonly label: string } & Record<ThemeMode, string>;
+
+// Labels come in as a prop, so the browser bundle carries one language's words, not every page's.
+export function ThemeSwitch({ labels }: { readonly labels: ThemeLabels }) {
   const { mode, updateThemeMode } = useThemeMode();
 
   return (
-    <fieldset className={buildClasses(SEGMENTED_CLASS, className)}>
-      <legend className="sr-only">{messages.theme.label}</legend>
+    <fieldset className={SEGMENTED_CLASS}>
+      <legend className="sr-only">{labels.label}</legend>
 
       {Object.values(ThemeMode).map((option, index) => {
         const Icon = THEME_ICONS[option];
@@ -53,7 +55,7 @@ export function ThemeSwitch({ className }: { readonly className?: string }) {
             )}
           >
             <Icon aria-hidden="true" />
-            {messages.theme[option]}
+            {labels[option]}
           </button>
         );
       })}

@@ -1,17 +1,18 @@
 // My scholarship, internship certificate and school honour, named here and never published.
-import { SectionId } from "@/content/constants";
-import { profile } from "@/content/profile";
+import { type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
 import { findCardTone } from "./tones";
 
-export function AwardsSection() {
+export function AwardsSection({ locale }: { readonly locale: Locale }) {
+  const { profile } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.awards);
 
   return (
-    <PageSection id={SectionId.awards}>
+    <PageSection id={SectionId.awards} locale={locale}>
       <ul className="grid gap-4 md:grid-cols-2">
         {profile.awards.map((award, index) => (
           <li key={award.title} className="flex min-w-0">

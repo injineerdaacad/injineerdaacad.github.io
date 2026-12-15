@@ -1,17 +1,18 @@
 // My degree, the programme I'm finishing and my secondary school, side by side.
-import { SectionId } from "@/content/constants";
-import { profile } from "@/content/profile";
+import { type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
 import { findCardTone } from "./tones";
 
-export function EducationSection() {
+export function EducationSection({ locale }: { readonly locale: Locale }) {
+  const { profile } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.education);
 
   return (
-    <PageSection id={SectionId.education}>
+    <PageSection id={SectionId.education} locale={locale}>
       <ul className="grid gap-4 md:grid-cols-2">
         {profile.education.map((study, index) => (
           <li key={study.title} className="flex min-w-0">

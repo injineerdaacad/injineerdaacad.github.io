@@ -11,8 +11,8 @@ import {
   Wrench,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { SECTION_ORDER, SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
+import { LOCALE_PATHS, type Locale, SECTION_ORDER, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
 import { CONTAINER_CLASS } from "./class-names";
 import { Sentences } from "./sentences";
@@ -41,18 +41,20 @@ export function toCardId(id: SectionId, index: number): string {
   return `${id}-${index}`;
 }
 
-export function toSectionHref(id: SectionId): string {
-  return `/#${id}`;
+export function toSectionHref(locale: Locale, id: SectionId): string {
+  return `${LOCALE_PATHS[locale]}#${id}`;
 }
 
 export function PageSection({
   id,
+  locale,
   children,
 }: {
   readonly id: SectionId;
+  readonly locale: Locale;
   readonly children: ReactNode;
 }) {
-  const { title, description } = messages.sections[id];
+  const { title, description } = LOCALIZED_CONTENT[locale].messages.sections[id];
   const titleId = toTitleId(id);
 
   return (

@@ -1,7 +1,6 @@
 // The projects anyone can read the code of: what each does, what it's built with, its links.
-import { SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+import { type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
 import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS, LINK_ICONS } from "./content-icons";
@@ -9,11 +8,12 @@ import { LinkButton } from "./link-button";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { findCardTone, findChartTone } from "./tones";
 
-export function ProjectsSection() {
+export function ProjectsSection({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.projects);
 
   return (
-    <PageSection id={SectionId.projects}>
+    <PageSection id={SectionId.projects} locale={locale}>
       <ul className="grid gap-4 md:grid-cols-2">
         {profile.projects.map((project, index) => (
           <li key={project.name} className="flex min-w-0">

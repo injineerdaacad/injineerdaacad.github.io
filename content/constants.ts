@@ -2,21 +2,34 @@
 export const SITE_URL = "https://injineerdaacad.dev";
 export const HOME_PATH = "/";
 export const SITEMAP_PATH = "/sitemap.xml";
-export const SITE_LOCALE = "en";
-export const OG_IMAGE_PATH = "/og-image.png";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_LOCALE = "en_US";
 export const PROFILE_PHOTO_PATH = "/images/profile.jpg";
 export const PROFILE_PHOTO_WEBP_PATH = "/images/profile.webp";
 export const PROFILE_PHOTO_WIDTH = 682;
 export const PROFILE_PHOTO_HEIGHT = 960;
+export const AVATAR_PATH = "/images/avatar.jpg";
 export const CONTENT_ID = "content";
 export const MAILTO_SCHEME = "mailto:";
 
 // The same as --primary in globals.css, for the browser's own bar around the page.
 export const THEME_COLOR_LIGHT = "#0f6b5f";
 export const THEME_COLOR_DARK = "#3db5a2";
+
+export const Locale = { en: "en", so: "so" } as const;
+export type Locale = (typeof Locale)[keyof typeof Locale];
+
+export const DEFAULT_LOCALE: Locale = Locale.en;
+
+// Each page ends in a slash, so GitHub Pages serves /so/ from so/index.html.
+export const LOCALE_PATHS: Record<Locale, string> = { [Locale.en]: HOME_PATH, [Locale.so]: "/so/" };
+
+export const OG_LOCALES: Record<Locale, string> = { [Locale.en]: "en_US", [Locale.so]: "so_SO" };
+
+export const OG_IMAGE_PATHS: Record<Locale, string> = {
+  [Locale.en]: "/og-image.png",
+  [Locale.so]: "/og-image-so.png",
+};
 
 export const ThemeMode = { light: "light", dark: "dark", system: "system" } as const;
 export type ThemeMode = (typeof ThemeMode)[keyof typeof ThemeMode];

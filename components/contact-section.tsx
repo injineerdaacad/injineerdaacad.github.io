@@ -1,7 +1,7 @@
 // The places to reach me, each a card that opens it.
 import { AtSign, BriefcaseBusiness, FolderGit2, Inbox, type LucideIcon, Mail } from "lucide-react";
-import { ContactKind, SectionId } from "@/content/constants";
-import { profile } from "@/content/profile";
+import { ContactKind, type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
 import { buildClasses, FOCUS_RING } from "./class-names";
 import { findSectionIndex, PageSection } from "./page-section";
@@ -15,11 +15,12 @@ const CONTACT_ICONS: Record<ContactKind, LucideIcon> = {
   [ContactKind.kalsooniEmail]: Inbox,
 };
 
-export function ContactSection() {
+export function ContactSection({ locale }: { readonly locale: Locale }) {
+  const { profile } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.contact);
 
   return (
-    <PageSection id={SectionId.contact}>
+    <PageSection id={SectionId.contact} locale={locale}>
       <p className="max-w-prose break-words">{profile.openTo}</p>
 
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

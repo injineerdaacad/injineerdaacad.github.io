@@ -1,46 +1,31 @@
-// What the site says about me, taken from my CV, my GitHub and LinkedIn profiles and my certificates.
+// What the English page says about me, from my CV, profiles.md and my certificates.
 import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
+import {
+  EMAIL,
+  GITHUB_URL,
+  HANDLE,
+  KALSOONI_EMAIL,
+  KALSOONI_STACK,
+  LINKEDIN_URL,
+  LOGO_FILES,
+  Organisation,
+  ProjectStack,
+  ProjectUrl,
+  SkillItems,
+  X_URL,
+} from "./facts";
 import { profileSchema } from "./schema";
 
-const GITHUB_URL = "https://github.com/injineerdaacad";
-const LINKEDIN_URL = "https://www.linkedin.com/in/injineerdaacad";
-const X_URL = "https://x.com/injineerdaacad";
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597372049055";
-const KALSOONI_URL = "https://kalsooni.com";
-
-// Each name exactly as the CV and every other profile write it.
-const KALSOONI = "Kalsooni ICT Solutions";
-const BULAAL = "Bulaal Consultancy";
-const TASKPLETE = "Taskplete ICT";
-const SNU = "Somali National University (SNU)";
-const DUGSIIYE = "Dugsiiye";
-const AL_IMRA = "Al-Imra Primary & Secondary School";
-
-const LOGOS = {
-  kalsooni: { src: "/images/logos/kalsooni.svg", alt: KALSOONI, width: 224, height: 64 },
-  bulaal: { src: "/images/logos/bulaal.png", alt: BULAAL, width: 108, height: 108 },
-  taskplete: { src: "/images/logos/taskplete.png", alt: TASKPLETE, width: 252, height: 40 },
-  snu: { src: "/images/logos/snu.png", alt: SNU, width: 252, height: 68 },
-  dugsiiye: { src: "/images/logos/dugsiiye.png", alt: DUGSIIYE, width: 108, height: 108 },
-  alImra: { src: "/images/logos/al-imra.jpg", alt: AL_IMRA, width: 107, height: 108 },
-} as const;
+const { kalsooni, bulaal, taskplete, snu, dugsiiye, alImra } = Organisation;
 
 const DUGSIIYE_EXERCISE =
   "I built it as an exercise in the AI engineering part of my Dugsiiye programme.";
 
-export const profile = profileSchema.parse({
+export const profileEn = profileSchema.parse({
   person: {
     name: "Mohamed Ahmed Yusuf",
     alias: "Eng. Honest",
-    knownAs: "Known as Eng. Honest (Injineer Daacad in Somali)",
-    alternateNames: [
-      "Eng. Honest",
-      "Injineer Daacad",
-      "injineerdaacad",
-      "Mohamed Ahmed Yuusuf",
-      "Maxamed Axmed Yuusuf",
-      "Eng. Mohamed Ahmed Yusuf",
-    ],
+    knownAs: "Known as Eng. Honest",
     role: "Full-Stack, AI & DevOps Engineer",
     city: "Mogadishu",
     country: "Somalia",
@@ -48,19 +33,20 @@ export const profile = profileSchema.parse({
       { label: "Somali (native)", code: "so" },
       { label: "English", code: "en" },
     ],
-    email: "injineerdaacad@gmail.com",
-    handle: "injineerdaacad",
+    email: EMAIL,
+    handle: HANDLE,
   },
+  pageTitle: "Mohamed Ahmed Yusuf · Full-Stack, AI & DevOps Engineer · Mogadishu",
   summary:
     "I'm Mohamed Ahmed Yusuf (Eng. Honest), a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
   intro: [
     "I build business software: ERP systems, the APIs behind them, and the web and mobile apps that use them. I work in Python with Flask, and in TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
-    "I'm a full-stack and DevOps engineer at Bulaal Consultancy, and I founded Kalsooni ICT Solutions to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at Taskplete ICT on InfinitiERP, where I was the main developer of the airline and travel agency products.",
+    `I'm a full-stack and DevOps engineer at ${bulaal.name}, and I founded ${kalsooni.name} to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, where I was the main developer of the airline and travel agency products.`,
   ],
-  now: [`Founder, ${KALSOONI}`, `Full-Stack & DevOps Engineer, ${BULAAL}`],
+  now: [`Founder, ${kalsooni.name}`, `Full-Stack & DevOps Engineer, ${bulaal.name}`],
   openTo: "I'm open to work on ERP systems, SaaS products, and full-stack or AI applications.",
   kalsooni: {
-    company: KALSOONI,
+    company: kalsooni.name,
     role: "Founder",
     period: "Nov 2026 – present",
     about:
@@ -73,53 +59,42 @@ export const profile = profileSchema.parse({
     status: "Being built",
     progress:
       "It's designed and documented, with more than 270 recorded design decisions. I'm building the first release now: the ERP, the Console we run the business from, and the websites. An Expo mobile app comes later.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL, one database per customer",
-      "Prisma",
-      "Better Auth",
-      "Redis",
-      "BullMQ",
-      "Bun",
-      "Docker Compose",
-      "Nginx",
-    ],
+    stack: KALSOONI_STACK,
     stackNote:
-      "It's hosted on Contabo. I first wrote the server setup as code with OpenTofu, cloud-init and Ansible, then replaced it with one Docker Compose setup behind Nginx, which is simpler for a small team to run.",
-    website: { label: "kalsooni.com", href: KALSOONI_URL, isLive: false },
+      "Each customer gets its own PostgreSQL database, and it's hosted on Contabo. I first wrote the server setup as code with OpenTofu, cloud-init and Ansible, then replaced it with one Docker Compose setup behind Nginx, which is simpler for a small team to run.",
+    website: { label: kalsooni.domain, href: kalsooni.url, isLive: kalsooni.isLive },
   },
   experience: [
     {
       kind: JobKind.founder,
-      company: KALSOONI,
+      company: kalsooni.name,
       role: "Founder",
       period: "Nov 2026 – present",
       terms: "Self-employed · Hybrid",
       isCurrent: true,
-      logo: LOGOS.kalsooni,
+      logo: { ...LOGO_FILES.kalsooni, alt: kalsooni.name },
       summary:
         "I founded the company to build Kalsooni, the ERP above. I designed its architecture, made a full brand kit and drafted the legal documents: terms of service, privacy policy, SLA, data processing agreement and contracts.",
     },
     {
       kind: JobKind.employee,
-      company: BULAAL,
+      company: bulaal.name,
       role: "Full-Stack & DevOps Engineer",
       period: "Nov 2026 – present",
       terms: "Full-time · Hybrid",
       isCurrent: true,
-      logo: LOGOS.bulaal,
+      logo: { ...LOGO_FILES.bulaal, alt: bulaal.name },
       summary:
         "A software consultancy in Mogadishu. I develop and maintain its ERP systems, and look after deployment and the servers. I built an MCP server that lets AI assistants such as Claude and ChatGPT work with the ERP securely, with OAuth login and role-based access.",
     },
     {
       kind: JobKind.employee,
-      company: TASKPLETE,
+      company: taskplete.name,
       role: "Full-Stack Developer, InfinitiERP",
       period: "May 2025 – Oct 2026",
       terms: "Intern May – Oct 2025, then full-time · Hybrid",
       isCurrent: false,
-      logo: LOGOS.taskplete,
+      logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       summary:
         "InfinitiERP is a Flask and PostgreSQL ERP used by airlines, travel agencies, education institutions and other businesses. I joined as an intern in May 2025, then worked full-time from November 2025 until October 2026. I made more than 1,800 commits across 14 of its repositories, including 647 on EDU, 534 on the shared core, 277 on AMS and 207 on TAMS.",
       highlights: [
@@ -157,12 +132,12 @@ export const profile = profileSchema.parse({
     },
     {
       kind: JobKind.intern,
-      company: SNU,
+      company: snu.name,
       role: "Software Development Intern, ICT Software Section",
       period: "Feb 2026 – Aug 2026",
       terms: "Internship · Hybrid",
       isCurrent: false,
-      logo: LOGOS.snu,
+      logo: { ...LOGO_FILES.snu, alt: snu.name },
       summary:
         "I worked under supervision on the university's education system, built with Flask and PostgreSQL, with more than 100 commits. My main work was the result-approval workflow, so each faculty can approve and publish only its own students' results. I also tested changes, documented the modules I worked on, and helped with routine Linux and Contabo deployment checks.",
     },
@@ -180,25 +155,11 @@ export const profile = profileSchema.parse({
         "Three user roles, each with its own access.",
         "It runs on Vercel behind Cloudflare.",
       ],
-      stack: [
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Socket.IO",
-        "JWT",
-        "React",
-        "TypeScript",
-        "Expo",
-        "Gemini",
-      ],
+      stack: ProjectStack.ovs,
       links: [
-        { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/online-voting-system` },
-        { kind: LinkKind.live, label: "Admin dashboard", href: "https://ovs.injineerdaacad.dev" },
-        {
-          kind: LinkKind.live,
-          label: "Student app (web)",
-          href: "https://vote.injineerdaacad.dev",
-        },
+        { kind: LinkKind.code, label: "Code", href: ProjectUrl.ovsCode },
+        { kind: LinkKind.live, label: "Admin dashboard", href: ProjectUrl.ovsAdmin },
+        { kind: LinkKind.live, label: "Student app (web)", href: ProjectUrl.ovsStudents },
       ],
     },
     {
@@ -211,10 +172,10 @@ export const profile = profileSchema.parse({
         "Super Admins, Admins and Users each get their own dashboard, and Supabase Row Level Security enforces the roles in the database.",
         "It runs on Vercel.",
       ],
-      stack: ["React", "Vite", "Tailwind CSS", "Supabase"],
+      stack: ProjectStack.sits,
       links: [
-        { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/sits` },
-        { kind: LinkKind.live, label: "Live site", href: "https://sits.injineerdaacad.dev" },
+        { kind: LinkKind.code, label: "Code", href: ProjectUrl.sitsCode },
+        { kind: LinkKind.live, label: "Live site", href: ProjectUrl.sitsLive },
       ],
     },
     {
@@ -227,8 +188,8 @@ export const profile = profileSchema.parse({
         "Farmers can send a photo, and it replies in Somali or English.",
         "Urgent cases are pointed to the nearest vet.",
       ],
-      stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Gemini", "RAG"],
-      links: [{ kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/livestock-doctor` }],
+      stack: ProjectStack.livestockDoctor,
+      links: [{ kind: LinkKind.code, label: "Code", href: ProjectUrl.livestockDoctorCode }],
     },
     {
       name: "Price Agent",
@@ -238,106 +199,41 @@ export const profile = profileSchema.parse({
         "A multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
         "Every result is checked against a real web page before it's shown, to cut down on made-up sellers and prices.",
       ],
-      stack: ["Next.js", "TypeScript", "Inngest AgentKit", "Gemini", "Serper"],
-      links: [{ kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/price-agent` }],
+      stack: ProjectStack.priceAgent,
+      links: [{ kind: LinkKind.code, label: "Code", href: ProjectUrl.priceAgentCode }],
     },
   ],
   skills: [
     {
-      name: "Languages",
+      name: "Programming languages",
       icon: IconKey.code,
-      items: ["Python", "JavaScript", "TypeScript", "SQL", "Bash"],
+      items: SkillItems.programmingLanguages,
     },
-    {
-      name: "Back end",
-      icon: IconKey.server,
-      items: [
-        "Flask",
-        "SQLAlchemy",
-        "Celery",
-        "Jinja2",
-        "WTForms",
-        "Node.js",
-        "Express",
-        "Socket.IO",
-        "REST APIs with Swagger",
-      ],
-    },
-    {
-      name: "Front end",
-      icon: IconKey.layout,
-      items: [
-        "HTML and CSS",
-        "Tailwind CSS",
-        "Bootstrap",
-        "React",
-        "Next.js",
-        "React Hook Form",
-        "Zod",
-        "Zustand",
-      ],
-    },
-    { name: "Mobile", icon: IconKey.smartphone, items: ["React Native (Expo)"] },
-    {
-      name: "Databases",
-      icon: IconKey.database,
-      items: ["PostgreSQL", "MongoDB", "Redis", "Supabase"],
-    },
-    {
-      name: "AI",
-      icon: IconKey.sparkles,
-      items: [
-        "LLM APIs (OpenAI, Gemini, Claude)",
-        "Prompt engineering",
-        "Tool calling",
-        "RAG",
-        "AI agents and multi-agent systems (Inngest AgentKit)",
-        "Vercel AI SDK",
-        "MCP",
-        "Claude Code",
-      ],
-    },
-    {
-      name: "DevOps",
-      icon: IconKey.cloud,
-      items: [
-        "Linux",
-        "Git and GitHub",
-        "Docker",
-        "Nginx",
-        "OpenTofu",
-        "cloud-init",
-        "Ansible",
-        "Contabo",
-        "Vercel",
-        "Railway",
-      ],
-    },
-    {
-      name: "Security",
-      icon: IconKey.shield,
-      items: ["JWT", "RBAC", "2FA/OTP", "Rate limiting", "reCAPTCHA", "Audit logs", "IP blocking"],
-    },
-    {
-      name: "Integrations",
-      icon: IconKey.plug,
-      items: ["WaafiPay", "WhatsApp", "SMS", "Email", "Cloudinary"],
-    },
+    { name: "Back end", icon: IconKey.server, items: SkillItems.backEnd },
+    { name: "Front end", icon: IconKey.layout, items: SkillItems.frontEnd },
+    { name: "Mobile", icon: IconKey.smartphone, items: SkillItems.mobile },
+    { name: "Databases", icon: IconKey.database, items: SkillItems.databases },
+    { name: "AI", icon: IconKey.sparkles, items: SkillItems.ai },
+    { name: "DevOps", icon: IconKey.cloud, items: SkillItems.devOps },
+    { name: "Security", icon: IconKey.shield, items: SkillItems.security },
+    { name: "Integrations", icon: IconKey.plug, items: SkillItems.integrations },
   ],
   education: [
     {
       title: "BSc in Computer Science",
       icon: IconKey.school,
-      school: SNU,
-      logo: LOGOS.snu,
+      school: snu.name,
+      logo: { ...LOGO_FILES.snu, alt: snu.name },
+      details: "Mogadishu",
       period: "Sep 2021 – Feb 2026",
       isFinished: true,
+      notes: "I'm a Computer Science graduate of Somali National University in Mogadishu.",
     },
     {
       title: "Full-Stack and AI Engineering programme",
       icon: IconKey.bookOpen,
-      school: DUGSIIYE,
-      logo: LOGOS.dugsiiye,
+      school: dugsiiye.name,
+      logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       details: "Online, a two-year programme",
       period: "Mar 2025 – Feb 2027",
       isFinished: false,
@@ -347,26 +243,28 @@ export const profile = profileSchema.parse({
     {
       title: "Secondary school",
       icon: IconKey.school,
-      school: AL_IMRA,
-      logo: LOGOS.alImra,
+      school: alImra.name,
+      logo: { ...LOGO_FILES.alImra, alt: alImra.name },
+      details: alImra.locality,
       period: "2021",
       isFinished: true,
+      notes: "I finished secondary school at Al-Imra in Hodan, Mogadishu, in 2021.",
     },
   ],
   awards: [
     {
       title: "Dugsiiye scholarship",
       icon: IconKey.medal,
-      issuer: DUGSIIYE,
-      logo: LOGOS.dugsiiye,
+      issuer: dugsiiye.name,
+      logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Mar 2025",
-      notes: "I was one of the six scholarship winners Dugsiiye named.",
+      notes: "I was one of the six winners of the Dugsiiye scholarship in 2025.",
     },
     {
       title: "Internship completion certificate",
       icon: IconKey.badgeCheck,
-      issuer: TASKPLETE,
-      logo: LOGOS.taskplete,
+      issuer: taskplete.name,
+      logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oct 2025",
       notes:
         "For six months as a Full-Stack Developer, from May to October 2025, on both the front end and the back end.",
@@ -374,19 +272,14 @@ export const profile = profileSchema.parse({
     {
       title: "Certificate of honour",
       icon: IconKey.award,
-      issuer: AL_IMRA,
-      logo: LOGOS.alImra,
+      issuer: alImra.name,
+      logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
       notes: "Best student in the class.",
     },
   ],
   contacts: [
-    {
-      kind: ContactKind.email,
-      label: "Email",
-      value: "injineerdaacad@gmail.com",
-      href: "mailto:injineerdaacad@gmail.com",
-    },
+    { kind: ContactKind.email, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
     {
       kind: ContactKind.linkedIn,
       label: "LinkedIn",
@@ -399,14 +292,13 @@ export const profile = profileSchema.parse({
       value: "github.com/injineerdaacad",
       href: GITHUB_URL,
     },
-    { kind: ContactKind.x, label: "X", value: "@injineerdaacad", href: X_URL },
+    { kind: ContactKind.x, label: "X", value: `@${HANDLE}`, href: X_URL },
     {
       kind: ContactKind.kalsooniEmail,
       label: "Kalsooni email",
-      value: "info@kalsooni.com",
-      href: "mailto:info@kalsooni.com",
+      value: KALSOONI_EMAIL,
+      href: `mailto:${KALSOONI_EMAIL}`,
     },
   ],
-  sameAs: [GITHUB_URL, LINKEDIN_URL, X_URL, FACEBOOK_URL],
   siteSource: `${GITHUB_URL}/injineerdaacad.github.io`,
 });

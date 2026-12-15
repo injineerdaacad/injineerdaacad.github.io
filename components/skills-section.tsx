@@ -1,22 +1,22 @@
 // The languages, tools and services I work with, one area to a row of the table.
-import { SectionId } from "@/content/constants";
-import { messages } from "@/content/messages";
-import { profile } from "@/content/profile";
+import { type Locale, SectionId } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
 import { CardTable, ToneTile } from "./card";
 import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS } from "./content-icons";
 import { PageSection } from "./page-section";
 import { findChartTone } from "./tones";
 
-const SKILL_COLUMNS = [
-  { key: "area", label: messages.skills.areaColumn, className: "w-1/4" },
-  { key: "tools", label: messages.skills.toolsColumn },
-];
+export function SkillsSection({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
+  const columns = [
+    { key: "area", label: messages.skills.areaColumn, className: "w-1/4" },
+    { key: "tools", label: messages.skills.toolsColumn },
+  ];
 
-export function SkillsSection() {
   return (
-    <PageSection id={SectionId.skills}>
-      <CardTable columns={SKILL_COLUMNS} label={messages.sections[SectionId.skills].title}>
+    <PageSection id={SectionId.skills} locale={locale}>
+      <CardTable columns={columns} label={messages.sections[SectionId.skills].title}>
         {profile.skills.map((group, index) => (
           <tr key={group.name} className="group/row">
             <td>

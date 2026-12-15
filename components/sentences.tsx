@@ -1,8 +1,9 @@
 // A description with each sentence on its own line, as the owner's other sites show text.
 import type { ReactNode } from "react";
-import { SITE_LOCALE } from "@/content/constants";
+import { DEFAULT_LOCALE } from "@/content/constants";
 
-const sentenceSegmenter = new Intl.Segmenter(SITE_LOCALE, { granularity: "sentence" });
+// Somali has no sentence-break rules of its own, so the English segmenter splits both pages.
+const sentenceSegmenter = new Intl.Segmenter(DEFAULT_LOCALE, { granularity: "sentence" });
 
 function listSentences(text: string): string[] {
   return Array.from(sentenceSegmenter.segment(text), ({ segment }) => segment.trim()).filter(
