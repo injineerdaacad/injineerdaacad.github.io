@@ -8,13 +8,15 @@ It's one page, built ahead of time into plain HTML. There's no server, no databa
 
 ## What's on it
 
-1. **About:** a short introduction.
+1. **About:** a short introduction and my photo.
 2. **Kalsooni:** the ERP my company is building, in plain words.
-3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete ICT and Somali National University.
+3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete ICT and Somali National University (SNU), each with its logo.
 4. **Projects:** the Online Voting System, SITS, Livestock Doctor and Price Agent, each with its stack and links.
-5. **Skills**, **Education** and **Contact**.
+5. **Skills** and **Education**.
+6. **Certificates and awards:** named only; the documents themselves are never published.
+7. **Contact**.
 
-Everything it says comes from my public GitHub profile and the READMEs of my public repositories. Nothing comes from private work.
+Everything it says comes from my CV, my GitHub and LinkedIn profiles, and my certificates. Names and dates match my other profiles exactly.
 
 ## Stack
 
@@ -54,6 +56,7 @@ content/
 public/
   CNAME            the custom domain, carried into every build
   og-image.png     the picture link previews show
+  images/          my photo, and the logos of the places I've worked and studied
 .github/workflows/
   pages.yml        build and publish to GitHub Pages
 ```
