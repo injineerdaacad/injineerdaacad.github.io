@@ -136,11 +136,12 @@ export function CardTable({
   readonly label: string;
   readonly children: ReactNode;
 }) {
+  // On a phone each row stacks, name over text, so long Somali words never push the table wider than the screen.
   return (
     <div className="overflow-x-auto rounded-lg border border-border-strong bg-surface">
       <table
         aria-label={label}
-        className="w-full text-sm [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top [&_th]:px-3 [&_th]:py-2"
+        className="w-full text-sm [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top [&_th]:px-3 [&_th]:py-2 max-sm:[&_td]:block max-sm:[&_td+td]:pt-0 max-sm:[&_thead]:sr-only max-sm:[&_tr]:block"
       >
         <thead>
           <tr>
