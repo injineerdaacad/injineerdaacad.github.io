@@ -1,7 +1,9 @@
-# Builds the static site and publishes it to GitHub Pages on every push to main.
+# Builds the static site on pull requests, and publishes it to GitHub Pages on every push to main.
 name: pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -45,6 +47,8 @@ jobs:
           path: out
 
   deploy:
+    # A pull request only proves the site builds; publishing waits for the merge.
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
