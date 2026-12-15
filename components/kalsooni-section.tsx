@@ -14,6 +14,7 @@ import { findCardTone } from "./tones";
 
 export function KalsooniSection() {
   const { kalsooni } = profile;
+  const { website } = kalsooni;
 
   const facts = [
     ...kalsooni.facts.map((fact) => ({ key: fact.label, label: fact.label, value: fact.value })),
@@ -21,6 +22,20 @@ export function KalsooniSection() {
       key: messages.kalsooni.status,
       label: messages.kalsooni.status,
       value: <StatusBadge>{kalsooni.status}</StatusBadge>,
+    },
+    {
+      key: messages.kalsooni.website,
+      label: messages.kalsooni.website,
+      value: (
+        <>
+          <span className="block">{website.label}</span>
+          {website.isLive ? null : (
+            <span className="block text-sm font-normal text-text-muted">
+              {messages.kalsooni.launchingSoon}
+            </span>
+          )}
+        </>
+      ),
     },
   ];
 
@@ -61,11 +76,13 @@ export function KalsooniSection() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <LinkButton href={kalsooni.website.href} icon={Globe}>
-            {`${messages.kalsooni.visit} ${kalsooni.website.label}`}
-          </LinkButton>
-        </div>
+        {website.isLive ? (
+          <div className="flex flex-wrap gap-2">
+            <LinkButton href={website.href} icon={Globe}>
+              {`${messages.kalsooni.visit} ${website.label}`}
+            </LinkButton>
+          </div>
+        ) : null}
       </SectionCard>
     </PageSection>
   );

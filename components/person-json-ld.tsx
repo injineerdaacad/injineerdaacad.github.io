@@ -1,5 +1,5 @@
 // The page described for search engines as schema.org's ProfilePage of a Person.
-import { HOME_PATH, MAILTO_SCHEME, SITE_URL } from "@/content/constants";
+import { HOME_PATH, MAILTO_SCHEME, PROFILE_PHOTO_PATH, SITE_URL } from "@/content/constants";
 import { profile } from "@/content/profile";
 
 const PERSON_ID = `${SITE_URL}${HOME_PATH}#person`;
@@ -18,19 +18,22 @@ function buildPersonJsonLd() {
       "@id": PERSON_ID,
       name: person.name,
       alternateName: person.alias,
-      givenName: person.givenName,
-      familyName: person.familyName,
+      image: `${SITE_URL}${PROFILE_PHOTO_PATH}`,
       jobTitle: person.role,
       description: summary,
       url: `${SITE_URL}${HOME_PATH}`,
       email: `${MAILTO_SCHEME}${person.email}`,
-      homeLocation: { "@type": "Place", name: person.location },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: person.city,
+        addressCountry: person.country,
+      },
       worksFor: currentEmployers.map((company) =>
         company === kalsooni.company
           ? {
               "@type": "Organization",
               name: company,
-              url: kalsooni.website.href,
+              url: kalsooni.website.isLive ? kalsooni.website.href : undefined,
               founder: { "@id": PERSON_ID },
             }
           : { "@type": "Organization", name: company },

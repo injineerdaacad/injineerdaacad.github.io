@@ -1,4 +1,4 @@
-// My degree and the programme I'm finishing, side by side.
+// My degree, the programme I'm finishing and my secondary school, side by side.
 import { SectionId } from "@/content/constants";
 import { profile } from "@/content/profile";
 import { SectionCard } from "./card";
@@ -19,6 +19,7 @@ export function EducationSection() {
               id={toCardId(SectionId.education, index)}
               title={study.title}
               icon={CONTENT_ICONS[study.icon]}
+              logo={study.logo}
               tone={findCardTone(sectionIndex + index)}
               className="w-full"
               meta={

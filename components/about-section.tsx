@@ -1,4 +1,4 @@
-// The introduction: who I am, what I build, and where to go from here.
+// The introduction: who I am, my photo, what I build, and where to go from here.
 import { ArrowDown, Mail } from "lucide-react";
 import { MAILTO_SCHEME, SectionId } from "@/content/constants";
 import { messages } from "@/content/messages";
@@ -7,6 +7,7 @@ import { CONTAINER_CLASS } from "./class-names";
 import { FactList } from "./fact-list";
 import { LinkButton } from "./link-button";
 import { toSectionHref, toTitleId } from "./page-section";
+import { ProfilePhoto } from "./profile-photo";
 import { Sentences } from "./sentences";
 import { findChartTone } from "./tones";
 
@@ -15,7 +16,7 @@ export function AboutSection() {
   const titleId = toTitleId(SectionId.about);
 
   const facts = [
-    { key: "location", label: messages.about.location, value: person.location },
+    { key: "location", label: messages.about.location, value: `${person.city}, ${person.country}` },
     {
       key: "now",
       label: messages.about.now,
@@ -47,9 +48,11 @@ export function AboutSection() {
           <p className="font-display text-lg font-semibold">{person.role}</p>
         </div>
 
-        <p className="max-w-prose text-base break-words">
-          <Sentences>{intro}</Sentences>
-        </p>
+        {intro.map((paragraph) => (
+          <p key={paragraph} className="max-w-prose text-base break-words">
+            <Sentences>{paragraph}</Sentences>
+          </p>
+        ))}
 
         <p className="max-w-prose break-words text-text-muted">{openTo}</p>
 
@@ -68,7 +71,10 @@ export function AboutSection() {
         </div>
       </div>
 
-      <FactList facts={facts} isFramed />
+      <div className="flex min-w-0 flex-col gap-4">
+        <ProfilePhoto />
+        <FactList facts={facts} isFramed />
+      </div>
     </section>
   );
 }

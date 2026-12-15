@@ -5,6 +5,7 @@ import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
 const textSchema = z.string().trim().min(1);
 const httpsUrlSchema = z.url({ protocol: /^https$/ });
 const mailtoSchema = z.string().regex(/^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/);
+const logoPathSchema = z.string().regex(/^\/images\/logos\/[a-z0-9-]+\.(?:png|jpg|svg)$/);
 
 export const linkSchema = z.object({
   kind: z.enum(LinkKind),
@@ -19,17 +20,32 @@ export const factSchema = z.object({
 });
 export type FactInput = z.infer<typeof factSchema>;
 
+export const logoSchema = z.object({
+  src: logoPathSchema,
+  alt: textSchema,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+export type LogoInput = z.infer<typeof logoSchema>;
+
+// No given or family name: Somali names are patronymic, so the last name isn't a surname.
 export const personSchema = z.object({
   name: textSchema,
-  givenName: textSchema,
-  familyName: textSchema,
   alias: textSchema,
   role: textSchema,
-  location: textSchema,
+  city: textSchema,
+  country: textSchema,
   email: z.email(),
   handle: textSchema,
 });
 export type PersonInput = z.infer<typeof personSchema>;
+
+export const websiteSchema = z.object({
+  label: textSchema,
+  href: httpsUrlSchema,
+  isLive: z.boolean(),
+});
+export type WebsiteInput = z.infer<typeof websiteSchema>;
 
 export const kalsooniSchema = z.object({
   company: textSchema,
@@ -41,7 +57,7 @@ export const kalsooniSchema = z.object({
   progress: textSchema,
   stack: z.array(textSchema).min(1),
   stackNote: textSchema,
-  website: linkSchema,
+  website: websiteSchema,
 });
 export type KalsooniInput = z.infer<typeof kalsooniSchema>;
 
@@ -59,6 +75,7 @@ export const jobSchema = z.object({
   period: textSchema,
   terms: textSchema,
   isCurrent: z.boolean(),
+  logo: logoSchema.optional(),
   summary: textSchema,
   highlights: z.array(highlightSchema).default([]),
 });
@@ -85,12 +102,23 @@ export const studySchema = z.object({
   title: textSchema,
   icon: z.enum(IconKey),
   school: textSchema,
+  logo: logoSchema.optional(),
   details: z.string().trim().default(""),
   period: textSchema,
   isFinished: z.boolean(),
   notes: z.string().trim().default(""),
 });
 export type StudyInput = z.infer<typeof studySchema>;
+
+export const awardSchema = z.object({
+  title: textSchema,
+  icon: z.enum(IconKey),
+  issuer: textSchema,
+  logo: logoSchema.optional(),
+  issueDate: textSchema,
+  notes: textSchema,
+});
+export type AwardInput = z.infer<typeof awardSchema>;
 
 export const contactSchema = z.object({
   kind: z.enum(ContactKind),
@@ -103,7 +131,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 export const profileSchema = z.object({
   person: personSchema,
   summary: textSchema,
-  intro: textSchema,
+  intro: z.array(textSchema).min(1),
   now: z.array(textSchema).min(1),
   openTo: textSchema,
   kalsooni: kalsooniSchema,
@@ -111,6 +139,7 @@ export const profileSchema = z.object({
   projects: z.array(projectSchema).min(1),
   skills: z.array(skillGroupSchema).min(1),
   education: z.array(studySchema).min(1),
+  awards: z.array(awardSchema).min(1),
   contacts: z.array(contactSchema).min(1),
   sameAs: z.array(httpsUrlSchema),
   siteSource: httpsUrlSchema,

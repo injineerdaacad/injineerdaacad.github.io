@@ -23,6 +23,10 @@ export const messages = {
       description: "The languages, tools and services I work with.",
     },
     [SectionId.education]: { title: "Education", description: "" },
+    [SectionId.awards]: {
+      title: "Certificates and awards",
+      description: "A scholarship, my internship certificate and an honour from school.",
+    },
     [SectionId.contact]: {
       title: "Contact",
       description: "Write to me by email, or find me on LinkedIn, GitHub and X.",
@@ -36,13 +40,15 @@ export const messages = {
   },
   kalsooni: {
     status: "Status",
-    stack: "Planned stack",
+    stack: "Stack",
+    website: "Website",
+    launchingSoon: "Launching soon",
     visit: "Visit",
   },
   experience: {
-    productColumn: "Product",
+    areaColumn: "Area",
     workColumn: "My Part",
-    tableLabel: "Products, and my part in each",
+    tableLabel: "InfinitiERP, and my part in each area",
   },
   projects: {
     stack: "Built with",

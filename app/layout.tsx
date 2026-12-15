@@ -26,7 +26,7 @@ const displayFont = Plus_Jakarta_Sans({
 });
 
 const { person, summary } = profile;
-const title = `${person.name} (${person.alias}) · ${person.role}`;
+const title = `${person.name} · ${person.role} · ${person.city}`;
 const xHandle = `@${person.handle}`;
 
 export const metadata: Metadata = {
@@ -46,8 +46,6 @@ export const metadata: Metadata = {
     title,
     description: summary,
     locale: OG_LOCALE,
-    firstName: person.givenName,
-    lastName: person.familyName,
     username: person.handle,
     images: [{ url: OG_IMAGE_PATH, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: title }],
   },

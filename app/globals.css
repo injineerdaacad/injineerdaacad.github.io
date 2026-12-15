@@ -55,6 +55,8 @@
 }
 
 :root {
+  /* Light in both themes, so logos drawn for white paper still read in dark mode. */
+  --logo-tile: #f2fbf9;
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -86,6 +88,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-logo-tile: var(--logo-tile);
   --font-*: initial;
   --font-sans: var(--font-brand-sans, var(--font-family-sans));
   --font-display: var(--font-brand-display, var(--font-family-display));

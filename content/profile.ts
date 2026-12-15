@@ -1,35 +1,57 @@
-// What the site says about me, taken only from my public GitHub profile and repositories.
+// What the site says about me, taken from my CV, my GitHub and LinkedIn profiles and my certificates.
 import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
 import { profileSchema } from "./schema";
 
 const GITHUB_URL = "https://github.com/injineerdaacad";
 const LINKEDIN_URL = "https://www.linkedin.com/in/injineerdaacad";
 const X_URL = "https://x.com/injineerdaacad";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597372049055";
 const KALSOONI_URL = "https://kalsooni.com";
+
+// Each name exactly as the CV and every other profile write it.
+const KALSOONI = "Kalsooni ICT Solutions";
+const BULAAL = "Bulaal Consultancy";
+const TASKPLETE = "Taskplete ICT";
+const SNU = "Somali National University (SNU)";
+const DUGSIIYE = "Dugsiiye";
+const AL_IMRA = "Al-Imra Primary & Secondary School";
+
+const LOGOS = {
+  kalsooni: { src: "/images/logos/kalsooni.svg", alt: KALSOONI, width: 224, height: 64 },
+  bulaal: { src: "/images/logos/bulaal.png", alt: BULAAL, width: 108, height: 108 },
+  taskplete: { src: "/images/logos/taskplete.png", alt: TASKPLETE, width: 252, height: 40 },
+  snu: { src: "/images/logos/snu.png", alt: SNU, width: 252, height: 68 },
+  dugsiiye: { src: "/images/logos/dugsiiye.png", alt: DUGSIIYE, width: 108, height: 108 },
+  alImra: { src: "/images/logos/al-imra.jpg", alt: AL_IMRA, width: 107, height: 108 },
+} as const;
+
+const DUGSIIYE_EXERCISE =
+  "I built it as an exercise in the AI engineering part of my Dugsiiye programme.";
 
 export const profile = profileSchema.parse({
   person: {
     name: "Mohamed Ahmed Yusuf",
-    givenName: "Mohamed",
-    familyName: "Yusuf",
     alias: "Eng. Honest",
-    role: "Full-stack, AI and DevOps engineer",
-    location: "Mogadishu, Somalia",
+    role: "Full-Stack, AI & DevOps Engineer",
+    city: "Mogadishu",
+    country: "Somalia",
     email: "injineerdaacad@gmail.com",
     handle: "injineerdaacad",
   },
   summary:
-    "Full-stack, AI and DevOps engineer in Mogadishu, Somalia, and founder of Kalsooni. I build ERP systems, their APIs, and the web and mobile apps that use them.",
-  intro:
+    "I'm Mohamed Ahmed Yusuf, a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
+  intro: [
     "I build business software: ERP systems, the APIs behind them, and the web and mobile apps that use them. I work in Python with Flask, and in TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
-  now: ["Founder, Kalsooni ICT Solutions", "Full-stack & DevOps engineer, Bulaal Consultancy"],
+    "I'm a full-stack and DevOps engineer at Bulaal Consultancy, and I founded Kalsooni ICT Solutions to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at Taskplete ICT on InfinitiERP, where I was the main developer of the airline and travel agency products.",
+  ],
+  now: [`Founder, ${KALSOONI}`, `Full-Stack & DevOps Engineer, ${BULAAL}`],
   openTo: "I'm open to work on ERP systems, SaaS products, and full-stack or AI applications.",
   kalsooni: {
-    company: "Kalsooni ICT Solutions",
+    company: KALSOONI,
     role: "Founder",
     period: "Nov 2026 – present",
     about:
-      "Kalsooni is an ERP for businesses in Somalia, sold as a subscription. One system runs a business's accounting, stock, selling, buying, point of sale, HR and payroll, and fixed assets.",
+      "Kalsooni is an ERP sold as a subscription to businesses in Somalia. It starts with accounting, stock, selling and buying, then adds point of sale, HR and payroll, and fixed assets.",
     facts: [
       { label: "Mobile money", value: "EVC Plus, ZAAD, SAHAL and eDahab" },
       { label: "Currencies", value: "USD, SOS and SLSH" },
@@ -37,58 +59,61 @@ export const profile = profileSchema.parse({
     ],
     status: "Being built",
     progress:
-      "It's designed and documented, with more than 100 recorded design decisions, a full brand kit and draft legal documents. I'm building it now.",
+      "It's designed and documented, with more than 270 recorded design decisions. I'm building the first release now: the ERP, the Console we run the business from, and the websites. An Expo mobile app comes later.",
     stack: [
       "Next.js",
       "TypeScript",
-      "PostgreSQL, one database per business",
+      "PostgreSQL, one database per customer",
       "Prisma",
       "Better Auth",
       "Redis",
       "BullMQ",
       "Bun",
-      "Docker",
-      "OpenTofu",
-      "cloud-init",
-      "Ansible",
+      "Docker Compose",
+      "Nginx",
     ],
-    stackNote: "It's planned to run on Contabo servers. An Expo mobile app comes later.",
-    website: { kind: LinkKind.live, label: "kalsooni.com", href: KALSOONI_URL },
+    stackNote:
+      "It's hosted on Contabo. I first wrote the server setup as code with OpenTofu, cloud-init and Ansible, then replaced it with one Docker Compose setup behind Nginx, which is simpler for a small team to run.",
+    website: { label: "kalsooni.com", href: KALSOONI_URL, isLive: false },
   },
   experience: [
     {
       kind: JobKind.founder,
-      company: "Kalsooni ICT Solutions",
+      company: KALSOONI,
       role: "Founder",
       period: "Nov 2026 – present",
       terms: "Self-employed · Hybrid",
       isCurrent: true,
-      summary: "I founded the company to build Kalsooni, the ERP above.",
+      logo: LOGOS.kalsooni,
+      summary:
+        "I founded the company to build Kalsooni, the ERP above. I designed its architecture, made a full brand kit and drafted the legal documents: terms of service, privacy policy, SLA, data processing agreement and contracts.",
     },
     {
       kind: JobKind.employee,
-      company: "Bulaal Consultancy",
-      role: "Full-stack & DevOps engineer",
+      company: BULAAL,
+      role: "Full-Stack & DevOps Engineer",
       period: "Nov 2026 – present",
       terms: "Full-time · Hybrid",
       isCurrent: true,
+      logo: LOGOS.bulaal,
       summary:
-        "A software consultancy in Mogadishu. I develop and maintain its ERP systems and look after deployment and the servers. I built an MCP server that lets AI assistants such as Claude and ChatGPT work with the ERP securely.",
+        "A software consultancy in Mogadishu. I develop and maintain its ERP systems, and look after deployment and the servers. I built an MCP server that lets AI assistants such as Claude and ChatGPT work with the ERP securely, with OAuth login and role-based access.",
     },
     {
       kind: JobKind.employee,
-      company: "Taskplete ICT",
-      role: "Full-stack developer on InfinitiERP",
+      company: TASKPLETE,
+      role: "Full-Stack Developer, InfinitiERP",
       period: "May 2025 – Oct 2026",
-      terms: "Full-time · Hybrid",
+      terms: "Intern May – Oct 2025, then full-time · Hybrid",
       isCurrent: false,
+      logo: LOGOS.taskplete,
       summary:
-        "InfinitiERP is a Flask and PostgreSQL ERP used by airlines, travel agencies, education institutions and other businesses. I joined as an intern in May 2025, then worked full-time from November 2025 until October 2026. More than 1,800 commits across 14 of its repositories, including 647 on EDU, 534 on the shared core, 277 on AMS and 207 on TAMS.",
+        "InfinitiERP is a Flask and PostgreSQL ERP used by airlines, travel agencies, education institutions and other businesses. I joined as an intern in May 2025, then worked full-time from November 2025 until October 2026. I made more than 1,800 commits across 14 of its repositories, including 647 on EDU, 534 on the shared core, 277 on AMS and 207 on TAMS.",
       highlights: [
         {
           name: "AMS (airline)",
           icon: IconKey.plane,
-          text: "Main developer. Flight schedules, fares, bookings, ticket printing, refunds and flight manifests, plus a versioned REST API for the mobile booking app.",
+          text: "Main developer. Flight schedules, fares, bookings, ticket printing, refunds and flight manifests. A versioned REST API with Swagger docs for the mobile booking app, including flight search and refunds.",
         },
         {
           name: "TAMS (travel agency)",
@@ -103,48 +128,60 @@ export const profile = profileSchema.parse({
         {
           name: "Shared core",
           icon: IconKey.layers,
-          text: "Accounting, HR and attendance, reports, REST APIs with Swagger docs, and the WaafiPay integration. Security: 2FA/OTP, rate limiting, reCAPTCHA, audit logs and IP blocking. Backups and deployment scripts.",
+          text: "Used by every product. Cost centres, VAT, payment approvals, bank transaction import with duplicate checks, write-off reports, employee records, attendance reports, and onboarding and termination forms. I also integrated the WaafiPay payment gateway and added English and Somali translations.",
+        },
+        {
+          name: "Security",
+          icon: IconKey.shield,
+          text: "2FA/OTP, forced password changes, rate limiting, reCAPTCHA, login audit logs and IP blocking. I also fixed an open-redirect vulnerability.",
+        },
+        {
+          name: "Backups and deployment",
+          icon: IconKey.server,
+          text: "Server-to-server and cloud-drive backups, and deployment scripts for client sites.",
         },
       ],
     },
     {
       kind: JobKind.intern,
-      company: "Somali National University",
-      role: "Software development intern, ICT Software Section",
+      company: SNU,
+      role: "Software Development Intern, ICT Software Section",
       period: "Feb 2026 – Aug 2026",
-      terms: "Hybrid",
+      terms: "Internship · Hybrid",
       isCurrent: false,
+      logo: LOGOS.snu,
       summary:
-        "I worked under supervision on the university's education system, built with Flask and PostgreSQL, with more than 100 commits. My main work was the result-approval workflow, so each faculty can approve and publish only its own students' results.",
+        "I worked under supervision on the university's education system, built with Flask and PostgreSQL, with more than 100 commits. My main work was the result-approval workflow, so each faculty can approve and publish only its own students' results. I also tested changes, documented the modules I worked on, and helped with routine Linux and Contabo deployment checks.",
     },
   ],
   projects: [
     {
       name: "Online Voting System",
       icon: IconKey.vote,
-      summary: "An election platform for Somali National University.",
+      summary:
+        "An election platform for Somali National University, with an admin dashboard, a student mobile app and a shared API.",
       points: [
-        "Admins run faculty leadership and student union elections from a web dashboard.",
-        "Students vote in a mobile app, once per election, which a database transaction and a unique index make sure of.",
+        "Each student can vote once in an election, and the database itself enforces it.",
         "Results update live over Socket.IO.",
-        "An AI assistant answers students' questions about the election.",
+        "An AI assistant in the student app answers from predefined and election-specific answers first, then falls back to Gemini, with caching and a daily limit.",
+        "Three user roles, each with its own access.",
+        "It runs on Vercel behind Cloudflare.",
       ],
       stack: [
+        "Node.js",
         "Express",
         "MongoDB",
         "Socket.IO",
         "JWT",
         "React",
         "TypeScript",
-        "Tailwind CSS",
         "Expo",
-        "React Native",
         "Gemini",
       ],
       links: [
         { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/online-voting-system` },
         { kind: LinkKind.live, label: "Admin dashboard", href: "https://ovs.kalsooni.com" },
-        { kind: LinkKind.live, label: "Student app", href: "https://vote.kalsooni.com" },
+        { kind: LinkKind.live, label: "Student app (web)", href: "https://vote.kalsooni.com" },
       ],
     },
     {
@@ -153,10 +190,11 @@ export const profile = profileSchema.parse({
       summary: "The Somali Intercity Transport System, for booking buses and cargo between cities.",
       points: [
         "Cities, stations, routes and vehicles are managed in one place.",
-        "Passengers book their seats, and cargo is booked and paid for in the same system.",
-        "Super admins, admins and users each get their own dashboard, kept apart with Row Level Security.",
+        "Passenger bookings, cargo bookings and payments run in the same system.",
+        "Super Admins, Admins and Users each get their own dashboard, and Supabase Row Level Security enforces the roles in the database.",
+        "It runs on Vercel.",
       ],
-      stack: ["React", "Vite", "Supabase", "Tailwind CSS"],
+      stack: ["React", "Vite", "Tailwind CSS", "Supabase"],
       links: [
         { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/sits` },
         { kind: LinkKind.live, label: "Live site", href: "https://sits.kalsooni.com" },
@@ -165,11 +203,12 @@ export const profile = profileSchema.parse({
     {
       name: "Livestock Doctor",
       icon: IconKey.heartPulse,
-      summary: "A chatbot that gives herders a first opinion on a sick animal.",
+      summary: `A RAG chatbot that gives farmers livestock health guidance. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Herders describe the symptoms or send a photo, in Somali, English or a mix of both.",
-        "Answers come only from a reviewed knowledge base of 22 diseases of camels, goats, sheep and cattle, found with RAG.",
-        "For urgent cases it looks up a vet in the herder's region.",
+        "It answers from a curated base of 22 diseases of camels, goats, sheep and cattle, not from the model alone.",
+        "It finds the closest disease with Gemini embeddings and cosine similarity.",
+        "Farmers can send a photo, and it replies in Somali or English.",
+        "Urgent cases are pointed to the nearest vet.",
       ],
       stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Gemini", "RAG"],
       links: [{ kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/livestock-doctor` }],
@@ -177,14 +216,12 @@ export const profile = profileSchema.parse({
     {
       name: "Price Agent",
       icon: IconKey.tag,
-      summary: "Finds real sellers and prices for a product, instead of letting the model guess.",
+      summary: `A shopping price comparison agent that finds real sellers and prices. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Six stages: understand, search, verify, match, normalise and rank.",
-        "Every price has to survive a real web search, a page fetch and a match check before it's shown.",
-        "Normalising and ranking are plain functions, not model calls.",
-        "The pipeline runs in the background on Inngest while the page shows its progress.",
+        "A multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
+        "Every result is checked against a real web page before it's shown, to cut down on made-up sellers and prices.",
       ],
-      stack: ["Next.js", "TypeScript", "Inngest AgentKit", "Gemini", "Vercel AI SDK", "Serper"],
+      stack: ["Next.js", "TypeScript", "Inngest AgentKit", "Gemini", "Serper"],
       links: [{ kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/price-agent` }],
     },
   ],
@@ -274,19 +311,56 @@ export const profile = profileSchema.parse({
     {
       title: "BSc in Computer Science",
       icon: IconKey.school,
-      school: "Somali National University",
-      period: "2026",
+      school: SNU,
+      logo: LOGOS.snu,
+      period: "Sep 2021 – Feb 2026",
       isFinished: true,
     },
     {
       title: "Full-Stack and AI Engineering programme",
       icon: IconKey.bookOpen,
-      school: "Dugsiiye",
+      school: DUGSIIYE,
+      logo: LOGOS.dugsiiye,
       details: "Online, a two-year programme",
-      period: "March 2025 – present",
+      period: "Mar 2025 – Feb 2027",
       isFinished: false,
       notes:
         "I've completed all the courses and mentor-reviewed exercises, and the certificate is pending. It covered HTML, CSS, Tailwind, JavaScript, TypeScript, React, SQL and MongoDB, Node.js and Express, MERN, Next.js, React Native, Docker and VPS deployment, and SaaS engineering. It also covered AI engineering: LLM apps, RAG, multi-agent systems and agentic coding with Claude Code.",
+    },
+    {
+      title: "Secondary school",
+      icon: IconKey.school,
+      school: AL_IMRA,
+      logo: LOGOS.alImra,
+      period: "2021",
+      isFinished: true,
+    },
+  ],
+  awards: [
+    {
+      title: "Dugsiiye scholarship",
+      icon: IconKey.medal,
+      issuer: DUGSIIYE,
+      logo: LOGOS.dugsiiye,
+      issueDate: "Mar 2025",
+      notes: "I was one of the six scholarship winners Dugsiiye named.",
+    },
+    {
+      title: "Internship completion certificate",
+      icon: IconKey.badgeCheck,
+      issuer: TASKPLETE,
+      logo: LOGOS.taskplete,
+      issueDate: "Oct 2025",
+      notes:
+        "For six months as a Full-Stack Developer, from May to October 2025, on both the front end and the back end.",
+    },
+    {
+      title: "Certificate of honour",
+      icon: IconKey.award,
+      issuer: AL_IMRA,
+      logo: LOGOS.alImra,
+      issueDate: "2021",
+      notes: "For being first in my class.",
     },
   ],
   contacts: [
@@ -309,7 +383,6 @@ export const profile = profileSchema.parse({
       href: GITHUB_URL,
     },
     { kind: ContactKind.x, label: "X", value: "@injineerdaacad", href: X_URL },
-    { kind: ContactKind.kalsooni, label: "Kalsooni", value: "kalsooni.com", href: KALSOONI_URL },
     {
       kind: ContactKind.kalsooniEmail,
       label: "Kalsooni email",
@@ -317,6 +390,6 @@ export const profile = profileSchema.parse({
       href: "mailto:info@kalsooni.com",
     },
   ],
-  sameAs: [GITHUB_URL, LINKEDIN_URL, X_URL],
+  sameAs: [GITHUB_URL, LINKEDIN_URL, X_URL, FACEBOOK_URL],
   siteSource: `${GITHUB_URL}/injineerdaacad.github.io`,
 });

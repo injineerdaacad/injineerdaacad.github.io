@@ -7,6 +7,10 @@ export const OG_IMAGE_PATH = "/og-image.png";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_LOCALE = "en_US";
+export const PROFILE_PHOTO_PATH = "/images/profile.jpg";
+export const PROFILE_PHOTO_WEBP_PATH = "/images/profile.webp";
+export const PROFILE_PHOTO_WIDTH = 682;
+export const PROFILE_PHOTO_HEIGHT = 960;
 export const CONTENT_ID = "content";
 export const MAILTO_SCHEME = "mailto:";
 
@@ -24,6 +28,7 @@ export const SectionId = {
   projects: "projects",
   skills: "skills",
   education: "education",
+  awards: "awards",
   contact: "contact",
 } as const;
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
@@ -48,7 +53,6 @@ export const ContactKind = {
   linkedIn: "linked_in",
   gitHub: "git_hub",
   x: "x",
-  kalsooni: "kalsooni",
   kalsooniEmail: "kalsooni_email",
 } as const;
 export type ContactKind = (typeof ContactKind)[keyof typeof ContactKind];
@@ -73,5 +77,8 @@ export const IconKey = {
   cloud: "cloud",
   shield: "shield",
   plug: "plug",
+  medal: "medal",
+  badgeCheck: "badge_check",
+  award: "award",
 } as const;
 export type IconKey = (typeof IconKey)[keyof typeof IconKey];

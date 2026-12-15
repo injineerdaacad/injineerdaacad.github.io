@@ -1,6 +1,8 @@
-// The framed card of one subject, the coloured tile beside a title, and the bordered table.
+// The framed card of one subject, the coloured tile or logo beside a title, and the bordered table.
 import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
+import type { LogoInput } from "@/content/schema";
 import { buildClasses } from "./class-names";
 import { Sentences } from "./sentences";
 import type { ChartTone } from "./tones";
@@ -45,10 +47,26 @@ export function ToneTile({
   );
 }
 
+// Multiply turns a logo's white paper into the tile's colour, so it sits on the tile cleanly.
+export function LogoTile({ logo }: { readonly logo: LogoInput }) {
+  return (
+    <span className="isolate flex h-14 w-28 shrink-0 items-center justify-center rounded-lg border border-border bg-logo-tile p-1.5">
+      <Image
+        src={logo.src}
+        alt={logo.alt}
+        width={logo.width}
+        height={logo.height}
+        className="h-full w-full object-contain mix-blend-multiply"
+      />
+    </span>
+  );
+}
+
 export function SectionCard({
   id,
   title,
   icon,
+  logo,
   tone,
   description,
   meta,
@@ -58,6 +76,7 @@ export function SectionCard({
   readonly id: string;
   readonly title: string;
   readonly icon: LucideIcon;
+  readonly logo?: LogoInput;
   readonly tone: ChartTone;
   readonly description?: string;
   readonly meta?: ReactNode;
@@ -76,7 +95,11 @@ export function SectionCard({
       )}
     >
       <div className="flex min-w-0 items-start gap-3">
-        <ToneTile icon={icon} tone={tone} swingOn="card" />
+        {logo === undefined ? (
+          <ToneTile icon={icon} tone={tone} swingOn="card" />
+        ) : (
+          <LogoTile logo={logo} />
+        )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h3 id={id} className="font-display text-lg leading-snug font-bold break-words">

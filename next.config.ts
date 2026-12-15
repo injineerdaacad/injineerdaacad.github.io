@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   output: "export",
   reactStrictMode: true,
 
-  // GitHub Pages can't run the image optimiser, and the site uses no next/image anyway.
+  // GitHub Pages can't run the image optimiser, so next/image serves each file as it is.
   images: { unoptimized: true },
 };
 

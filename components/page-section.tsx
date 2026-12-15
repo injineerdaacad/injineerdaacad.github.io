@@ -1,5 +1,6 @@
 // One section of the page: its anchor, its title beside a coloured tile, and its description.
 import {
+  Award,
   BriefcaseBusiness,
   Building2,
   FolderGit2,
@@ -24,6 +25,7 @@ export const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   [SectionId.projects]: FolderGit2,
   [SectionId.skills]: Wrench,
   [SectionId.education]: GraduationCap,
+  [SectionId.awards]: Award,
   [SectionId.contact]: Mail,
 };
 

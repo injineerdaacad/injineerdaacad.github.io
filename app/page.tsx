@@ -1,5 +1,6 @@
 // The home page: every section of the profile, in the order the menu lists them.
 import { AboutSection } from "@/components/about-section";
+import { AwardsSection } from "@/components/awards-section";
 import { ContactSection } from "@/components/contact-section";
 import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
@@ -23,6 +24,7 @@ export default function HomePage() {
         <ProjectsSection />
         <SkillsSection />
         <EducationSection />
+        <AwardsSection />
         <ContactSection />
       </main>
 

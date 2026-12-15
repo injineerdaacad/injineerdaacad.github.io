@@ -1,13 +1,5 @@
 // The places to reach me, each a card that opens it.
-import {
-  AtSign,
-  BriefcaseBusiness,
-  Building2,
-  FolderGit2,
-  Inbox,
-  type LucideIcon,
-  Mail,
-} from "lucide-react";
+import { AtSign, BriefcaseBusiness, FolderGit2, Inbox, type LucideIcon, Mail } from "lucide-react";
 import { ContactKind, SectionId } from "@/content/constants";
 import { profile } from "@/content/profile";
 import { ToneTile } from "./card";
@@ -20,7 +12,6 @@ const CONTACT_ICONS: Record<ContactKind, LucideIcon> = {
   [ContactKind.linkedIn]: BriefcaseBusiness,
   [ContactKind.gitHub]: FolderGit2,
   [ContactKind.x]: AtSign,
-  [ContactKind.kalsooni]: Building2,
   [ContactKind.kalsooniEmail]: Inbox,
 };
 

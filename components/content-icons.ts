@@ -1,5 +1,7 @@
 // The Lucide icon each of the content's icon keys draws.
 import {
+  Award,
+  BadgeCheck,
   BookOpen,
   Bus,
   Cloud,
@@ -11,6 +13,7 @@ import {
   HeartPulse,
   Layers,
   type LucideIcon,
+  Medal,
   PanelsTopLeft,
   Plane,
   Plug,
@@ -45,6 +48,9 @@ export const CONTENT_ICONS: Record<IconKey, LucideIcon> = {
   [IconKey.cloud]: Cloud,
   [IconKey.shield]: ShieldCheck,
   [IconKey.plug]: Plug,
+  [IconKey.medal]: Medal,
+  [IconKey.badgeCheck]: BadgeCheck,
+  [IconKey.award]: Award,
 };
 
 export const LINK_ICONS: Record<LinkKind, LucideIcon> = {

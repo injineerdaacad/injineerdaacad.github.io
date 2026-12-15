@@ -17,7 +17,7 @@ const JOB_ICONS: Record<JobKind, LucideIcon> = {
 };
 
 const HIGHLIGHT_COLUMNS = [
-  { key: "product", label: messages.experience.productColumn, className: "w-1/3" },
+  { key: "area", label: messages.experience.areaColumn, className: "w-1/3" },
   { key: "work", label: messages.experience.workColumn },
 ];
 
@@ -67,6 +67,7 @@ export function ExperienceSection() {
               id={toCardId(SectionId.experience, index)}
               title={job.company}
               icon={JOB_ICONS[job.kind]}
+              logo={job.logo}
               tone={findCardTone(sectionIndex + index)}
               meta={<JobMeta job={job} />}
             >
