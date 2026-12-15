@@ -1,0 +1,254 @@
+/* The design tokens (Kalsooni ICT Solutions colours), their Tailwind names and the base rules. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #d9eae8;
+  --surface: #e9f6f4;
+  --surface-raised: #ecf8f7;
+  --surface-sunken: #d4e8e5;
+  --border: #c0d8d5;
+  --border-strong: #678984;
+  --text: #123631;
+  --text-muted: #3c625d;
+  --primary: #0f6b5f;
+  --primary-hover: #0b5a50;
+  --primary-pressed: #094a42;
+  --on-primary: #f2fbf9;
+  --primary-subtle: #d3e8e5;
+  --accent: #9e500a;
+  --info: #1f5ea6;
+  --info-subtle: #e6eef8;
+  --chart-1: #0f6b5f;
+  --chart-2: #9e500a;
+  --chart-3: #1f5ea6;
+  --chart-4: #676b1e;
+  --chart-5: #6b4a9e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #152825;
+  --surface: #1c302e;
+  --surface-raised: #243a38;
+  --surface-sunken: #112220;
+  --border: #3d5c58;
+  --border-strong: #6c8985;
+  --text: #e3eeec;
+  --text-muted: #a8bdba;
+  --primary: #3db5a2;
+  --primary-hover: #5cc6b5;
+  --primary-pressed: #7dd3c5;
+  --on-primary: #11322c;
+  --primary-subtle: #203f3b;
+  --accent: #eea052;
+  --info: #72a9ee;
+  --info-subtle: #15233a;
+  --chart-1: #3db5a2;
+  --chart-2: #eea052;
+  --chart-3: #72a9ee;
+  --chart-4: #c3c86a;
+  --chart-5: #b9a0ee;
+}
+
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --font-family-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline reference {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-on-primary: var(--on-primary);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-accent: var(--accent);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-*: initial;
+  --font-sans: var(--font-brand-sans, var(--font-family-sans));
+  --font-display: var(--font-brand-display, var(--font-family-display));
+  --font-mono: var(--font-family-mono);
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --ease-standard: var(--ease-standard);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard);
+  --animate-icon-float: icon-float 1.2s ease-in-out infinite;
+  --animate-icon-swing: icon-swing 600ms ease-in-out;
+}
+
+/* Only a start, so each entrance ends wherever the element's own classes put it. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -6deg;
+  }
+  50% {
+    translate: 0 -0.3125rem;
+    rotate: 6deg;
+  }
+}
+
+@keyframes icon-swing {
+  25% {
+    rotate: -14deg;
+    scale: 1.15;
+  }
+  50% {
+    rotate: 12deg;
+    scale: 1.15;
+  }
+  75% {
+    rotate: -6deg;
+  }
+}
+
+/* Inter's capital I is a bare stroke like l; cv08 gives it serifs, so Somali Iib isn't read lib. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--border-strong) var(--bg);
+    font-feature-settings: "cv08";
+    font-weight: 500;
+  }
+
+  /* The sticky bar would cover a section's title after a jump to it. */
+  :target {
+    scroll-margin-top: 7rem;
+  }
+
+  main :is(h1, h2) {
+    color: var(--primary);
+  }
+
+  dl > *,
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  a,
+  button {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  /* Tailwind 4 leaves buttons with the arrow cursor; anything clickable shows the hand. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  thead th {
+    white-space: nowrap;
+  }
+
+  table {
+    --border: color-mix(in srgb, var(--border-strong) 45%, var(--surface));
+  }
+
+  /* On the brand colour, everything takes the colours that show there: top bar, table head. */
+  .on-brand,
+  table > thead {
+    --brand: var(--primary);
+    --on-brand: var(--on-primary);
+    background-color: var(--brand);
+    color: var(--on-brand);
+  }
+
+  .on-brand > *,
+  table > thead > tr {
+    --surface: var(--brand);
+    --border: color-mix(in srgb, var(--on-brand) 35%, var(--brand));
+    --text: var(--on-brand);
+    --text-muted: var(--on-brand);
+    --primary: var(--on-brand);
+  }
+
+  table > thead > tr > th {
+    background-color: var(--brand);
+    text-align: center;
+  }
+
+  table > tbody > tr {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+
+    &:nth-child(even) {
+      background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+    }
+  }
+
+  @media (width >= 40rem) {
+    table :is(th, td) + :is(th, td) {
+      border-inline-start: 1px solid var(--border);
+    }
+  }
+
+  /* Lucide's own width, so an icon given another keeps it. */
+  .lucide[stroke-width="2"] {
+    stroke-width: 2.5;
+  }
+}
+
+/* Mixed with the page's background, which the brand bar doesn't change, so it reads there too. */
+.toned {
+  border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+  background-color: color-mix(in srgb, var(--tone) 14%, var(--bg));
+  color: var(--tone);
+
+  &:is(a, button):hover,
+  &:is([aria-current="true"], [aria-pressed="true"]) {
+    border-color: var(--tone);
+    background-color: var(--tone);
+    color: var(--bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}

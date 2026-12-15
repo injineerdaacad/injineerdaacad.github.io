@@ -1,0 +1,71 @@
+// Every word the site's screens show that isn't part of the profile itself.
+import { SectionId } from "./constants";
+
+export const messages = {
+  skipToContent: "Skip to the content",
+  sectionsLabel: "Sections",
+  sections: {
+    [SectionId.about]: { title: "About", description: "" },
+    [SectionId.kalsooni]: {
+      title: "Kalsooni",
+      description: "The company I founded, and the ERP it's building.",
+    },
+    [SectionId.experience]: {
+      title: "Experience",
+      description: "Where I've worked, newest first.",
+    },
+    [SectionId.projects]: {
+      title: "Projects",
+      description: "Things I've built that you can read the code of. Some are live.",
+    },
+    [SectionId.skills]: {
+      title: "Skills",
+      description: "The languages, tools and services I work with.",
+    },
+    [SectionId.education]: { title: "Education", description: "" },
+    [SectionId.contact]: {
+      title: "Contact",
+      description: "Write to me by email, or find me on LinkedIn, GitHub and X.",
+    },
+  },
+  about: {
+    emailMe: "Email me",
+    seeProjects: "See my projects",
+    location: "Based in",
+    now: "Now",
+  },
+  kalsooni: {
+    status: "Status",
+    stack: "Planned stack",
+    visit: "Visit",
+  },
+  experience: {
+    productColumn: "Product",
+    workColumn: "My Part",
+    tableLabel: "Products, and my part in each",
+  },
+  projects: {
+    stack: "Built with",
+  },
+  skills: {
+    areaColumn: "Area",
+    toolsColumn: "Languages and Tools",
+  },
+  footer: {
+    copyright: "©",
+    source: "Source code",
+    builtWith: "Built with Next.js and hosted on GitHub Pages.",
+  },
+  notFound: {
+    title: "This page isn't here",
+    description:
+      "The link may be old, or the address may have a typo. The home page has everything.",
+    home: "Go to the home page",
+  },
+  theme: {
+    label: "Colour theme",
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+  },
+} as const;

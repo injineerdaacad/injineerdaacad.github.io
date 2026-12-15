@@ -1,0 +1,74 @@
+// The introduction: who I am, what I build, and where to go from here.
+import { ArrowDown, Mail } from "lucide-react";
+import { MAILTO_SCHEME, SectionId } from "@/content/constants";
+import { messages } from "@/content/messages";
+import { profile } from "@/content/profile";
+import { CONTAINER_CLASS } from "./class-names";
+import { FactList } from "./fact-list";
+import { LinkButton } from "./link-button";
+import { toSectionHref, toTitleId } from "./page-section";
+import { Sentences } from "./sentences";
+import { findChartTone } from "./tones";
+
+export function AboutSection() {
+  const { person, intro, now, openTo } = profile;
+  const titleId = toTitleId(SectionId.about);
+
+  const facts = [
+    { key: "location", label: messages.about.location, value: person.location },
+    {
+      key: "now",
+      label: messages.about.now,
+      value: now.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      )),
+    },
+  ];
+
+  return (
+    <section
+      id={SectionId.about}
+      aria-labelledby={titleId}
+      className={`${CONTAINER_CLASS} grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start`}
+    >
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-bold text-accent">{person.alias}</p>
+
+          <h1
+            id={titleId}
+            className="font-display text-3xl leading-tight font-bold break-words sm:text-4xl"
+          >
+            {person.name}
+          </h1>
+
+          <p className="font-display text-lg font-semibold">{person.role}</p>
+        </div>
+
+        <p className="max-w-prose text-base break-words">
+          <Sentences>{intro}</Sentences>
+        </p>
+
+        <p className="max-w-prose break-words text-text-muted">{openTo}</p>
+
+        <div className="flex flex-wrap gap-2">
+          <LinkButton href={`${MAILTO_SCHEME}${person.email}`} icon={Mail}>
+            {messages.about.emailMe}
+          </LinkButton>
+
+          <LinkButton
+            href={toSectionHref(SectionId.projects)}
+            icon={ArrowDown}
+            tone={findChartTone(1)}
+          >
+            {messages.about.seeProjects}
+          </LinkButton>
+        </div>
+      </div>
+
+      <FactList facts={facts} isFramed />
+    </section>
+  );
+}
