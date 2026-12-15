@@ -32,6 +32,15 @@ export const profile = profileSchema.parse({
   person: {
     name: "Mohamed Ahmed Yusuf",
     alias: "Eng. Honest",
+    knownAs: "Known as Eng. Honest (Injineer Daacad in Somali)",
+    alternateNames: [
+      "Eng. Honest",
+      "Injineer Daacad",
+      "injineerdaacad",
+      "Mohamed Ahmed Yuusuf",
+      "Maxamed Axmed Yuusuf",
+      "Eng. Mohamed Ahmed Yusuf",
+    ],
     role: "Full-Stack, AI & DevOps Engineer",
     city: "Mogadishu",
     country: "Somalia",
@@ -43,7 +52,7 @@ export const profile = profileSchema.parse({
     handle: "injineerdaacad",
   },
   summary:
-    "I'm Mohamed Ahmed Yusuf, a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
+    "I'm Mohamed Ahmed Yusuf (Eng. Honest), a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
   intro: [
     "I build business software: ERP systems, the APIs behind them, and the web and mobile apps that use them. I work in Python with Flask, and in TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
     "I'm a full-stack and DevOps engineer at Bulaal Consultancy, and I founded Kalsooni ICT Solutions to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at Taskplete ICT on InfinitiERP, where I was the main developer of the airline and travel agency products.",

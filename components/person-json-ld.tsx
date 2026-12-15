@@ -17,7 +17,7 @@ function buildPersonJsonLd() {
       "@type": "Person",
       "@id": PERSON_ID,
       name: person.name,
-      alternateName: person.alias,
+      alternateName: person.alternateNames,
       image: `${SITE_URL}${PROFILE_PHOTO_PATH}`,
       jobTitle: person.role,
       knowsLanguage: person.languages.map((language) => language.code),

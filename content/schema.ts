@@ -38,6 +38,8 @@ export type LanguageInput = z.infer<typeof languageSchema>;
 export const personSchema = z.object({
   name: textSchema,
   alias: textSchema,
+  knownAs: textSchema,
+  alternateNames: z.array(textSchema).min(1),
   role: textSchema,
   city: textSchema,
   country: textSchema,

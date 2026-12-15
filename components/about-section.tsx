@@ -45,7 +45,7 @@ export function AboutSection() {
     >
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-accent">{person.alias}</p>
+          <p className="text-sm font-bold text-accent">{person.knownAs}</p>
 
           <h1
             id={titleId}
