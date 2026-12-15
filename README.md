@@ -2,7 +2,7 @@
 
 My personal website: who I am, the work I've done, and how to reach me. It lives at [injineerdaacad.dev](https://injineerdaacad.dev).
 
-It's one page, built ahead of time into plain HTML. There's no server, no database, no analytics and no trackers.
+It's one page in English at `/` and the same page in Somali at `/so/`, built ahead of time into plain HTML. There's no server, no database, no analytics and no trackers.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.4-0f6b5f?style=flat&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-1f5ea6?style=flat&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-9e500a?style=flat&logo=tailwindcss&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Actions-6b4a9e?style=flat&logo=githubpages&logoColor=white)
 
@@ -10,13 +10,15 @@ It's one page, built ahead of time into plain HTML. There's no server, no databa
 
 1. **About:** a short introduction and my photo.
 2. **Kalsooni:** the ERP my company is building, in plain words.
-3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete ICT and Somali National University (SNU), each with its logo.
+3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete and Somali National University (SNU), each with its logo.
 4. **Projects:** the Online Voting System, SITS, Livestock Doctor and Price Agent, each with its stack and links.
 5. **Skills** and **Education**.
 6. **Certificates and awards:** named only; the documents themselves are never published.
 7. **Contact**.
 
-Everything it says comes from my CV, my GitHub and LinkedIn profiles, and my certificates. Names and dates match my other profiles exactly.
+Everything it says comes from my CV and `profiles.md` in my career notes, then my GitHub and LinkedIn profiles and my certificates. Names and dates match my other profiles exactly.
+
+Each page names me the way people search for me in its language. The English page says Mohamed Ahmed Yusuf, Eng. Mohamed Ahmed Yusuf and Eng. Honest. The Somali page says Maxamed Axmed Yuusuf, Injineer Maxamed Axmed Yuusuf and Injineer Daacad. Both pages link to each other with `hreflang`, and both are in the sitemap.
 
 ## Stack
 
@@ -40,28 +42,33 @@ The site follows the same rules and design as Kalsooni. The colours are Kalsooni
 
 ```
 app/
-  layout.tsx       fonts, metadata, the theme script
-  page.tsx         the one page, section by section
-  not-found.tsx    the 404 page
-  robots.ts        robots.txt
-  sitemap.ts       sitemap.xml
-  icon.svg         the browser tab's icon
-  globals.css      colour tokens and base rules
-components/        the sections and the pieces they share (cards, tables, buttons, theme switch)
+  (en)/                 the English page at /, with its own root layout (lang="en")
+  (so)/so/              the Somali page at /so/, with its own root layout (lang="so")
+  global-not-found.tsx  the 404 page
+  robots.ts             robots.txt
+  sitemap.ts            sitemap.xml, both pages
+  icon.svg              the browser tab's icon
+  globals.css           colour tokens and base rules
+components/             the sections and the pieces they share (cards, tables, buttons, theme and language switches)
 content/
-  profile.ts       everything the site says about me
-  messages.ts      the words on buttons, headings and labels
-  schema.ts        the Zod schemas the content is checked against
-  constants.ts     fixed lists and addresses
+  facts.ts              what reads the same in both languages: names, addresses, logos, stacks
+  profile-en.ts         what the English page says about me
+  profile-so.ts         what the Somali page says about me
+  messages-en.ts        the English words on buttons, headings and labels
+  messages-so.ts        the Somali words on buttons, headings and labels
+  locales.ts            picks a page's profile and words by its language
+  schema.ts             the Zod schemas the content is checked against
+  constants.ts          fixed lists and addresses
 public/
-  CNAME            the custom domain, carried into every build
-  og-image.png     the picture link previews show
-  images/          my photo, and the logos of the places I've worked and studied
+  CNAME                 the custom domain, carried into every build
+  og-image.png          the picture English link previews show
+  og-image-so.png       the picture Somali link previews show
+  images/               my photos, and the logos of the places I've worked and studied
 .github/workflows/
   pages.yml        build and publish to GitHub Pages
 ```
 
-To change what the site says, edit `content/profile.ts`. If something doesn't match its schema, the build stops and says which field is wrong.
+To change what the site says, edit `content/profile-en.ts` and `content/profile-so.ts` together, and `content/facts.ts` for anything both share. If something doesn't match its schema, the build stops and says which field is wrong.
 
 ## Running it locally
 
