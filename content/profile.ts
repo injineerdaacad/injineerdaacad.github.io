@@ -35,6 +35,10 @@ export const profile = profileSchema.parse({
     role: "Full-Stack, AI & DevOps Engineer",
     city: "Mogadishu",
     country: "Somalia",
+    languages: [
+      { label: "Somali (native)", code: "so" },
+      { label: "English", code: "en" },
+    ],
     email: "injineerdaacad@gmail.com",
     handle: "injineerdaacad",
   },
@@ -180,8 +184,12 @@ export const profile = profileSchema.parse({
       ],
       links: [
         { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/online-voting-system` },
-        { kind: LinkKind.live, label: "Admin dashboard", href: "https://ovs.kalsooni.com" },
-        { kind: LinkKind.live, label: "Student app (web)", href: "https://vote.kalsooni.com" },
+        { kind: LinkKind.live, label: "Admin dashboard", href: "https://ovs.injineerdaacad.dev" },
+        {
+          kind: LinkKind.live,
+          label: "Student app (web)",
+          href: "https://vote.injineerdaacad.dev",
+        },
       ],
     },
     {
@@ -197,7 +205,7 @@ export const profile = profileSchema.parse({
       stack: ["React", "Vite", "Tailwind CSS", "Supabase"],
       links: [
         { kind: LinkKind.code, label: "Code", href: `${GITHUB_URL}/sits` },
-        { kind: LinkKind.live, label: "Live site", href: "https://sits.kalsooni.com" },
+        { kind: LinkKind.live, label: "Live site", href: "https://sits.injineerdaacad.dev" },
       ],
     },
     {
@@ -360,7 +368,7 @@ export const profile = profileSchema.parse({
       issuer: AL_IMRA,
       logo: LOGOS.alImra,
       issueDate: "2021",
-      notes: "For being first in my class.",
+      notes: "Best student in the class.",
     },
   ],
   contacts: [

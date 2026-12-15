@@ -18,6 +18,15 @@ export function AboutSection() {
   const facts = [
     { key: "location", label: messages.about.location, value: `${person.city}, ${person.country}` },
     {
+      key: "languages",
+      label: messages.about.languages,
+      value: person.languages.map((language) => (
+        <span key={language.code} className="block">
+          {language.label}
+        </span>
+      )),
+    },
+    {
       key: "now",
       label: messages.about.now,
       value: now.map((line) => (

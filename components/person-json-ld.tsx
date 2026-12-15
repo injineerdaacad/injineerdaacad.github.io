@@ -20,6 +20,7 @@ function buildPersonJsonLd() {
       alternateName: person.alias,
       image: `${SITE_URL}${PROFILE_PHOTO_PATH}`,
       jobTitle: person.role,
+      knowsLanguage: person.languages.map((language) => language.code),
       description: summary,
       url: `${SITE_URL}${HOME_PATH}`,
       email: `${MAILTO_SCHEME}${person.email}`,

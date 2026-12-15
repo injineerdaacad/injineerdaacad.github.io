@@ -28,6 +28,12 @@ export const logoSchema = z.object({
 });
 export type LogoInput = z.infer<typeof logoSchema>;
 
+export const languageSchema = z.object({
+  label: textSchema,
+  code: z.string().regex(/^[a-z]{2}$/),
+});
+export type LanguageInput = z.infer<typeof languageSchema>;
+
 // No given or family name: Somali names are patronymic, so the last name isn't a surname.
 export const personSchema = z.object({
   name: textSchema,
@@ -35,6 +41,7 @@ export const personSchema = z.object({
   role: textSchema,
   city: textSchema,
   country: textSchema,
+  languages: z.array(languageSchema).min(1),
   email: z.email(),
   handle: textSchema,
 });

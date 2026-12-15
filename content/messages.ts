@@ -36,6 +36,7 @@ export const messages = {
     emailMe: "Email me",
     seeProjects: "See my projects",
     location: "Based in",
+    languages: "Languages",
     now: "Now",
   },
   kalsooni: {
