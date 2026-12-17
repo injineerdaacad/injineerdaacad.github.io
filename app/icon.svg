@@ -1,6 +1,6 @@
 <!-- The browser tab's icon: an M in the brand colour, drawn as a path so no font is needed. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>Mohamed Ahmed Yusuf</title>
+  <title>Eng. Mohamed Ahmed Yusuf</title>
   <rect width="32" height="32" rx="7" fill="#0f6b5f"/>
   <path d="M9 23V9.5l7 8.5 7-8.5V23" fill="none" stroke="#f2fbf9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
