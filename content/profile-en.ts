@@ -151,7 +151,7 @@ export const profileEn = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "An election platform for Somali National University, with an admin dashboard, a student mobile app and a shared API.",
+        "An election platform for universities, with an admin dashboard, a student mobile app and a shared API.",
       points: [
         "Each student can vote once in an election, and the database itself enforces it.",
         "Results update live over Socket.IO.",
@@ -159,6 +159,7 @@ export const profileEn = profileSchema.parse({
         "Three user roles, each with its own access.",
         "It runs on Vercel behind Cloudflare.",
       ],
+      isSmall: false,
       stack: ProjectStack.ovs,
       links: [
         { kind: LinkKind.code, label: "Code", href: ProjectUrl.ovsCode },
@@ -176,6 +177,7 @@ export const profileEn = profileSchema.parse({
         "Super Admins, Admins and Users each get their own dashboard, and Supabase Row Level Security enforces the roles in the database.",
         "It runs on Vercel.",
       ],
+      isSmall: true,
       stack: ProjectStack.sits,
       links: [
         { kind: LinkKind.code, label: "Code", href: ProjectUrl.sitsCode },
@@ -192,6 +194,7 @@ export const profileEn = profileSchema.parse({
         "Farmers can send a photo, and it replies in Somali or English.",
         "Urgent cases are pointed to the nearest vet.",
       ],
+      isSmall: true,
       stack: ProjectStack.livestockDoctor,
       links: [{ kind: LinkKind.code, label: "Code", href: ProjectUrl.livestockDoctorCode }],
     },
@@ -203,6 +206,7 @@ export const profileEn = profileSchema.parse({
         "A multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
         "Every result is checked against a real web page before it's shown, to cut down on made-up sellers and prices.",
       ],
+      isSmall: true,
       stack: ProjectStack.priceAgent,
       links: [{ kind: LinkKind.code, label: "Code", href: ProjectUrl.priceAgentCode }],
     },
