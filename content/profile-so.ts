@@ -28,7 +28,7 @@ export const profileSo = profileSchema.parse({
     knownAs: "Waxaa la igu yaqaan Injineer Daacad",
     otherLanguageName: {
       label: "Af Ingiriisi:",
-      name: "Eng. Mohamed Ahmed Yusuf (Eng. Honest)",
+      name: "Eng. Mohamed Ahmed Yusuf (Engineer Honest)",
       code: "en",
     },
     role: "Injineer Full-Stack, AI & DevOps",
@@ -43,7 +43,7 @@ export const profileSo = profileSchema.parse({
   },
   pageTitle: "Injineer Maxamed Axmed Yuusuf (Injineer Daacad) · Full-Stack, AI & DevOps · Muqdisho",
   summary:
-    "Waxaan ahay Injineer Maxamed Axmed Yuusuf (Injineer Daacad, af Ingiriisi Eng. Honest), injineer Full-Stack, AI & DevOps ah oo jooga Muqdisho, Soomaaliya, waxaanan aasaasay Kalsooni ICT Solutions. Waxaan dhisaa nidaamyada ERP iyo app-yada ku shaqeeya.",
+    "Waxaan ahay Injineer Maxamed Axmed Yuusuf (Injineer Daacad, af Ingiriisi Engineer Honest), injineer Full-Stack, AI & DevOps ah oo jooga Muqdisho, Soomaaliya, waxaanan aasaasay Kalsooni ICT Solutions. Waxaan dhisaa nidaamyada ERP iyo app-yada ku shaqeeya.",
   intro: [
     "Waxaan dhisaa software-ka ganacsiga: nidaamyada ERP, API-yada ka dambeeya, iyo app-yada web iyo mobile ee isticmaala. Waxaan ku shaqeeyaa Python (Flask) iyo TypeScript (MERN stack, Next.js iyo React Native). Inta badan shaqadaydu waa back end: xisaabaadka, HR, warbixinnada, REST API-yada, lacag-bixinta iyo amniga.",
     `Waxaan injineer full-stack iyo DevOps ka ahay ${bulaal.name}, waxaanan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor waxaan sannad iyo bar ka shaqeeyay ${taskplete.name} oo aan ka dhisayay InfinitiERP, halkaas oo aan ahaa horumariyaha ugu weyn ee nidaamyada shirkadaha diyaaradaha iyo wakaaladaha safarka.`,
