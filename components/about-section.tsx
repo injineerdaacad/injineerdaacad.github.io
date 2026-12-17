@@ -54,6 +54,13 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
             {person.name}
           </h1>
 
+          <p className="text-sm text-text-muted">
+            {person.otherLanguageName.label}{" "}
+            <span lang={person.otherLanguageName.code} className="font-semibold">
+              {person.otherLanguageName.name}
+            </span>
+          </p>
+
           <p className="font-display text-lg font-semibold">{person.role}</p>
         </div>
 
