@@ -152,7 +152,7 @@ export const profileSo = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "Nidaam doorasho oo loogu talagalay Jaamacadda Ummadda Soomaaliyeed, oo leh dashboard maamul, app mobile oo ardayda ah iyo API ay wadaagaan.",
+        "Nidaam doorasho oo loogu talagalay jaamacadaha, oo leh dashboard maamul, app mobile oo ardayda ah iyo API ay wadaagaan.",
       points: [
         "Arday kastaa hal mar ayuu doorasho ku codeyn karaa, database-ka laftiisaana wuu xaqiijiyaa.",
         "Natiijooyinku si toos ah ayay isu cusboonaysiiyaan iyadoo la adeegsanayo Socket.IO.",
@@ -160,6 +160,7 @@ export const profileSo = profileSchema.parse({
         "Saddex door oo isticmaale, mid kastaa awoodiisa gaarka ah.",
         "Wuxuu ku shaqeeyaa Vercel oo ka dambeeya Cloudflare.",
       ],
+      isSmall: false,
       stack: ProjectStack.ovs,
       links: [
         { kind: LinkKind.code, label: "Code-ka", href: ProjectUrl.ovsCode },
@@ -178,6 +179,7 @@ export const profileSo = profileSchema.parse({
         "Super Admin, Admin iyo User mid kastaa wuxuu leeyahay dashboard u gaar ah, Supabase Row Level Security ayaana doorarka ku xaqiijisa database-ka.",
         "Wuxuu ku shaqeeyaa Vercel.",
       ],
+      isSmall: true,
       stack: ProjectStack.sits,
       links: [
         { kind: LinkKind.code, label: "Code-ka", href: ProjectUrl.sitsCode },
@@ -194,6 +196,7 @@ export const profileSo = profileSchema.parse({
         "Xoolo-dhaqatadu sawir ayay soo diri karaan, wuxuuna ku jawaabaa af-Soomaali ama Ingiriisi.",
         "Xaaladaha degdegga ah waxaa loo tilmaamaa dhakhtarka xoolaha ee ugu dhow.",
       ],
+      isSmall: true,
       stack: ProjectStack.livestockDoctor,
       links: [{ kind: LinkKind.code, label: "Code-ka", href: ProjectUrl.livestockDoctorCode }],
     },
@@ -205,6 +208,7 @@ export const profileSo = profileSchema.parse({
         "Pipeline multi-agent ah oo lix marxaladood leh: fahamka alaabta, raadinta, xaqiijinta, isbarbardhigga, isku-habaynta iyo kala-horreysiinta.",
         "Natiijo kasta waxaa lagu hubiyaa bog web oo dhab ah ka hor inta aan la muujin, si loo yareeyo iibiyeyaal iyo qiimayaal been ah.",
       ],
+      isSmall: true,
       stack: ProjectStack.priceAgent,
       links: [{ kind: LinkKind.code, label: "Code-ka", href: ProjectUrl.priceAgentCode }],
     },
