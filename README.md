@@ -18,7 +18,7 @@ It's one page in English at `/` and the same page in Somali at `/so/`, built ahe
 
 Everything it says comes from my CV and `profiles.md` in my career notes, then my GitHub and LinkedIn profiles and my certificates. Names and dates match my other profiles exactly.
 
-Each page names me the way people search for me in its language. The English page says Mohamed Ahmed Yusuf, Eng. Mohamed Ahmed Yusuf and Eng. Honest. The Somali page says Maxamed Axmed Yuusuf, Injineer Maxamed Axmed Yuusuf and Injineer Daacad. Both pages link to each other with `hreflang`, and both are in the sitemap.
+My name is written one way in each language, with the title and the nickname: **Eng. Mohamed Ahmed Yusuf (Eng. Honest)** in English and **Injineer Maxamed Axmed Yuusuf (Injineer Daacad)** in Somali. Each page also says the other language's form once, so a search in either finds both. The data for search engines lists the forms without a title too. Both pages link to each other with `hreflang`, and both are in the sitemap.
 
 ## Stack
 
@@ -61,6 +61,8 @@ content/
   constants.ts          fixed lists and addresses
 public/
   CNAME                 the custom domain, carried into every build
+  images/icons/         the logo as PNG files, for phones and search engines
+  manifest.webmanifest  my name and logo when the site is added to a phone's home screen
   og-image.png          the picture English link previews show
   og-image-so.png       the picture Somali link previews show
   images/               my photos, and the logos of the places I've worked and studied

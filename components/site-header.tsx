@@ -1,9 +1,10 @@
-// The top bar in the brand colour: my name, the menu of sections, the language and theme switches.
+// The top bar in the brand colour: my logo and name, the menu of sections, the language and theme switches.
 import { CONTENT_ID, LOCALE_PATHS, type Locale, SECTION_ORDER } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { buildClasses, CONTAINER_CLASS, FOCUS_RING, SEGMENT_CLASS } from "./class-names";
 import { LanguageSwitch } from "./language-switch";
 import { SECTION_ICONS, toSectionHref } from "./page-section";
+import { SiteMark } from "./site-mark";
 import { ThemeSwitch } from "./theme-switch";
 import { findChartTone } from "./tones";
 
@@ -26,12 +27,15 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a
             href={LOCALE_PATHS[locale]}
-            className={buildClasses("flex min-w-0 flex-col rounded-sm", FOCUS_RING)}
+            className={buildClasses("flex min-w-0 items-center gap-3 rounded-sm", FOCUS_RING)}
           >
-            <span className="font-display text-lg leading-tight font-bold break-words">
-              {profile.person.name}
+            <SiteMark />
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display text-lg leading-tight font-bold break-words">
+                {profile.person.name}
+              </span>
+              <span className="text-sm font-semibold">{profile.person.alias}</span>
             </span>
-            <span className="text-sm font-semibold">{profile.person.alias}</span>
           </a>
 
           <div className="flex flex-wrap items-center gap-2">

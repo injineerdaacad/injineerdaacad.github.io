@@ -10,15 +10,16 @@ export const KALSOONI_EMAIL = "info@kalsooni.com";
 
 export const SAME_AS = [GITHUB_URL, LINKEDIN_URL, X_URL, FACEBOOK_URL];
 
-// The owner's name rule: English forms in English text, Somali forms in Somali text, never a fourth name.
-export const PERSON_NAME = "Mohamed Ahmed Yusuf";
+// The owner's name rule: shown with the title everywhere, in each page's language, never a fourth name.
+export const PERSON_NAME = "Eng. Mohamed Ahmed Yusuf";
 export const PERSON_ALTERNATE_NAMES = [
-  "Eng. Mohamed Ahmed Yusuf",
+  "Mohamed Ahmed Yusuf",
   "Eng. Honest",
   "Engineer Honest",
-  "Maxamed Axmed Yuusuf",
   "Injineer Maxamed Axmed Yuusuf",
+  "Maxamed Axmed Yuusuf",
   "Injineer Daacad",
+  HANDLE,
 ];
 export const PERSON_CITY = "Mogadishu";
 export const PERSON_COUNTRY_CODE = "SO";

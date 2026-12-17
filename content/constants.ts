@@ -2,6 +2,7 @@
 export const SITE_URL = "https://injineerdaacad.dev";
 export const HOME_PATH = "/";
 export const SITEMAP_PATH = "/sitemap.xml";
+export const MANIFEST_PATH = "/manifest.webmanifest";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const PROFILE_PHOTO_PATH = "/images/profile.jpg";
