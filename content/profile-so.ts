@@ -25,7 +25,6 @@ export const profileSo = profileSchema.parse({
   person: {
     name: "Injineer Maxamed Axmed Yuusuf",
     alias: "Injineer Daacad",
-    knownAs: "Waxaa la igu yaqaan Injineer Daacad",
     otherLanguageName: {
       label: "Af Ingiriisi:",
       name: "Eng. Mohamed Ahmed Yusuf (Engineer Honest)",
