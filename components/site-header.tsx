@@ -1,0 +1,68 @@
+// The top bar in the brand colour: my name, the menu of sections, the language and theme switches.
+import { CONTENT_ID, LOCALE_PATHS, type Locale, SECTION_ORDER } from "@/content/constants";
+import { LOCALIZED_CONTENT } from "@/content/locales";
+import { buildClasses, CONTAINER_CLASS, FOCUS_RING, SEGMENT_CLASS } from "./class-names";
+import { LanguageSwitch } from "./language-switch";
+import { SECTION_ICONS, toSectionHref } from "./page-section";
+import { ThemeSwitch } from "./theme-switch";
+import { findChartTone } from "./tones";
+
+export function SiteHeader({ locale }: { readonly locale: Locale }) {
+  const { profile, messages } = LOCALIZED_CONTENT[locale];
+
+  return (
+    <header className="on-brand z-10 md:sticky md:top-0">
+      <div className={`${CONTAINER_CLASS} flex flex-col gap-2 py-3`}>
+        <a
+          href={`#${CONTENT_ID}`}
+          className={buildClasses(
+            "sr-only rounded-md bg-surface px-3 py-2 font-semibold focus:not-sr-only focus:self-start",
+            FOCUS_RING,
+          )}
+        >
+          {messages.skipToContent}
+        </a>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <a
+            href={LOCALE_PATHS[locale]}
+            className={buildClasses("flex min-w-0 flex-col rounded-sm", FOCUS_RING)}
+          >
+            <span className="font-display text-lg leading-tight font-bold break-words">
+              {profile.person.name}
+            </span>
+            <span className="text-sm font-semibold">{profile.person.alias}</span>
+          </a>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <LanguageSwitch locale={locale} />
+            <ThemeSwitch labels={messages.theme} />
+          </div>
+        </div>
+
+        <nav
+          aria-label={messages.sectionsLabel}
+          className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+        >
+          <ul className="flex w-max gap-1.5 py-1 sm:w-auto sm:flex-wrap">
+            {SECTION_ORDER.map((id, index) => {
+              const Icon = SECTION_ICONS[id];
+
+              return (
+                <li key={id}>
+                  <a
+                    href={toSectionHref(locale, id)}
+                    className={buildClasses(SEGMENT_CLASS, findChartTone(index).toneClass)}
+                  >
+                    <Icon aria-hidden="true" />
+                    {messages.sections[id].title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

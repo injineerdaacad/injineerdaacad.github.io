@@ -1,56 +1,96 @@
 # injineerdaacad.dev
 
-My personal website: who I am, the work I've done, and how to reach me. It will live at [injineerdaacad.dev](https://injineerdaacad.dev).
+My personal website: who I am, the work I've done, and how to reach me. It lives at [injineerdaacad.dev](https://injineerdaacad.dev).
 
-> **Status:** I'm still building it. For now this page is what you'll see at the domain. The full site comes next.
+It's one page in English at `/` and the same page in Somali at `/so/`, built ahead of time into plain HTML. There's no server, no database, no analytics and no trackers.
 
-**Stack:** Next.js · TypeScript · Tailwind CSS
+![Next.js](https://img.shields.io/badge/Next.js-16.4-0f6b5f?style=flat&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-1f5ea6?style=flat&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-9e500a?style=flat&logo=tailwindcss&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Actions-6b4a9e?style=flat&logo=githubpages&logoColor=white)
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat&logo=githubpages&logoColor=white)
+## What's on it
 
-## What will be on it
+1. **About:** a short introduction and my photo.
+2. **Kalsooni:** the ERP my company is building, in plain words.
+3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete and Somali National University (SNU), each with its logo.
+4. **Projects:** the Online Voting System, SITS, Livestock Doctor and Price Agent, each with its stack and links.
+5. **Skills** and **Education**.
+6. **Certificates and awards:** named only; the documents themselves are never published.
+7. **Contact**.
 
-1. **About:** a short intro. I'm a full-stack, AI and DevOps engineer in Mogadishu.
-2. **Experience:** Kalsooni ICT Solutions → Bulaal Consultancy → Taskplete ICT → Somali National University.
-3. **Projects:** InfinitiERP (airline, travel agency and education products), the Online Voting System, SITS, and my AI tools.
-4. **Skills:** Python/Flask → MERN → Next.js → React Native → PostgreSQL, plus DevOps and AI.
-5. **Education:** BSc in Computer Science (SNU) and the Dugsiiye Full-Stack & AI programme.
-6. **Contact:** email, LinkedIn, GitHub, and my CV to download.
+Everything it says comes from my CV and `profiles.md` in my career notes, then my GitHub and LinkedIn profiles and my certificates. Names and dates match my other profiles exactly.
+
+Each page names me the way people search for me in its language. The English page says Mohamed Ahmed Yusuf, Eng. Mohamed Ahmed Yusuf and Eng. Honest. The Somali page says Maxamed Axmed Yuusuf, Injineer Maxamed Axmed Yuusuf and Injineer Daacad. Both pages link to each other with `hreflang`, and both are in the sitemap.
 
 ## Stack
 
-| Part | Choice |
-|---|---|
-| Framework | Next.js (App Router) with `output: 'export'`, so it builds to plain static HTML |
-| Language | TypeScript |
-| Styling | Tailwind CSS, with light and dark mode |
-| Hosting | GitHub Pages, deployed by GitHub Actions on every push to `main` |
-| Domain | `injineerdaacad.dev` on Cloudflare, with HTTPS |
+| Part            | Choice                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| Framework       | Next.js 16.4.6 (App Router) with `output: "export"`, so it builds to static files in `out/` |
+| UI              | React 19.3.1, Lucide icons                                                                  |
+| Language        | TypeScript 6.0.3, strict                                                                    |
+| Content         | Typed with Zod 4 and checked when the site is built                                         |
+| Styling         | Tailwind CSS 4.3.3, with light, dark and system themes                                      |
+| Lint and format | Biome 2.6.4                                                                                 |
+| Package manager | Bun 1.4.4                                                                                   |
+| Hosting         | GitHub Pages, deployed by GitHub Actions on every push to `main`                            |
+| Domain          | `injineerdaacad.dev`                                                                        |
 
-I picked Next.js because it's part of my day-to-day stack, so the site's code is also a sample of how I work. A static export means there's no server to run or pay for.
+Versions are pinned exactly. Installs never run a package's own scripts (`--ignore-scripts`).
 
-## Planned layout
+The site follows the same rules and design as Kalsooni. The colours are Kalsooni ICT Solutions' tokens. Neighbouring cards never share a colour, red is never used, and no background is pure white or black. Inter and Plus Jakarta Sans are downloaded once at build time and served from the site itself.
+
+## Layout
 
 ```
 app/
-  layout.tsx       # fonts, metadata, theme
-  page.tsx         # the single page with all sections
-components/        # Hero, Experience, Projects, Skills, Education, Contact
-content/           # experience, projects and skills as typed data
+  (en)/                 the English page at /, with its own root layout (lang="en")
+  (so)/so/              the Somali page at /so/, with its own root layout (lang="so")
+  global-not-found.tsx  the 404 page
+  robots.ts             robots.txt
+  sitemap.ts            sitemap.xml, both pages
+  icon.svg              the browser tab's icon
+  globals.css           colour tokens and base rules
+components/             the sections and the pieces they share (cards, tables, buttons, theme and language switches)
+content/
+  facts.ts              what reads the same in both languages: names, addresses, logos, stacks
+  profile-en.ts         what the English page says about me
+  profile-so.ts         what the Somali page says about me
+  messages-en.ts        the English words on buttons, headings and labels
+  messages-so.ts        the Somali words on buttons, headings and labels
+  locales.ts            picks a page's profile and words by its language
+  schema.ts             the Zod schemas the content is checked against
+  constants.ts          fixed lists and addresses
 public/
-  cv.pdf
-  CNAME
+  CNAME                 the custom domain, carried into every build
+  og-image.png          the picture English link previews show
+  og-image-so.png       the picture Somali link previews show
+  images/               my photos, and the logos of the places I've worked and studied
 .github/workflows/
-  deploy.yml       # build and publish to GitHub Pages
+  pages.yml        build and publish to GitHub Pages
 ```
 
-## Running it locally (once the code is in)
+To change what the site says, edit `content/profile-en.ts` and `content/profile-so.ts` together, and `content/facts.ts` for anything both share. If something doesn't match its schema, the build stops and says which field is wrong.
+
+## Running it locally
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # static files go to out/
+bun install --ignore-scripts
+bun dev                 # http://localhost:3000
+bun run check           # Biome: lint and format
+bun run typecheck       # route types, then tsc
+bun run build           # static files go to out/
 ```
+
+## Publishing
+
+`.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on every push to `main`. Its actions are pinned by commit SHA, and it asks only for the permissions Pages needs.
+
+Today the repository is served the old way, straight from the `main` branch. Before this site's branch is merged:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Merge the branch into `main`. The workflow builds the site and publishes it.
+
+The custom domain is kept in the Pages settings, and `public/CNAME` carries it into every build too. The `CNAME` at the root stays only so the branch-served site keeps its domain until the switch; it can go once Actions publishes the site.
 
 ## Contact
 
