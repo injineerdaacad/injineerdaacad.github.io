@@ -24,8 +24,8 @@ const DUGSIIYE_EXERCISE =
 export const profileEn = profileSchema.parse({
   person: {
     name: "Eng. Mohamed Ahmed Yusuf",
-    alias: "Eng. Honest",
-    knownAs: "Known as Engineer Honest (Eng. Honest)",
+    alias: "Engineer Honest",
+    knownAs: "Known as Engineer Honest",
     otherLanguageName: {
       label: "In Somali:",
       name: "Injineer Maxamed Axmed Yuusuf (Injineer Daacad)",
@@ -41,9 +41,9 @@ export const profileEn = profileSchema.parse({
     email: EMAIL,
     handle: HANDLE,
   },
-  pageTitle: "Eng. Mohamed Ahmed Yusuf (Eng. Honest) · Full-Stack, AI & DevOps · Mogadishu",
+  pageTitle: "Eng. Mohamed Ahmed Yusuf (Engineer Honest) · Full-Stack, AI & DevOps · Mogadishu",
   summary:
-    "I'm Eng. Mohamed Ahmed Yusuf (Eng. Honest, in Somali Injineer Daacad), a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
+    "I'm Eng. Mohamed Ahmed Yusuf (Engineer Honest, in Somali Injineer Daacad), a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
   intro: [
     "I build business software: ERP systems, the APIs behind them, and the web and mobile apps that use them. I work in Python with Flask, and in TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
     `I'm a full-stack and DevOps engineer at ${bulaal.name}, and I founded ${kalsooni.name} to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, where I was the main developer of the airline and travel agency products.`,
