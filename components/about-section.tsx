@@ -45,13 +45,11 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
     >
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-accent">{person.knownAs}</p>
-
           <h1
             id={titleId}
             className="font-display text-3xl leading-tight font-bold break-words sm:text-4xl"
           >
-            {person.name}
+            {person.name} <span className="text-accent">({person.alias})</span>
           </h1>
 
           <p className="text-sm text-text-muted">
