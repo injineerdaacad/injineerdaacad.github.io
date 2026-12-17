@@ -49,7 +49,7 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
             id={titleId}
             className="font-display text-3xl leading-tight font-bold break-words sm:text-4xl"
           >
-            {person.name} <span className="text-accent">({person.alias})</span>
+            {person.name} <span className="text-accent">{`(${person.alias})`}</span>
           </h1>
 
           <p className="text-sm text-text-muted">
