@@ -98,6 +98,7 @@ export const projectSchema = z.object({
   points: z.array(textSchema).min(1),
   stack: z.array(textSchema).min(1),
   links: z.array(linkSchema).min(1),
+  isSmall: z.boolean(),
 });
 export type ProjectInput = z.infer<typeof projectSchema>;
 

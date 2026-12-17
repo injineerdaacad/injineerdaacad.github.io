@@ -55,6 +55,7 @@ export const messagesSo: Messages = {
   },
   projects: {
     stack: "Waxaa lagu dhisay",
+    smaller: "Mashaariic yaryar",
   },
   skills: {
     areaColumn: "Qaybta",

@@ -54,6 +54,7 @@ export const messagesEn = {
   },
   projects: {
     stack: "Built with",
+    smaller: "Smaller projects",
   },
   skills: {
     areaColumn: "Area",
