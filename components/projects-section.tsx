@@ -6,6 +6,7 @@ import { SectionCard } from "./card";
 import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS, LINK_ICONS } from "./content-icons";
 import { LinkButton } from "./link-button";
+import { findListGridClass, findListItemClass } from "./list-grid";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { findCardTone, findChartTone } from "./tones";
 
@@ -70,9 +71,9 @@ export function ProjectsSection({ locale }: { readonly locale: Locale }) {
 
   return (
     <PageSection id={SectionId.projects} locale={locale}>
-      <ul className="grid gap-4">
+      <ul className={findListGridClass(mainProjects.length)}>
         {mainProjects.map((project, index) => (
-          <li key={project.name} className="flex min-w-0">
+          <li key={project.name} className={findListItemClass(mainProjects.length, index)}>
             <ProjectCard project={project} index={index} stackLabel={messages.projects.stack} />
           </li>
         ))}
@@ -80,9 +81,9 @@ export function ProjectsSection({ locale }: { readonly locale: Locale }) {
 
       <h3 className="font-display text-lg font-semibold">{messages.projects.smaller}</h3>
 
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className={findListGridClass(smallProjects.length)}>
         {smallProjects.map((project, index) => (
-          <li key={project.name} className="flex min-w-0">
+          <li key={project.name} className={findListItemClass(smallProjects.length, index)}>
             <ProjectCard
               project={project}
               index={mainProjects.length + index}

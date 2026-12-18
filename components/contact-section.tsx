@@ -4,6 +4,7 @@ import { ContactKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
 import { buildClasses, CARD_CLASS, FOCUS_RING } from "./class-names";
+import { findListGridClass, findListItemClass } from "./list-grid";
 import { findSectionIndex, PageSection } from "./page-section";
 import { findCardTone } from "./tones";
 
@@ -23,12 +24,12 @@ export function ContactSection({ locale }: { readonly locale: Locale }) {
     <PageSection id={SectionId.contact} locale={locale}>
       <p className="max-w-prose break-words">{profile.openTo}</p>
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={findListGridClass(profile.contacts.length)}>
         {profile.contacts.map((contact, index) => {
           const tone = findCardTone(sectionIndex + index);
 
           return (
-            <li key={contact.kind} className="flex min-w-0">
+            <li key={contact.kind} className={findListItemClass(profile.contacts.length, index)}>
               <a
                 href={contact.href}
                 className={buildClasses(
