@@ -5,6 +5,7 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/injineerdaacad";
 export const X_URL = "https://x.com/injineerdaacad";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597372049055";
 export const EMAIL = "injineerdaacad@gmail.com";
+export const SITE_EMAIL = "info@injineerdaacad.dev";
 export const HANDLE = "injineerdaacad";
 export const KALSOONI_EMAIL = "info@kalsooni.com";
 

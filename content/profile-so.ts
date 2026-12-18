@@ -12,6 +12,7 @@ import {
   Organisation,
   ProjectStack,
   ProjectUrl,
+  SITE_EMAIL,
   SkillItems,
   X_URL,
 } from "./facts";
@@ -307,6 +308,12 @@ export const profileSo = profileSchema.parse({
   ],
   contacts: [
     { kind: ContactKind.email, label: "Iimayl", value: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      kind: ContactKind.siteEmail,
+      label: "Iimaylka website-ka",
+      value: SITE_EMAIL,
+      href: `mailto:${SITE_EMAIL}`,
+    },
     {
       kind: ContactKind.linkedIn,
       label: "LinkedIn",

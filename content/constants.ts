@@ -64,6 +64,7 @@ export type JobKind = (typeof JobKind)[keyof typeof JobKind];
 
 export const ContactKind = {
   email: "email",
+  siteEmail: "site_email",
   linkedIn: "linked_in",
   gitHub: "git_hub",
   x: "x",

@@ -1,5 +1,13 @@
 // The places to reach me, each a card that opens it.
-import { AtSign, BriefcaseBusiness, FolderGit2, Inbox, type LucideIcon, Mail } from "lucide-react";
+import {
+  AtSign,
+  BriefcaseBusiness,
+  FolderGit2,
+  Inbox,
+  type LucideIcon,
+  Mail,
+  Mails,
+} from "lucide-react";
 import { ContactKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
@@ -10,6 +18,7 @@ import { findCardTone } from "./tones";
 
 const CONTACT_ICONS: Record<ContactKind, LucideIcon> = {
   [ContactKind.email]: Mail,
+  [ContactKind.siteEmail]: Mails,
   [ContactKind.linkedIn]: BriefcaseBusiness,
   [ContactKind.gitHub]: FolderGit2,
   [ContactKind.x]: AtSign,
