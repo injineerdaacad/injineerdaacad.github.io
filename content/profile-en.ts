@@ -19,7 +19,7 @@ import { profileSchema } from "./schema";
 const { kalsooni, bulaal, taskplete, snu, dugsiiye, alImra } = Organisation;
 
 const DUGSIIYE_EXERCISE =
-  "I built it as an exercise in the AI engineering part of my Dugsiiye programme.";
+  "I built it as an exercise for the AI engineering part of my Dugsiiye programme.";
 
 export const profileEn = profileSchema.parse({
   person: {
@@ -42,30 +42,30 @@ export const profileEn = profileSchema.parse({
   },
   pageTitle: "Eng. Mohamed Ahmed Yusuf (Engineer Honest) · Full-Stack, AI & DevOps · Mogadishu",
   summary:
-    "I'm Eng. Mohamed Ahmed Yusuf (Engineer Honest, in Somali Injineer Daacad), a Full-Stack, AI & DevOps Engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the apps that use them.",
+    "I'm Eng. Mohamed Ahmed Yusuf (Engineer Honest), a full-stack, AI and DevOps engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the web and mobile apps that use them. In Somali: Injineer Maxamed Axmed Yuusuf (Injineer Daacad).",
   intro: [
-    "I build business software: ERP systems, the APIs behind them, and the web and mobile apps that use them. I work in Python with Flask, and in TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
-    `I'm a full-stack and DevOps engineer at ${bulaal.name}, and I founded ${kalsooni.name} to build Kalsooni, an ERP sold as a subscription to businesses in Somalia. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, where I was the main developer of the airline and travel agency products.`,
+    "I build business software: ERP systems, their APIs, and the web and mobile apps that use them. I write Python with Flask, and TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
+    `I work at ${bulaal.name} as a full-stack and DevOps engineer. I also founded ${kalsooni.name} to build Kalsooni, a subscription ERP for businesses in Somalia. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, as the main developer of its airline and travel agency products.`,
   ],
   now: [`Founder, ${kalsooni.name}`, `Full-Stack & DevOps Engineer, ${bulaal.name}`],
-  openTo: "I'm open to work on ERP systems, SaaS products, and full-stack or AI applications.",
+  openTo: "I'm open to work on ERP systems, SaaS products, and full-stack or AI apps.",
   kalsooni: {
     company: kalsooni.name,
     role: "Founder",
     period: "Nov 2026 – present",
     about:
-      "Kalsooni is an ERP sold as a subscription to businesses in Somalia. It starts with accounting, stock, selling and buying, then adds point of sale, HR and payroll, and fixed assets.",
+      "Kalsooni is an ERP that businesses in Somalia pay for by subscription. It starts with accounting, stock, selling and buying. Point of sale, HR and payroll, and fixed assets come next.",
     facts: [
-      { label: "Mobile money", value: "EVC Plus, ZAAD, SAHAL and eDahab" },
+      { label: "Payments", value: "Cash, bank and mobile money, recorded with the transaction ID" },
       { label: "Currencies", value: "USD, SOS and SLSH" },
       { label: "Languages", value: "English and Somali" },
     ],
-    status: "Being built",
+    status: "In development",
     progress:
-      "It's designed and documented, with more than 270 recorded design decisions. I'm building the first release now: the ERP, the Console we run the business from, and the websites. An Expo mobile app comes later.",
+      "The design is done and documented, with more than 270 recorded design decisions. I'm building the first release now: the ERP, the Console we run the business from, and the websites. An Expo mobile app comes later.",
     stack: KALSOONI_STACK,
     stackNote:
-      "Each customer gets its own PostgreSQL database, and it's hosted on Contabo. I first wrote the server setup as code with OpenTofu, cloud-init and Ansible, then replaced it with one Docker Compose setup behind Nginx, which is simpler for a small team to run.",
+      "Each customer gets its own PostgreSQL database, and Kalsooni is hosted on Contabo. I first wrote the server setup as code with OpenTofu, cloud-init and Ansible. I then replaced it with one Docker Compose setup behind Nginx, because it's simpler for a small team to run.",
     website: { label: kalsooni.domain, href: kalsooni.url, isLive: kalsooni.isLive },
   },
   experience: [
@@ -78,7 +78,7 @@ export const profileEn = profileSchema.parse({
       isCurrent: true,
       logo: { ...LOGO_FILES.kalsooni, alt: kalsooni.name },
       summary:
-        "I founded the company to build Kalsooni, the ERP above. I designed its architecture, made a full brand kit and drafted the legal documents: terms of service, privacy policy, SLA, data processing agreement and contracts.",
+        "I started the company to build Kalsooni, the ERP above. I designed its architecture, made a full brand kit, and drafted its legal documents: terms of service, privacy policy, SLA, data processing agreement and contracts.",
     },
     {
       kind: JobKind.employee,
@@ -89,7 +89,7 @@ export const profileEn = profileSchema.parse({
       isCurrent: true,
       logo: { ...LOGO_FILES.bulaal, alt: bulaal.name },
       summary:
-        "A software consultancy in Mogadishu. I develop and maintain its ERP systems, and look after deployment and the servers. I built an MCP server that lets AI assistants such as Claude and ChatGPT work with the ERP securely, with OAuth login and role-based access.",
+        "Bulaal is a software consultancy in Mogadishu. I develop and maintain its ERP systems, and I handle deployment and the servers. I built an MCP server that lets AI assistants such as Claude and ChatGPT work with the ERP, behind OAuth sign-in and role-based access.",
     },
     {
       kind: JobKind.employee,
@@ -100,37 +100,37 @@ export const profileEn = profileSchema.parse({
       isCurrent: false,
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       summary:
-        "InfinitiERP is a Flask and PostgreSQL ERP used by airlines, travel agencies, education institutions and other businesses. I joined as an intern in May 2025, then worked full-time from November 2025 until October 2026. I made more than 1,800 commits across 14 of its repositories, including 647 on EDU, 534 on the shared core, 277 on AMS and 207 on TAMS.",
+        "InfinitiERP is an ERP built on Flask and PostgreSQL, used by airlines, travel agencies, educational institutions and other businesses. I joined as an intern in May 2025, then worked full-time from November 2025 to October 2026. I made more than 1,800 commits across 14 of its repositories, including 647 on EDU, 534 on the shared core, 277 on AMS and 207 on TAMS.",
       highlights: [
         {
           name: "AMS (airline)",
           icon: IconKey.plane,
-          text: "Main developer. Flight schedules, fares, bookings, ticket printing, refunds and flight manifests. A versioned REST API with Swagger docs for the mobile booking app, including flight search and refunds.",
+          text: "I was the main developer. I built flight schedules, fares, bookings, ticket printing, refunds and flight manifests. I also built a versioned REST API with Swagger docs for the mobile booking app, with flight search and refunds.",
         },
         {
           name: "TAMS (travel agency)",
           icon: IconKey.ticketsPlane,
-          text: "Main developer. Ticketing, visa processing, flight manifests, cargo with Somali-language WhatsApp updates, and sales and purchase invoices.",
+          text: "I was the main developer. I built ticketing, visa processing, flight manifests, cargo with WhatsApp updates in Somali, and sales and purchase invoices.",
         },
         {
           name: "EDU (education)",
           icon: IconKey.graduationCap,
-          text: "Built most of it. Public admission portal, fees and receipts, result uploads, transcripts, numbered certificates and clearance cards.",
+          text: "I built most of it: the public admission portal, fees and receipts, result uploads, transcripts, numbered certificates and clearance cards.",
         },
         {
           name: "Shared core",
           icon: IconKey.layers,
-          text: "Used by every product. Cost centres, VAT, payment approvals, bank transaction import with duplicate checks, write-off reports, employee records, attendance reports, and onboarding and termination forms. I also integrated the WaafiPay payment gateway and added English and Somali translations.",
+          text: "Every product runs on it. I built cost centres, VAT, payment approvals, bank transaction import with duplicate checks, write-off reports, employee records, attendance reports, and onboarding and termination forms. I also integrated the WaafiPay payment gateway and added English and Somali translations.",
         },
         {
           name: "Security",
           icon: IconKey.shield,
-          text: "2FA/OTP, forced password changes, rate limiting, reCAPTCHA, login audit logs and IP blocking. I also fixed an open-redirect vulnerability.",
+          text: "I added 2FA/OTP, forced password changes, rate limiting, reCAPTCHA, sign-in audit logs and IP blocking. I also fixed an open-redirect vulnerability.",
         },
         {
           name: "Backups and deployment",
           icon: IconKey.server,
-          text: "Server-to-server and cloud-drive backups, and deployment scripts for client sites.",
+          text: "I set up server-to-server and cloud-drive backups, and wrote deployment scripts for client sites.",
         },
       ],
     },
@@ -143,7 +143,7 @@ export const profileEn = profileSchema.parse({
       isCurrent: false,
       logo: { ...LOGO_FILES.snu, alt: snu.name },
       summary:
-        "I worked under supervision on the university's education system, built with Flask and PostgreSQL, with more than 100 commits. My main work was the result-approval workflow, so each faculty can approve and publish only its own students' results. I also tested changes, documented the modules I worked on, and helped with routine Linux and Contabo deployment checks.",
+        "I worked under supervision on the university's education system, built with Flask and PostgreSQL, and made more than 100 commits. My main task was the result-approval workflow, so each faculty can approve and publish only its own students' results. I also tested changes, documented the modules I worked on, and helped with routine Linux and Contabo deployment checks.",
     },
   ],
   projects: [
@@ -151,12 +151,12 @@ export const profileEn = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "An election platform for universities, with an admin dashboard, a student mobile app and a shared API.",
+        "An election platform for universities, with an admin dashboard, a student mobile app and one API behind both.",
       points: [
-        "Each student can vote once in an election, and the database itself enforces it.",
+        "The database itself makes sure each student votes only once in an election.",
         "Results update live over Socket.IO.",
-        "An AI assistant in the student app answers from predefined and election-specific answers first, then falls back to Gemini, with caching and a daily limit.",
-        "Three user roles, each with its own access.",
+        "The student app's AI assistant tries prepared and election-specific answers first, then asks Gemini, with caching and a daily limit.",
+        "It has three user roles, each with its own access.",
         "It runs on Vercel behind Cloudflare.",
       ],
       isSmall: false,
@@ -170,10 +170,11 @@ export const profileEn = profileSchema.parse({
     {
       name: "SITS",
       icon: IconKey.bus,
-      summary: "The Somali Intercity Transport System, for booking buses and cargo between cities.",
+      summary:
+        "The Somali Intercity Transport System, for booking bus seats and cargo between cities.",
       points: [
-        "Cities, stations, routes and vehicles are managed in one place.",
-        "Passenger bookings, cargo bookings and payments run in the same system.",
+        "It manages cities, stations, routes and vehicles in one place.",
+        "Passenger bookings, cargo bookings and payments share one system.",
         "Super Admins, Admins and Users each get their own dashboard, and Supabase Row Level Security enforces the roles in the database.",
         "It runs on Vercel.",
       ],
@@ -187,12 +188,12 @@ export const profileEn = profileSchema.parse({
     {
       name: "Livestock Doctor",
       icon: IconKey.heartPulse,
-      summary: `A RAG chatbot that gives farmers livestock health guidance. ${DUGSIIYE_EXERCISE}`,
+      summary: `A RAG chatbot that gives farmers advice on livestock health. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "It answers from a curated base of 22 diseases of camels, goats, sheep and cattle, not from the model alone.",
+        "It answers from a knowledge base of 22 diseases of camels, goats, sheep and cattle, not from the model alone.",
         "It finds the closest disease with Gemini embeddings and cosine similarity.",
         "Farmers can send a photo, and it replies in Somali or English.",
-        "Urgent cases are pointed to the nearest vet.",
+        "For urgent cases, it points the farmer to the nearest vet.",
       ],
       isSmall: true,
       stack: ProjectStack.livestockDoctor,
@@ -201,10 +202,10 @@ export const profileEn = profileSchema.parse({
     {
       name: "Price Agent",
       icon: IconKey.tag,
-      summary: `A shopping price comparison agent that finds real sellers and prices. ${DUGSIIYE_EXERCISE}`,
+      summary: `A price comparison agent that finds real sellers and their prices. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "A multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
-        "Every result is checked against a real web page before it's shown, to cut down on made-up sellers and prices.",
+        "It runs a multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
+        "It checks every result against a real web page before showing it, so fewer made-up sellers and prices get through.",
       ],
       isSmall: true,
       stack: ProjectStack.priceAgent,
@@ -235,18 +236,18 @@ export const profileEn = profileSchema.parse({
       details: "Mogadishu",
       period: "Sep 2021 – Feb 2026",
       isFinished: true,
-      notes: "I'm a Computer Science graduate of Somali National University in Mogadishu.",
+      notes: "I'm a Computer Science graduate of Somali National University.",
     },
     {
       title: "Full-Stack and AI Engineering programme",
       icon: IconKey.bookOpen,
       school: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
-      details: "Online, a two-year programme",
+      details: "Online, two years",
       period: "Mar 2025 – Feb 2027",
       isFinished: false,
       notes:
-        "I've completed all the courses and mentor-reviewed exercises, and the certificate is pending. It covered HTML, CSS, Tailwind, JavaScript, TypeScript, React, SQL and MongoDB, Node.js and Express, MERN, Next.js, React Native, Docker and VPS deployment, and SaaS engineering. It also covered AI engineering: LLM apps, RAG, multi-agent systems and agentic coding with Claude Code.",
+        "I've finished all the courses and the mentor-reviewed exercises. The certificate is pending. It covered HTML, CSS, Tailwind, JavaScript, TypeScript, React, SQL and MongoDB, Node.js and Express, MERN, Next.js, React Native, Docker and VPS deployment, and SaaS engineering. Its AI engineering part covered LLM apps, RAG, multi-agent systems and agentic coding with Claude Code.",
     },
     {
       title: "Secondary school",
@@ -256,7 +257,7 @@ export const profileEn = profileSchema.parse({
       details: alImra.locality,
       period: "2021",
       isFinished: true,
-      notes: "I finished secondary school at Al-Imra in Hodan, Mogadishu, in 2021.",
+      notes: "I finished secondary school at Al-Imra in 2021.",
     },
   ],
   awards: [
@@ -266,7 +267,7 @@ export const profileEn = profileSchema.parse({
       issuer: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Mar 2025",
-      notes: "I was one of the six winners of the Dugsiiye scholarship in 2025.",
+      notes: "I was one of six winners of the Dugsiiye scholarship in 2025.",
     },
     {
       title: "Internship completion certificate",
@@ -275,7 +276,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oct 2025",
       notes:
-        "For six months as a Full-Stack Developer, from May to October 2025, on both the front end and the back end.",
+        "For my six months as a full-stack developer intern, from May to October 2025, on both the front end and the back end.",
     },
     {
       title: "Certificate of honour",
@@ -283,7 +284,7 @@ export const profileEn = profileSchema.parse({
       issuer: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
-      notes: "Best student in the class.",
+      notes: "For being the top of my class.",
     },
   ],
   contacts: [

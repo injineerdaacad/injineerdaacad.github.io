@@ -2,14 +2,14 @@
 import { SectionId } from "./constants";
 
 export const messagesEn = {
-  skipToContent: "Skip to the content",
+  skipToContent: "Skip to content",
   sectionsLabel: "Sections",
   languageSwitch: { label: "Language", target: "Soomaali" },
   sections: {
     [SectionId.about]: { title: "About", description: "" },
     [SectionId.kalsooni]: {
       title: "Kalsooni",
-      description: "The company I founded, and the ERP it's building.",
+      description: "The company I founded, and the ERP I'm building.",
     },
     [SectionId.experience]: {
       title: "Experience",
@@ -17,20 +17,20 @@ export const messagesEn = {
     },
     [SectionId.projects]: {
       title: "Projects",
-      description: "Things I've built that you can read the code of. Some are live.",
+      description: "Things I've built, with public code. Some are live.",
     },
     [SectionId.skills]: {
       title: "Skills",
-      description: "The languages, tools and services I work with.",
+      description: "The languages, tools and services I use.",
     },
     [SectionId.education]: { title: "Education", description: "" },
     [SectionId.awards]: {
-      title: "Certificates and awards",
-      description: "A scholarship, my internship certificate and an honour from school.",
+      title: "Awards",
+      description: "A scholarship, my internship certificate and a school honour.",
     },
     [SectionId.contact]: {
       title: "Contact",
-      description: "Write to me by email, or find me on LinkedIn, GitHub and X.",
+      description: "Email me, or find me on LinkedIn, GitHub and X.",
     },
   },
   about: {
@@ -44,13 +44,13 @@ export const messagesEn = {
     status: "Status",
     stack: "Stack",
     website: "Website",
-    launchingSoon: "Launching soon",
+    launchingSoon: "Not live yet",
     visit: "Visit",
   },
   experience: {
     areaColumn: "Area",
-    workColumn: "My Part",
-    tableLabel: "InfinitiERP, and my part in each area",
+    workColumn: "My part",
+    tableLabel: "My part in each area of InfinitiERP",
   },
   projects: {
     stack: "Built with",
@@ -58,17 +58,17 @@ export const messagesEn = {
   },
   skills: {
     areaColumn: "Area",
-    toolsColumn: "Languages and Tools",
+    toolsColumn: "Languages and tools",
   },
   footer: {
     copyright: "©",
     source: "Source code",
-    builtWith: "Built with Next.js and hosted on GitHub Pages.",
+    builtWith: "Built with Next.js, hosted on GitHub Pages.",
   },
   notFound: {
-    title: "This page isn't here",
+    title: "Page not found",
     description:
-      "The link may be old, or the address may have a typo. The home page has everything.",
+      "The link may be old, or the address may have a typo. Everything is on the home page.",
     home: "Go to the home page",
   },
   theme: {
