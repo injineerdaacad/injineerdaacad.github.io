@@ -10,15 +10,15 @@ It's one page in English at `/` and the same page in Somali at `/so/`, built ahe
 
 1. **About:** a short introduction and my photo.
 2. **Kalsooni:** the ERP my company is building, in plain words.
-3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete and Somali National University (SNU), each with its logo.
+3. **Experience:** Kalsooni ICT Solutions, Bulaal Consultancy, Taskplete and Somali National University (SNU), each with its logo, then my part in each area of InfinitiERP in a table.
 4. **Projects:** the Online Voting System, SITS, Livestock Doctor and Price Agent, each with its stack and links.
-5. **Skills** and **Education**.
-6. **Certificates and awards:** named only; the documents themselves are never published.
+5. **Skills** and **Education**, newest first.
+6. **Certificates and awards:** newest first, named only; the documents themselves are never published.
 7. **Contact**.
 
 Everything it says comes from my CV and `profiles.md` in my career notes, then my GitHub and LinkedIn profiles and my certificates. Names and dates match my other profiles exactly.
 
-My name is written one way in each language, with the title and the nickname: **Eng. Mohamed Ahmed Yusuf (Engineer Honest)** in English and **Injineer Maxamed Axmed Yuusuf (Injineer Daacad)** in Somali. Each page also says the other language's form once, so a search in either finds both. The data for search engines lists the forms without a title too. Both pages link to each other with `hreflang`, and both are in the sitemap.
+My name is written one way in each language, with the title and the nickname: **Eng. Mohamed Ahmed Yusuf (Engineer Honest)** in English and **Injineer Maxamed Axmed Yuusuf (Injineer Daacad)** in Somali. The English page shows only the English form; the Somali page gives the English form once too. The data for search engines lists every form, with and without the title, so a search in either language finds both. Both pages link to each other with `hreflang`, and both are in the sitemap.
 
 ## Stack
 
@@ -49,6 +49,8 @@ The same seven rules, in the same words, as in Kalsooni's repositories (2026-12-
 5. One order everywhere for the same list (menus, cards, footer, tables), and lists of modules follow the ERP's order: Selling, Buying, Stock, POS, Accounting, HR, Attendance, Payroll, Settings.
 6. Nothing overflows or wraps badly; the top menu fits one row on a desktop.
 7. Words are plain business language a customer understands, in both languages.
+
+`components/list-grid.ts` picks a group's columns by its count, and its test checks every list on both pages. The top menu stays on one row from 1024 px up in both languages; on a phone it scrolls sideways.
 
 `tools/colours.config.ts` lists the files allowed white or black, each with its reason. Today there are none.
 
@@ -93,9 +95,10 @@ To change what the site says, edit `content/profile-en.ts` and `content/profile-
 
 ```bash
 bun install --ignore-scripts
-bun dev                 # http://localhost:3000
+bun dev                 # http://localhost:3004
 bun run check           # Biome (lint and format), then the colour check
 bun run typecheck       # route types, then tsc
+bun test                # the card grid and GitHub date tests
 bun run build           # static files go to out/
 ```
 

@@ -1,10 +1,9 @@
-// My degree, the programme I'm finishing and my secondary school, side by side.
+// The programme I'm finishing, my degree and my school, newest first and side by side.
 import { type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
-import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS } from "./content-icons";
-import { findListGridClass, findListItemClass } from "./list-grid";
+import { findListGridClass, LIST_ITEM_CLASS } from "./list-grid";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
 import { findCardTone } from "./tones";
@@ -17,7 +16,7 @@ export function EducationSection({ locale }: { readonly locale: Locale }) {
     <PageSection id={SectionId.education} locale={locale}>
       <ul className={findListGridClass(profile.education.length)}>
         {profile.education.map((study, index) => (
-          <li key={study.title} className={findListItemClass(profile.education.length, index)}>
+          <li key={study.title} className={LIST_ITEM_CLASS}>
             <SectionCard
               id={toCardId(SectionId.education, index)}
               title={study.title}
@@ -28,21 +27,9 @@ export function EducationSection({ locale }: { readonly locale: Locale }) {
               subtitle={study.school}
               details={[study.details, study.period]}
             >
-              {study.notes === "" ? null : (
-                <p className="break-words">
-                  <Sentences>{study.notes}</Sentences>
-                </p>
-              )}
-
-              {study.topics.length === 0 ? null : (
-                <ul className="mt-auto flex flex-wrap gap-1.5">
-                  {study.topics.map((topic) => (
-                    <li key={topic} className={CHIP_CLASS}>
-                      {topic}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <p className="break-words">
+                <Sentences>{study.notes}</Sentences>
+              </p>
             </SectionCard>
           </li>
         ))}

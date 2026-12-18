@@ -45,12 +45,14 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
             <span className="whitespace-nowrap text-accent">{`(${person.alias})`}</span>
           </h1>
 
-          <p className="text-sm text-text-muted">
-            {person.otherLanguageName.label}{" "}
-            <span lang={person.otherLanguageName.code} className="font-semibold">
-              {person.otherLanguageName.name}
-            </span>
-          </p>
+          {person.otherLanguageName === undefined ? null : (
+            <p className="text-sm text-text-muted">
+              {person.otherLanguageName.label}{" "}
+              <span lang={person.otherLanguageName.code} className="font-semibold">
+                {person.otherLanguageName.name}
+              </span>
+            </p>
+          )}
 
           <p className="font-display text-lg font-semibold">{person.role}</p>
         </div>

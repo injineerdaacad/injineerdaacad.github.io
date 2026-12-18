@@ -9,7 +9,7 @@ export const SITE_EMAIL = "info@injineerdaacad.dev";
 export const HANDLE = "injineerdaacad";
 export const KALSOONI_EMAIL = "info@kalsooni.com";
 
-export const SAME_AS = [GITHUB_URL, LINKEDIN_URL, X_URL, FACEBOOK_URL];
+export const SAME_AS = [LINKEDIN_URL, GITHUB_URL, X_URL, FACEBOOK_URL];
 
 // The owner's name rule: shown with the title everywhere, in each page's language, never a fourth name.
 export const PERSON_NAME = "Eng. Mohamed Ahmed Yusuf";
@@ -80,29 +80,6 @@ export const KALSOONI_STACK = [
   "Nginx",
 ];
 
-export const DUGSIIYE_TOPICS = [
-  "HTML",
-  "CSS",
-  "Tailwind",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "SQL",
-  "MongoDB",
-  "Node.js",
-  "Express",
-  "MERN",
-  "Next.js",
-  "React Native",
-  "Docker",
-  "VPS deployment",
-  "SaaS engineering",
-  "LLM apps",
-  "RAG",
-  "Multi-agent systems",
-  "Claude Code",
-];
-
 export const ProjectStack = {
   ovs: [
     "Node.js",
@@ -115,7 +92,7 @@ export const ProjectStack = {
     "Expo",
     "Gemini",
   ],
-  sits: ["React", "Vite", "Tailwind CSS", "Supabase"],
+  sits: ["React", "Vite", "React Router", "Tailwind CSS", "Supabase"],
   livestockDoctor: ["Next.js", "TypeScript", "Vercel AI SDK", "Gemini", "RAG"],
   priceAgent: ["Next.js", "TypeScript", "Inngest AgentKit", "Gemini", "Serper"],
 } as const;
@@ -132,6 +109,7 @@ export const SkillItems = {
     "Express",
     "Socket.IO",
     "REST APIs with Swagger",
+    "SaaS engineering",
   ],
   frontEnd: [
     "HTML and CSS",
@@ -166,6 +144,7 @@ export const SkillItems = {
     "Contabo",
     "Vercel",
     "Railway",
+    "VPS deployment",
   ],
   security: ["JWT", "RBAC", "2FA/OTP", "Rate limiting", "reCAPTCHA", "Audit logs", "IP blocking"],
   integrations: ["WaafiPay", "WhatsApp", "SMS", "Email", "Cloudinary"],

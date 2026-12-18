@@ -1,9 +1,9 @@
-// My scholarship, internship certificate and school honour, named here and never published.
+// My internship papers, scholarship and school honour, newest first, named here and never published.
 import { type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
-import { findListGridClass, findListItemClass } from "./list-grid";
+import { findListGridClass, LIST_ITEM_CLASS } from "./list-grid";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
 import { findCardTone } from "./tones";
@@ -16,7 +16,7 @@ export function AwardsSection({ locale }: { readonly locale: Locale }) {
     <PageSection id={SectionId.awards} locale={locale}>
       <ul className={findListGridClass(profile.awards.length)}>
         {profile.awards.map((award, index) => (
-          <li key={award.title} className={findListItemClass(profile.awards.length, index)}>
+          <li key={award.title} className={LIST_ITEM_CLASS}>
             <SectionCard
               id={toCardId(SectionId.awards, index)}
               title={award.title}
