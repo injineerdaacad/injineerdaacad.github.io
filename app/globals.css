@@ -27,6 +27,7 @@
   --chart-3: #1f5ea6;
   --chart-4: #676b1e;
   --chart-5: #6b4a9e;
+  --shadow-tint: color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 [data-theme="dark"] {
@@ -52,6 +53,7 @@
   --chart-3: #72a9ee;
   --chart-4: #c3c86a;
   --chart-5: #b9a0ee;
+  --shadow-tint: color-mix(in srgb, var(--surface-sunken) 80%, transparent);
 }
 
 :root {
@@ -99,41 +101,28 @@
   --ease-standard: var(--ease-standard);
   --default-transition-duration: var(--duration-fast);
   --default-transition-timing-function: var(--ease-standard);
-  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard);
-  --animate-icon-float: icon-float 1.2s ease-in-out infinite;
   --animate-icon-swing: icon-swing 600ms ease-in-out;
 }
 
-/* Only a start, so each entrance ends wherever the element's own classes put it. */
-@keyframes fade-in {
+/* Only a start, so the card ends wherever its own classes put it. */
+@keyframes card-rise {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes icon-float {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: -6deg;
-  }
-  50% {
-    translate: 0 -0.3125rem;
-    rotate: 6deg;
+    translate: 0 0.75rem;
   }
 }
 
 @keyframes icon-swing {
   25% {
-    rotate: -14deg;
-    scale: 1.15;
+    rotate: -10deg;
+    scale: 1.08;
   }
   50% {
-    rotate: 12deg;
-    scale: 1.15;
+    rotate: 8deg;
+    scale: 1.08;
   }
   75% {
-    rotate: -6deg;
+    rotate: -4deg;
   }
 }
 
@@ -225,6 +214,57 @@
   /* Lucide's own width, so an icon given another keeps it. */
   .lucide[stroke-width="2"] {
     stroke-width: 2.5;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--surface);
+    box-shadow: 0 1px 2px var(--shadow-tint);
+    transition-property: translate, border-color, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  /* Keyboard focus only: a mouse click on a link inside shouldn't leave the card raised. */
+  .card:is(:focus-visible, :has(:focus-visible)) {
+    border-color: color-mix(in srgb, var(--tone, var(--primary)) 45%, var(--border));
+    box-shadow:
+      0 12px 24px -16px var(--shadow-tint),
+      0 1px 2px var(--shadow-tint);
+  }
+
+  /* A phone keeps :hover after a tap, so only a real pointer lifts a card. */
+  @media (hover: hover) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--tone, var(--primary)) 45%, var(--border));
+      box-shadow:
+        0 12px 24px -16px var(--shadow-tint),
+        0 1px 2px var(--shadow-tint);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card:is(:focus-visible, :has(:focus-visible)) {
+      translate: 0 -2px;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        translate: 0 -2px;
+      }
+    }
+
+    /* Backwards fill hides a card only until it enters; other browsers just show it. */
+    @supports (animation-timeline: view()) {
+      .card {
+        animation: card-rise linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 5rem;
+      }
+    }
   }
 }
 

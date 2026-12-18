@@ -21,12 +21,12 @@ export function FactList({
     <dl
       aria-label={label}
       className={buildClasses(
-        "grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-x-6 gap-y-3",
+        "flex flex-wrap gap-x-6 gap-y-3",
         isFramed && "rounded-lg border border-border bg-surface p-4",
       )}
     >
       {facts.map((fact) => (
-        <div key={fact.key} className="min-w-0 break-words">
+        <div key={fact.key} className="min-w-0 break-words lg:whitespace-nowrap">
           <dt className="text-sm text-text-muted">{fact.label}</dt>
           <dd className="font-semibold">{fact.value}</dd>
         </div>

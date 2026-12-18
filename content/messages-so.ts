@@ -3,22 +3,23 @@ import { SectionId } from "./constants";
 import type { Messages } from "./messages-en";
 
 export const messagesSo: Messages = {
-  skipToContent: "U gudub qoraalka",
+  skipToContent: "U gudub nuxurka",
   sectionsLabel: "Qaybaha",
   languageSwitch: { label: "Luqadda", target: "English" },
   sections: {
-    [SectionId.about]: { title: "Ku saabsan", description: "" },
+    [SectionId.about]: { title: "Igu saabsan", description: "" },
     [SectionId.kalsooni]: {
       title: "Kalsooni",
       description: "Shirkadda aan aasaasay iyo ERP-ga ay dhisayso.",
     },
     [SectionId.experience]: {
       title: "Khibradda",
-      description: "Meelaha aan ka shaqeeyay, kuwa ugu dambeeyay marka hore.",
+      description: "Meelaha aan ka shaqeeyay. Kan ugu dambeeyay ayaa ugu horreeya.",
     },
     [SectionId.projects]: {
       title: "Mashaariicda",
-      description: "Waxyaabo aan dhisay oo aad akhrisan karto code-kooda. Qaarkood waa online.",
+      description:
+        "Waxyaabo aan dhisay, code-koodana waad akhrisan kartaa. Qaarkood online ayay ku shaqeeyaan.",
     },
     [SectionId.skills]: {
       title: "Xirfadaha",
@@ -26,8 +27,8 @@ export const messagesSo: Messages = {
     },
     [SectionId.education]: { title: "Waxbarashada", description: "" },
     [SectionId.awards]: {
-      title: "Shahaadooyin iyo abaalmarino",
-      description: "Deeq waxbarasho, shahaadada tababarkayga iyo sharaf aan dugsiga ka helay.",
+      title: "Abaalmarinnada",
+      description: "Deeq waxbarasho, laba warqadood oo tababar iyo sharaf aan dugsiga ka helay.",
     },
     [SectionId.contact]: {
       title: "La xiriir",
@@ -37,25 +38,27 @@ export const messagesSo: Messages = {
   about: {
     emailMe: "Iimayl ii soo dir",
     seeProjects: "Eeg mashaariicdayda",
-    location: "Goobta",
+    location: "Degaanka",
     languages: "Luqadaha",
     now: "Hadda",
   },
   kalsooni: {
     status: "Xaaladda",
-    stack: "Tiknoolajiyadda",
-    website: "Website",
-    launchingSoon: "Dhawaan ayuu furmayaa",
+    stack: "Qalabka",
+    website: "Website-ka",
+    launchingSoon: "Weli lama furin",
     visit: "Booqo",
   },
   experience: {
     areaColumn: "Qaybta",
     workColumn: "Doorkayga",
-    tableLabel: "InfinitiERP, iyo doorkayga qayb kasta",
+    tableLabel: "InfinitiERP iyo doorkayga qayb kasta",
   },
   projects: {
     stack: "Waxaa lagu dhisay",
     smaller: "Mashaariic yaryar",
+    updated: "La cusboonaysiiyay",
+    stars: "Xiddigaha GitHub",
   },
   skills: {
     areaColumn: "Qaybta",
@@ -64,18 +67,18 @@ export const messagesSo: Messages = {
   footer: {
     copyright: "©",
     source: "Code-ka bogga",
-    builtWith: "Waxaa lagu dhisay Next.js, waxaana lagu martigeliyay GitHub Pages.",
+    builtWith: "Waxaa lagu dhisay Next.js, wuxuuna ku yaal GitHub Pages.",
   },
   notFound: {
     title: "Boggan ma jiro",
     description:
-      "Linkigu waa laga yaabaa inuu duugoobay, ama ciwaanka ayaa qalad ku jira. Bogga hore ayaa wax walba leh.",
-    home: "Tag bogga hore",
+      "Linkigu waxaa laga yaabaa inuu duug yahay, ama ciwaanka ayaa qalad ku jira. Bogga hore ayaa wax walba leh.",
+    home: "Ku noqo bogga hore",
   },
   theme: {
     label: "Midabka bogga",
     light: "Iftiin",
     dark: "Mugdi",
-    system: "Nidaamka",
+    system: "Sida qalabka",
   },
 };

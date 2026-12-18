@@ -1,6 +1,7 @@
 // What the Somali page says about me: the English page's facts, written in Somali by meaning.
 import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
 import {
+  DUGSIIYE_TOPICS,
   EMAIL,
   GITHUB_URL,
   HANDLE,
@@ -11,6 +12,7 @@ import {
   Organisation,
   ProjectStack,
   ProjectUrl,
+  SITE_EMAIL,
   SkillItems,
   X_URL,
 } from "./facts";
@@ -18,8 +20,7 @@ import { profileSchema } from "./schema";
 
 const { kalsooni, bulaal, taskplete, snu, dugsiiye, alImra } = Organisation;
 
-const DUGSIIYE_EXERCISE =
-  "Waxaan u dhisay layli ahaan qaybta AI engineering ee barnaamijkayga Dugsiiye.";
+const DUGSIIYE_EXERCISE = "Waxaan u dhisay layli ahaan, qaybta AI engineering ee Dugsiiye.";
 
 export const profileSo = profileSchema.parse({
   person: {
@@ -30,24 +31,25 @@ export const profileSo = profileSchema.parse({
       name: "Eng. Mohamed Ahmed Yusuf (Engineer Honest)",
       code: "en",
     },
-    role: "Injineer Full-Stack, AI & DevOps",
+    role: "Injineer Full-Stack, AI iyo DevOps",
     city: "Muqdisho",
     country: "Soomaaliya",
     languages: [
-      { label: "Soomaali (afka hooyo)", code: "so" },
+      { label: "Soomaali (af hooyo)", code: "so" },
       { label: "Ingiriisi", code: "en" },
     ],
     email: EMAIL,
     handle: HANDLE,
   },
-  pageTitle: "Injineer Maxamed Axmed Yuusuf (Injineer Daacad) · Full-Stack, AI & DevOps · Muqdisho",
+  pageTitle:
+    "Injineer Maxamed Axmed Yuusuf (Injineer Daacad) · Full-Stack, AI iyo DevOps · Muqdisho",
   summary:
-    "Waxaan ahay Injineer Maxamed Axmed Yuusuf (Injineer Daacad, af Ingiriisi Engineer Honest), injineer Full-Stack, AI & DevOps ah oo jooga Muqdisho, Soomaaliya, waxaanan aasaasay Kalsooni ICT Solutions. Waxaan dhisaa nidaamyada ERP iyo app-yada ku shaqeeya.",
+    "Magacaygu waa Injineer Maxamed Axmed Yuusuf (Injineer Daacad). Waxaan ahay injineer Full-Stack, AI iyo DevOps ah oo ku nool Muqdisho, Soomaaliya. Waxaan aasaasay Kalsooni ICT Solutions, waxaanan dhisaa nidaamyada ERP iyo app-yada web iyo mobile ee isticmaala. Af Ingiriisi: Eng. Mohamed Ahmed Yusuf (Engineer Honest).",
   intro: [
-    "Waxaan dhisaa software-ka ganacsiga: nidaamyada ERP, API-yada ka dambeeya, iyo app-yada web iyo mobile ee isticmaala. Waxaan ku shaqeeyaa Python (Flask) iyo TypeScript (MERN stack, Next.js iyo React Native). Inta badan shaqadaydu waa back end: xisaabaadka, HR, warbixinnada, REST API-yada, lacag-bixinta iyo amniga.",
-    `Waxaan injineer full-stack iyo DevOps ka ahay ${bulaal.name}, waxaanan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor waxaan sannad iyo bar ka shaqeeyay ${taskplete.name} oo aan ka dhisayay InfinitiERP, halkaas oo aan ahaa horumariyaha ugu weyn ee nidaamyada shirkadaha diyaaradaha iyo wakaaladaha safarka.`,
+    "Waxaan dhisaa software ganacsi: nidaamyada ERP, API-yada ka dambeeya, iyo app-yada web iyo mobile ee isticmaala. Luqadaha aan ku shaqeeyo waa Python (Flask) iyo TypeScript (MERN stack, Next.js iyo React Native). Shaqadayda badankeedu waa back end-ka: xisaabaadka, maamulka shaqaalaha, warbixinnada, REST API-yada, lacag bixinta iyo amniga.",
+    `Waxaan injineer full-stack iyo DevOps ka ahay ${bulaal.name}. Waxaan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor, sannad iyo bar ayaan ${taskplete.name} uga shaqeeyay InfinitiERP. Waxaan ahaa horumariyaha ugu weyn ee nidaamyadiisa diyaaradaha iyo wakaaladaha safarka.`,
   ],
-  now: [`Aasaasaha, ${kalsooni.name}`, `Injineer Full-Stack & DevOps, ${bulaal.name}`],
+  now: [`Aasaasaha ${kalsooni.name}`, `Full-Stack & DevOps, ${bulaal.name}`],
   openTo:
     "Waxaan diyaar u ahay shaqo ku saabsan nidaamyada ERP, SaaS, iyo app-yada full-stack ama AI.",
   kalsooni: {
@@ -55,18 +57,21 @@ export const profileSo = profileSchema.parse({
     role: "Aasaasaha",
     period: "Nofembar 2026 – hadda",
     about:
-      "Kalsooni waa ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Wuxuu ku bilaabanayaa xisaabaadka, kaydka alaabta, iibka iyo iibsiga, kadibna wuxuu ku darayaa POS, HR iyo mushaharka, iyo hantida go'an.",
+      "Kalsooni waa ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Marka hore wuxuu leeyahay xisaabaadka, kaydka alaabta, iibka iyo iibsiga. Kadib waxaa lagu darayaa POS, shaqaalaha iyo mushaharka, iyo hantida go'an.",
     facts: [
-      { label: "Lacagta mobile-ka", value: "EVC Plus, ZAAD, SAHAL iyo eDahab" },
+      {
+        label: "Lacag bixinta",
+        value: "Mobile wallet-ka iyo bangiga, mid kasta waa la xaqiijiyaa",
+      },
       { label: "Lacagaha", value: "USD, SOS iyo SLSH" },
       { label: "Luqadaha", value: "Ingiriisi iyo Soomaali" },
     ],
     status: "Waa la dhisayaa",
     progress:
-      "Waa la naqshadeeyay oo la qoray, iyadoo la diiwaangeliyay in ka badan 270 go'aan oo naqshadeed. Hadda waxaan dhisayaa nuqulka koowaad: ERP-ga, Console-ka aan shirkadda ka maamulno, iyo website-yada. App mobile oo Expo lagu dhisay ayaa goor dambe imaan doona.",
+      "Naqshaddiisa iyo dukumentiyadiisu waa diyaar, in ka badan 270 go'aan oo naqshadeed ayaana la diiwaangeliyay. Hadda waxaan dhisayaa nuqulka koowaad: ERP-ga, Console-ka aan shirkadda ka maamulno, iyo website-yada. Goor dambe waxaa iman doona app mobile oo Expo ku dhisan.",
     stack: KALSOONI_STACK,
     stackNote:
-      "Macmiil kastaa wuxuu helaa database PostgreSQL u gaar ah, waxaana lagu martigeliyay Contabo. Markii hore waxaan server-ka ku diyaariyay code ahaan OpenTofu, cloud-init iyo Ansible, kadibna waxaan ku beddelay hal Docker Compose oo ka dambeeya Nginx, kaas oo u fudud koox yar inay maamusho.",
+      "Macmiil kastaa wuxuu helaa database PostgreSQL u gaar ah. Server-yadu waxay ku yaallaan Contabo. Markii hore diyaarinta server-ka waxaan u qoray code ahaan, anigoo adeegsanaya OpenTofu, cloud-init iyo Ansible. Kadib waxaan ku beddelay hal Docker Compose oo Nginx ka dambeeya, kaas oo koox yar si fudud u maamuli karto.",
     website: { label: kalsooni.domain, href: kalsooni.url, isLive: kalsooni.isLive },
   },
   experience: [
@@ -75,76 +80,76 @@ export const profileSo = profileSchema.parse({
       company: kalsooni.name,
       role: "Aasaasaha",
       period: "Nofembar 2026 – hadda",
-      terms: "Shaqadayda gaarka ah · Hybrid",
+      terms: "Shaqo gaar ah · Xafiis iyo guri",
       isCurrent: true,
       logo: { ...LOGO_FILES.kalsooni, alt: kalsooni.name },
       summary:
-        "Waxaan aasaasay shirkadda si aan u dhiso Kalsooni, ERP-ga kor ku xusan. Waxaan naqshadeeyay dhismihiisa, waxaan sameeyay brand kit dhammaystiran, waxaanan diyaariyay dukumentiyada sharciga: shuruudaha adeegga, siyaasadda xogta gaarka ah, SLA, heshiiska habaynta xogta iyo qandaraasyada.",
+        "Shirkadda waxaan u aasaasay inaan dhiso Kalsooni, ERP-ga kor ku xusan. Waxaan naqshadeeyay dhismihiisa, waxaan sameeyay brand kit dhammaystiran, waxaanan diyaariyay dukumentiyada sharciga: shuruudaha adeegga, siyaasadda asturnaanta, SLA, heshiiska ka shaqaynta xogta iyo qandaraasyada.",
     },
     {
       kind: JobKind.employee,
       company: bulaal.name,
-      role: "Injineer Full-Stack & DevOps",
+      role: "Injineer Full-Stack iyo DevOps",
       period: "Nofembar 2026 – hadda",
-      terms: "Waqti buuxa · Hybrid",
+      terms: "Waqti buuxa · Xafiis iyo guri",
       isCurrent: true,
       logo: { ...LOGO_FILES.bulaal, alt: bulaal.name },
       summary:
-        "Shirkad la-talin software oo ku taal Muqdisho. Waxaan horumariyaa oo dayactiraa nidaamyadeeda ERP, waxaanan masuul ka ahay deployment-ka iyo server-yada. Waxaan dhisay MCP server u oggolaanaya kaaliyeyaasha AI sida Claude iyo ChatGPT inay si ammaan ah ula shaqeeyaan ERP-ga, iyadoo la adeegsanayo OAuth login iyo awoodo ku salaysan doorka qofka.",
+        "Shirkad la-talin software ah oo Muqdisho ku taal. Waxaan dhisaa oo dayactiraa nidaamyadeeda ERP, waxaanan masuul ka ahay deployment-ka iyo server-yada. Waxaan dhisay MCP server u oggolaanaya kaaliyeyaasha AI sida Claude iyo ChatGPT inay si ammaan ah ula shaqeeyaan ERP-ga. Wuxuu leeyahay OAuth login, qof kastana wuxuu helaa awoodda doorkiisa.",
     },
     {
       kind: JobKind.employee,
       company: taskplete.name,
       role: "Horumariye Full-Stack, InfinitiERP",
       period: "Maajo 2025 – Oktoobar 2026",
-      terms: "Tababarte Maajo – Oktoobar 2025, kadib waqti buuxa · Hybrid",
+      terms: "Tababarte Maajo – Oktoobar 2025, kadib waqti buuxa · Xafiis iyo guri",
       isCurrent: false,
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       summary:
-        "InfinitiERP waa ERP lagu dhisay Flask iyo PostgreSQL, oo ay isticmaalaan shirkadaha diyaaradaha, wakaaladaha safarka, machadyada waxbarashada iyo ganacsiyo kale. Waxaan ku biiray tababarte ahaan bishii Maajo 2025, kadibna waqti buuxa ayaan ka shaqeeyay Nofembar 2025 ilaa Oktoobar 2026. Waxaan sameeyay in ka badan 1,800 commit oo ku kala baahsan 14 ka mid ah repository-yadiisa, oo ay ku jiraan 647 EDU, 534 core-ka la wadaago, 277 AMS iyo 207 TAMS.",
+        "InfinitiERP waa ERP lagu dhisay Flask iyo PostgreSQL. Waxaa isticmaala shirkadaha diyaaradaha, wakaaladaha safarka, machadyada waxbarashada iyo ganacsiyo kale. Waxaan ku biiray tababarte ahaan Maajo 2025, kadibna waqti buuxa ayaan ka shaqeeyay Nofembar 2025 ilaa Oktoobar 2026. Waxaan sameeyay in ka badan 1,800 commit oo ku kala baahsan 14 ka mid ah repository-yadiisa. Waxaa ka mid ah 647 ee EDU, 534 ee core-ka la wadaago, 277 ee AMS iyo 207 ee TAMS.",
       highlights: [
         {
           name: "AMS (diyaaradaha)",
           icon: IconKey.plane,
-          text: "Horumariyaha ugu weyn. Jadwalka duullimaadyada, qiimaha tigidhada, ballansashada, daabacaadda tigidhada, lacag-celinta iyo liiska rakaabka duullimaadka. REST API nooc leh oo Swagger docs leh, oo loogu talagalay app-ka ballansashada mobile-ka, kana mid yihiin raadinta duullimaadyada iyo lacag-celinta.",
+          text: "Horumariyaha ugu weyn. Jadwalka duullimaadyada, qiimaha tigidhada, ballansashada, daabacaadda tigidhada, lacag celinta iyo liiska rakaabka duullimaadka. REST API nuqullo (versions) iyo Swagger docs leh, oo loo sameeyay app-ka ballansashada ee mobile-ka. Waxaa ku jira raadinta duullimaadyada iyo lacag celinta.",
         },
         {
           name: "TAMS (wakaaladaha safarka)",
           icon: IconKey.ticketsPlane,
-          text: "Horumariyaha ugu weyn. Tigidhada, habaynta fiisaha, liiska rakaabka duullimaadka, xamuulka oo fariimo WhatsApp af-Soomaali ah leh, iyo qaansheegadaha iibka iyo iibsiga.",
+          text: "Horumariyaha ugu weyn. Goynta tigidhada, ka shaqaynta fiisaha, liiska rakaabka duullimaadka, xamuulka oo wararkiisa af Soomaali lagu diro WhatsApp, iyo qaansheegadaha iibka iyo iibsiga.",
         },
         {
           name: "EDU (waxbarashada)",
           icon: IconKey.graduationCap,
-          text: "Inta badan anigaa dhisay. Bogga codsiga gelitaanka ee dadweynaha, fiiska iyo rasiidhada, soo gelinta natiijooyinka, transcript-yada, shahaadooyin lambar leh iyo kaararka clearance-ka.",
+          text: "Inta badan anigaa dhisay. Bogga dadweynaha ee codsiga waxbarashada, fiiska iyo rasiidhada, soo gelinta natiijooyinka, transcript-yada, shahaadooyin lambar leh iyo kaararka clearance-ka.",
         },
         {
           name: "Core-ka la wadaago",
           icon: IconKey.layers,
-          text: "Waxaa isticmaala dhammaan nidaamyada. Xarumaha kharashka (cost centres), VAT, oggolaanshaha lacag-bixinta, soo gelinta dhaqdhaqaaqa bangiga oo hubisa kuwa soo noqnoqda, warbixinnada write-off, diiwaanka shaqaalaha, warbixinnada imaanshaha, iyo foomamka shaqo-bilowga iyo shaqo-joojinta. Sidoo kale waxaan ku xiray WaafiPay, waxaanan ku daray tarjumaadda Ingiriisiga iyo Soomaaliga.",
+          text: "Waxaa isticmaala nidaamyada oo dhan. Xarumaha kharashka (cost centres), VAT, oggolaanshaha lacag bixinta, soo gelinta macaamilka bangiga oo la hubiyo kuwa soo noqnoqda, warbixinnada write-off, diiwaanka shaqaalaha, warbixinnada imaanshaha, iyo foomamka shaqo bilowga iyo shaqo ka joojinta. Sidoo kale waxaan ku xiray adeegga lacag bixinta ee WaafiPay, waxaanan ku daray tarjumaadda Ingiriisiga iyo Soomaaliga.",
         },
         {
           name: "Amniga",
           icon: IconKey.shield,
-          text: "2FA/OTP, ku qasbidda beddelka furaha sirta ah, rate limiting, reCAPTCHA, diiwaanka galitaanka iyo xannibaadda IP. Sidoo kale waxaan xalliyay nuqsaan open-redirect ah.",
+          text: "2FA/OTP, ku qasbidda beddelka furaha sirta, rate limiting, reCAPTCHA, diiwaanka soo gelidda iyo xannibaadda IP. Sidoo kale waxaan xiray dalool amni oo open-redirect ah.",
         },
         {
-          name: "Kaydinta iyo deployment-ka",
+          name: "Kaydka iyo deployment-ka",
           icon: IconKey.server,
-          text: "Kayd (backup) server-ilaa-server ah iyo mid cloud drive ah, iyo script-yada deployment-ka ee website-yada macaamiisha.",
+          text: "Kayd server ilaa server ah iyo kayd cloud drive ah, iyo script-yada deployment-ka ee website-yada macaamiisha.",
         },
       ],
     },
     {
       kind: JobKind.intern,
       company: snu.somaliName,
-      role: "Tababarte Horumarinta Software-ka, Qaybta Software-ka ICT",
-      period: "Febraayo 2026 – Ogost 2026",
-      terms: "Tababar · Hybrid",
+      role: "Tababarte Horumarinta Software, Qaybta Software-ka ee ICT",
+      period: "Febraayo 2026 – Ogosto 2026",
+      terms: "Tababar · Xafiis iyo guri",
       isCurrent: false,
       logo: { ...LOGO_FILES.snu, alt: snu.somaliName },
       summary:
-        "Anigoo kormeer la socdo, waxaan ka shaqeeyay nidaamka waxbarashada ee jaamacadda, oo lagu dhisay Flask iyo PostgreSQL, waxaanan sameeyay in ka badan 100 commit. Shaqadayda ugu weyn waxay ahayd habka oggolaanshaha natiijooyinka, si kulliyad kastaa u oggolaato oo u daabacdo natiijooyinka ardaydeeda oo keliya. Sidoo kale waxaan tijaabiyay isbeddellada, waxaan qoray dukumentiyada qaybihii aan ka shaqeeyay, waxaanan ka caawiyay hubinta joogtada ah ee Linux iyo deployment-ka Contabo.",
+        "Anigoo la kormeerayo, waxaan ka shaqeeyay nidaamka waxbarashada ee jaamacadda, oo lagu dhisay Flask iyo PostgreSQL. Waxaan sameeyay in ka badan 100 commit. Shaqadayda ugu weyn waxay ahayd habka oggolaanshaha natiijooyinka, si kulliyad kastaa u oggolaato oo u daabacdo natiijooyinka ardaydeeda oo keliya. Sidoo kale waxaan tijaabiyay isbeddellada, waxaan qoray dukumentiyada qaybihii aan ka shaqeeyay, waxaanan ka caawiyay hubinta joogtada ah ee Linux iyo deployment-ka Contabo.",
     },
   ],
   projects: [
@@ -152,13 +157,13 @@ export const profileSo = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "Nidaam doorasho oo loogu talagalay jaamacadaha, oo leh dashboard maamul, app mobile oo ardayda ah iyo API ay wadaagaan.",
+        "Nidaam doorasho oo jaamacadaha loogu talagalay. Wuxuu leeyahay dashboard maamul, app mobile oo ardaydu ku codeeyaan iyo API ay labadaas wadaagaan.",
       points: [
-        "Arday kastaa hal mar ayuu doorasho ku codeyn karaa, database-ka laftiisaana wuu xaqiijiyaa.",
-        "Natiijooyinku si toos ah ayay isu cusboonaysiiyaan iyadoo la adeegsanayo Socket.IO.",
-        "Kaaliye AI ah oo ku jira app-ka ardayda ayaa marka hore ka jawaaba jawaabo horay loo diyaariyay iyo kuwo doorashada khuseeya, kadibna wuxuu u gudbaa Gemini, isagoo leh cache iyo xad maalinle ah.",
-        "Saddex door oo isticmaale, mid kastaa awoodiisa gaarka ah.",
-        "Wuxuu ku shaqeeyaa Vercel oo ka dambeeya Cloudflare.",
+        "Arday kastaa doorasho kasta hal mar oo keliya ayuu ku codeyn karaa. Xadkaas waxaa ilaaliya database-ka laftiisa.",
+        "Natiijooyinku waxay si toos ah ugu cusboonaadaan Socket.IO.",
+        "Kaaliye AI ah oo ku jira app-ka ardayda ayaa marka hore ka jawaaba jawaabo hore loo diyaariyay iyo kuwo doorashadaas gaar u ah. Haddii uusan halkaas jawaab ka helin, wuxuu u gudbaa Gemini, isagoo leh cache iyo xad maalinle ah.",
+        "Saddex nooc oo isticmaale ayaa jira, mid kastaa awood u gaar ah ayuu leeyahay.",
+        "Wuxuu ku shaqeeyaa Vercel, isagoo Cloudflare ka dambeeya.",
       ],
       isSmall: false,
       stack: ProjectStack.ovs,
@@ -172,12 +177,11 @@ export const profileSo = profileSchema.parse({
       name: "SITS",
       icon: IconKey.bus,
       summary:
-        "Somali Intercity Transport System, oo lagu ballansado basaska iyo xamuulka u dhexeeya magaalooyinka.",
+        "Somali Intercity Transport System, oo lagu ballansado kuraasta basaska iyo xamuulka u dhexeeya magaalooyinka. Wuxuu ku shaqeeyaa Vercel.",
       points: [
         "Magaalooyinka, saldhigyada, waddooyinka iyo gaadiidka hal meel ayaa laga maamulaa.",
-        "Ballansashada rakaabka, ballansashada xamuulka iyo lacag-bixinta isku nidaam ayay ku socdaan.",
-        "Super Admin, Admin iyo User mid kastaa wuxuu leeyahay dashboard u gaar ah, Supabase Row Level Security ayaana doorarka ku xaqiijisa database-ka.",
-        "Wuxuu ku shaqeeyaa Vercel.",
+        "Ballansashada rakaabka iyo xamuulka, iyo lacag bixinta, hal nidaam ayay ku socdaan.",
+        "Super Admin, Admin iyo User mid kastaa dashboard ayuu leeyahay. Doorarka waxaa database-ka ku ilaaliya Supabase Row Level Security.",
       ],
       isSmall: true,
       stack: ProjectStack.sits,
@@ -189,12 +193,11 @@ export const profileSo = profileSchema.parse({
     {
       name: "Livestock Doctor",
       icon: IconKey.heartPulse,
-      summary: `Chatbot RAG ah oo xoolo-dhaqatada siiya talooyin ku saabsan caafimaadka xoolaha. ${DUGSIIYE_EXERCISE}`,
+      summary: `Chatbot RAG ah oo xoolo-dhaqatada siiya talo ku saabsan caafimaadka xoolaha. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Wuxuu ka jawaabaa xog la soo xulay oo ku saabsan 22 cudur oo ku dhaca geela, riyaha, idaha iyo lo'da, ma aha moodelka oo keliya.",
+        "Wuxuu ka jawaabaa xog la soo xulay oo ku saabsan 22 cudur oo ku dhaca geela, riyaha, idaha iyo lo'da, halkii uu moodelka oo keliya ku tiirsanaan lahaa.",
         "Cudurka ugu dhow wuxuu ku helaa Gemini embeddings iyo cosine similarity.",
-        "Xoolo-dhaqatadu sawir ayay soo diri karaan, wuxuuna ku jawaabaa af-Soomaali ama Ingiriisi.",
-        "Xaaladaha degdegga ah waxaa loo tilmaamaa dhakhtarka xoolaha ee ugu dhow.",
+        "Sawir ayuu aqbalaa, wuxuu ku jawaabaa af Soomaali ama Ingiriisi, xaaladaha degdegga ahna wuxuu u diraa dhakhtarka xoolaha ee ugu dhow.",
       ],
       isSmall: true,
       stack: ProjectStack.livestockDoctor,
@@ -203,10 +206,11 @@ export const profileSo = profileSchema.parse({
     {
       name: "Price Agent",
       icon: IconKey.tag,
-      summary: `Agent isbarbardhiga qiimaha alaabta, oo hela iibiyeyaal iyo qiimayaal dhab ah. ${DUGSIIYE_EXERCISE}`,
+      summary: `Agent isbarbardhiga qiimaha alaabta, oo hela iibiyeyaal dhab ah iyo qiimahooda. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Pipeline multi-agent ah oo lix marxaladood leh: fahamka alaabta, raadinta, xaqiijinta, isbarbardhigga, isku-habaynta iyo kala-horreysiinta.",
-        "Natiijo kasta waxaa lagu hubiyaa bog web oo dhab ah ka hor inta aan la muujin, si loo yareeyo iibiyeyaal iyo qiimayaal been ah.",
+        "Wuxuu adeegsadaa pipeline multi-agent ah oo lix marxaladood leh.",
+        "Marxaladuhu waa fahamka alaabta, raadinta, hubinta, isku-aadinta, isku-habaynta iyo kala-horreysiinta.",
+        "Natiijo kasta waxaa lagu hubiyaa bog web oo dhab ah ka hor inta aan la muujin, si loo yareeyo iibiyeyaal iyo qiimayaal aan jirin.",
       ],
       isSmall: true,
       stack: ProjectStack.priceAgent,
@@ -215,7 +219,7 @@ export const profileSo = profileSchema.parse({
   ],
   skills: [
     {
-      name: "Luqadaha barnaamijyada",
+      name: "Luqadaha barnaamijka",
       icon: IconKey.code,
       items: SkillItems.programmingLanguages,
     },
@@ -238,29 +242,30 @@ export const profileSo = profileSchema.parse({
       period: "Sebtembar 2021 – Febraayo 2026",
       isFinished: true,
       notes:
-        "Waxaan Computer Science ka qalin-jabiyay Jaamacadda Ummadda Soomaaliyeed ee Muqdisho.",
+        "Waxaan jaamacadda ka qalin-jebiyay BSc Computer Science. Sannadkii 2026 waxaan tababar ka qaatay Qaybta Software-ka ee ICT-da jaamacadda.",
     },
     {
-      title: "Barnaamijka Full-Stack and AI Engineering",
+      title: "Full-Stack iyo AI Engineering",
       icon: IconKey.bookOpen,
       school: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
-      details: "Online, barnaamij laba sano ah",
+      details: "Online",
       period: "Maarso 2025 – Febraayo 2027",
       isFinished: false,
       notes:
-        "Waxaan dhammeeyay dhammaan koorsooyinka iyo layliyada ay dib u eegeen macallimiintu, shahaadaduna waa soo socotaa. Waxaa ku jiray HTML, CSS, Tailwind, JavaScript, TypeScript, React, SQL iyo MongoDB, Node.js iyo Express, MERN, Next.js, React Native, Docker iyo deployment-ka VPS, iyo SaaS engineering. Sidoo kale waxaa ku jiray AI engineering: app-yada LLM, RAG, nidaamyada multi-agent iyo agentic coding oo lagu sameeyo Claude Code.",
+        "Waxaan dhammeeyay koorsooyinka oo dhan iyo layliyada ay macallimiintu dib u eegeen, qaybta full-stack iyo qaybta AI engineering labadaba. Shahaadada waa la sugayaa.",
+      topics: DUGSIIYE_TOPICS,
     },
     {
-      title: "Dugsiga sare",
+      title: "Dugsiga hoose dhexe iyo sare",
       icon: IconKey.school,
       school: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       details: "Hodan, Muqdisho",
-      period: "2021",
+      period: "Ogosto 2013 – Juun 2021",
       isFinished: true,
       notes:
-        "Dugsiga sare waxaan ka dhammeeyay Al-Imra oo ku taal degmada Hodan, Muqdisho, sannadkii 2021.",
+        "Al-Imra ayaan wax ka bartay 2013 ilaa 2021, hoose dhexe iyo sare. Waxay i siisay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
     },
   ],
   awards: [
@@ -270,28 +275,51 @@ export const profileSo = profileSchema.parse({
       issuer: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Maarso 2025",
-      notes: "Waxaan ka mid ahaa lixda arday ee ku guulaystay deeqda waxbarasho ee Dugsiiye 2025.",
+      notes:
+        "Waxaan ka mid ahaa lixdii ku guulaystay deeqda Dugsiiye 2025, ee barnaamijka laba sano ah ee Full-Stack iyo AI Engineering.",
     },
     {
-      title: "Shahaadada dhammaystirka tababarka",
+      title: "Shahaadada tababarka",
       icon: IconKey.badgeCheck,
       issuer: taskplete.name,
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oktoobar 2025",
       notes:
-        "Lix bilood oo aan ahaa Full-Stack Developer, Maajo ilaa Oktoobar 2025, anigoo ka shaqeynayay front end-ka iyo back end-ka labadaba.",
+        "Waxaa la i siiyay lixdii bilood ee aan Taskplete tababarte Full-Stack ka ahaa, Maajo ilaa Oktoobar 2025.",
+    },
+    {
+      title: "Warqadda khibradda tababarka",
+      icon: IconKey.graduationCap,
+      issuer: snu.name,
+      logo: { ...LOGO_FILES.snu, alt: snu.name },
+      issueDate: "Nofembar 2026",
+      notes:
+        "Agaasimaha HR-ka ee SNU ayaa u saxiixay tababarkii aan ka qaatay Qaybta Software-ka ee ICT, Febraayo ilaa Ogosto 2026.",
     },
     {
       title: "Shahaado sharaf",
       icon: IconKey.award,
       issuer: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
-      issueDate: "2021",
-      notes: "Ardayga ugu wanaagsan fasalka.",
+      issueDate: "Maajo 2021",
+      notes:
+        "Al-Imra ayaa i siisay, anigoo ahaa kaabaha fasalka ee ugu fiican sannad-dugsiyeedka 2020–2021.",
     },
   ],
   contacts: [
+    {
+      kind: ContactKind.siteEmail,
+      label: "Iimaylka website-ka",
+      value: SITE_EMAIL,
+      href: `mailto:${SITE_EMAIL}`,
+    },
     { kind: ContactKind.email, label: "Iimayl", value: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      kind: ContactKind.kalsooniEmail,
+      label: "Iimaylka Kalsooni",
+      value: KALSOONI_EMAIL,
+      href: `mailto:${KALSOONI_EMAIL}`,
+    },
     {
       kind: ContactKind.linkedIn,
       label: "LinkedIn",
@@ -305,12 +333,6 @@ export const profileSo = profileSchema.parse({
       href: GITHUB_URL,
     },
     { kind: ContactKind.x, label: "X", value: `@${HANDLE}`, href: X_URL },
-    {
-      kind: ContactKind.kalsooniEmail,
-      label: "Iimaylka Kalsooni",
-      value: KALSOONI_EMAIL,
-      href: `mailto:${KALSOONI_EMAIL}`,
-    },
   ],
   siteSource: `${GITHUB_URL}/injineerdaacad.github.io`,
 });

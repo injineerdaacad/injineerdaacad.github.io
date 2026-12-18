@@ -3,7 +3,7 @@ import { BriefcaseBusiness, type LucideIcon, Rocket, School } from "lucide-react
 import { JobKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import type { Messages } from "@/content/messages-en";
-import type { HighlightInput, JobInput } from "@/content/schema";
+import type { HighlightInput } from "@/content/schema";
 import { CardTable, SectionCard, ToneTile } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
@@ -15,15 +15,6 @@ const JOB_ICONS: Record<JobKind, LucideIcon> = {
   [JobKind.employee]: BriefcaseBusiness,
   [JobKind.intern]: School,
 };
-
-function JobMeta({ job }: { readonly job: JobInput }) {
-  return (
-    <div className="flex flex-col text-sm">
-      <span className="font-bold break-words">{job.role}</span>
-      <span className="break-words text-text-muted">{`${job.period} · ${job.terms}`}</span>
-    </div>
-  );
-}
 
 function HighlightTable({
   highlights,
@@ -76,7 +67,8 @@ export function ExperienceSection({ locale }: { readonly locale: Locale }) {
               icon={JOB_ICONS[job.kind]}
               logo={job.logo}
               tone={findCardTone(sectionIndex + index)}
-              meta={<JobMeta job={job} />}
+              subtitle={job.role}
+              details={[job.period, job.terms]}
             >
               <p className="break-words">
                 <Sentences>{job.summary}</Sentences>

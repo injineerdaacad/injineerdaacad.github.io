@@ -8,6 +8,9 @@ import { SiteMark } from "./site-mark";
 import { ThemeSwitch } from "./theme-switch";
 import { findChartTone } from "./tones";
 
+// The Somali titles are long, so the links pad less on a laptop to keep all eight on one row.
+const MENU_LINK_CLASS = "lg:px-2";
+
 export function SiteHeader({ locale }: { readonly locale: Locale }) {
   const { profile, messages } = LOCALIZED_CONTENT[locale];
 
@@ -48,7 +51,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
           aria-label={messages.sectionsLabel}
           className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
         >
-          <ul className="flex w-max gap-1.5 py-1 sm:w-auto sm:flex-wrap">
+          <ul className="flex w-max gap-1.5 py-1 sm:w-auto sm:flex-wrap lg:gap-1">
             {SECTION_ORDER.map((id, index) => {
               const Icon = SECTION_ICONS[id];
 
@@ -56,7 +59,11 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
                 <li key={id}>
                   <a
                     href={toSectionHref(locale, id)}
-                    className={buildClasses(SEGMENT_CLASS, findChartTone(index).toneClass)}
+                    className={buildClasses(
+                      SEGMENT_CLASS,
+                      MENU_LINK_CLASS,
+                      findChartTone(index).toneClass,
+                    )}
                   >
                     <Icon aria-hidden="true" />
                     {messages.sections[id].title}

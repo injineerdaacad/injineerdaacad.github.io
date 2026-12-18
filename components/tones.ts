@@ -1,21 +1,14 @@
-// The site's five colours as tones, and which one each card or item in a row wears.
+// The site's five colours as tones, and which one each icon tile in a row or grid wears.
 export type ChartTone = {
   readonly toneClass: string;
-  readonly panel: string;
   readonly tile: string;
 };
 
-const TONE_CLASSES = {
-  panel: "border-(--tone)/30 bg-[color-mix(in_srgb,var(--tone)_8%,var(--surface))]",
-  tile: "bg-(--tone) text-surface",
-} as const;
+const TILE_CLASS =
+  "border border-(--tone)/30 bg-[color-mix(in_srgb,var(--tone)_14%,var(--surface))] text-(--tone)";
 
 function buildTone(toneClass: string): ChartTone {
-  return {
-    toneClass,
-    panel: `${toneClass} ${TONE_CLASSES.panel}`,
-    tile: `${toneClass} ${TONE_CLASSES.tile}`,
-  };
+  return { toneClass, tile: `${toneClass} ${TILE_CLASS}` };
 }
 
 // Literal class names, so Tailwind finds each one.
@@ -29,7 +22,7 @@ const CHART_TONES = {
 
 const ROW_TONES: readonly ChartTone[] = Object.values(CHART_TONES);
 
-// Two of the five mixed are as dark as they are, so words still show on the blend.
+// Five colours repeat inside a two-column grid, so blends of two make it ten.
 const CARD_TONES: readonly ChartTone[] = [
   CHART_TONES[1],
   CHART_TONES[3],
