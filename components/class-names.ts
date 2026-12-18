@@ -20,7 +20,7 @@ export const BUTTON_CLASS = `inline-flex min-h-9 max-w-full items-center justify
 export const PRIMARY_BUTTON_CLASS = `${BUTTON_CLASS} border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover`;
 
 // Quiet on a card, so the icon alone carries the button's colour.
-export const SECONDARY_BUTTON_CLASS = `${BUTTON_CLASS} border-border-strong/50 bg-surface text-text hover:border-(--tone) hover:bg-[color-mix(in_srgb,var(--tone)_10%,var(--surface))] [&_svg]:text-(--tone)`;
+export const SECONDARY_BUTTON_CLASS = `${BUTTON_CLASS} border-border-strong/50 bg-surface text-text hover:border-(--tone) hover:bg-[color-mix(in_srgb,var(--tone)_10%,var(--surface))] [&_svg]:text-tone`;
 
 export const CHIP_CLASS =
   "inline-flex max-w-full items-center rounded-md bg-surface-sunken px-2 py-0.5 text-xs font-medium break-words text-text-muted";

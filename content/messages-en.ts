@@ -26,7 +26,7 @@ export const messagesEn = {
     [SectionId.education]: { title: "Education", description: "" },
     [SectionId.awards]: {
       title: "Awards",
-      description: "A scholarship, papers from my two internships and a school honour.",
+      description: "Papers from my two internships, a scholarship and a school honour.",
     },
     [SectionId.contact]: {
       title: "Contact",
@@ -51,6 +51,7 @@ export const messagesEn = {
     areaColumn: "Area",
     workColumn: "My part",
     tableLabel: "My part in each area of InfinitiERP",
+    commitsColumn: "Commits",
   },
   projects: {
     stack: "Built with",

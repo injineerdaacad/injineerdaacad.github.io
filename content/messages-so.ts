@@ -28,7 +28,7 @@ export const messagesSo: Messages = {
     [SectionId.education]: { title: "Waxbarashada", description: "" },
     [SectionId.awards]: {
       title: "Abaalmarinnada",
-      description: "Deeq waxbarasho, waraaqaha labadii tababar iyo sharaf aan dugsiga ka helay.",
+      description: "Waraaqaha labadii tababar, deeq waxbarasho iyo sharaf aan dugsiga ka helay.",
     },
     [SectionId.contact]: {
       title: "La xiriir",
@@ -53,6 +53,7 @@ export const messagesSo: Messages = {
     areaColumn: "Qaybta",
     workColumn: "Doorkayga",
     tableLabel: "InfinitiERP iyo doorkayga qayb kasta",
+    commitsColumn: "Commit-yada",
   },
   projects: {
     stack: "Waxaa lagu dhisay",

@@ -117,6 +117,7 @@ function buildJsonLd(locale: Locale) {
         knowsLanguage: SPOKEN_LANGUAGE_CODES,
         worksFor: [kalsooniNode, { "@type": "Organization", name: bulaal.name, url: bulaal.url }],
         alumniOf: [
+          { "@type": "EducationalOrganization", name: dugsiiye.name, url: dugsiiye.url },
           SNU,
           {
             "@type": "EducationalOrganization",
@@ -127,7 +128,6 @@ function buildJsonLd(locale: Locale) {
               addressCountry: PERSON_COUNTRY_CODE,
             },
           },
-          { "@type": "EducationalOrganization", name: dugsiiye.name, url: dugsiiye.url },
         ],
         hasCredential: {
           "@type": "EducationalOccupationalCredential",

@@ -8,8 +8,8 @@ import { SiteMark } from "./site-mark";
 import { ThemeSwitch } from "./theme-switch";
 import { findChartTone } from "./tones";
 
-// The Somali titles are long, so the links pad less on a laptop to keep all eight on one row.
-const MENU_LINK_CLASS = "lg:px-2";
+// The Somali titles are long, so on a laptop the links pad less to keep all eight on one row.
+const MENU_LINK_CLASS = "lg:gap-1 lg:px-1.5";
 
 export function SiteHeader({ locale }: { readonly locale: Locale }) {
   const { profile, messages } = LOCALIZED_CONTENT[locale];
@@ -51,7 +51,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
           aria-label={messages.sectionsLabel}
           className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
         >
-          <ul className="flex w-max gap-1.5 py-1 sm:w-auto sm:flex-wrap lg:gap-1">
+          <ul className="flex w-max gap-1.5 py-1 sm:w-auto sm:flex-wrap lg:flex-nowrap lg:gap-1">
             {SECTION_ORDER.map((id, index) => {
               const Icon = SECTION_ICONS[id];
 

@@ -45,6 +45,7 @@ export function KalsooniSection({ locale }: { readonly locale: Locale }) {
         id={toCardId(SectionId.kalsooni, 0)}
         title={kalsooni.company}
         icon={Building2}
+        logo={kalsooni.logo}
         tone={findCardTone(findSectionIndex(SectionId.kalsooni))}
         subtitle={kalsooni.role}
         details={[kalsooni.place, kalsooni.period]}

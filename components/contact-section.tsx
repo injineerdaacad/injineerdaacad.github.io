@@ -12,7 +12,7 @@ import { ContactKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
 import { buildClasses, CARD_CLASS, FOCUS_RING } from "./class-names";
-import { findListGridClass, findListItemClass } from "./list-grid";
+import { findListGridClass, LIST_ITEM_CLASS } from "./list-grid";
 import { findSectionIndex, PageSection } from "./page-section";
 import { findCardTone } from "./tones";
 
@@ -38,7 +38,7 @@ export function ContactSection({ locale }: { readonly locale: Locale }) {
           const tone = findCardTone(sectionIndex + index);
 
           return (
-            <li key={contact.kind} className={findListItemClass(profile.contacts.length, index)}>
+            <li key={contact.kind} className={LIST_ITEM_CLASS}>
               <a
                 href={contact.href}
                 className={buildClasses(

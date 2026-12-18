@@ -37,10 +37,13 @@ export const languageSchema = z.object({
 export type LanguageInput = z.infer<typeof languageSchema>;
 
 // No given or family name: Somali names are patronymic, so the last name isn't a surname.
+// Only the Somali page names the other language's form; the English page never shows the Somali name.
 export const personSchema = z.object({
   name: textSchema,
   alias: textSchema,
-  otherLanguageName: z.object({ label: textSchema, name: textSchema, code: localeCodeSchema }),
+  otherLanguageName: z
+    .object({ label: textSchema, name: textSchema, code: localeCodeSchema })
+    .optional(),
   role: textSchema,
   city: textSchema,
   country: textSchema,
@@ -59,6 +62,7 @@ export type WebsiteInput = z.infer<typeof websiteSchema>;
 
 export const kalsooniSchema = z.object({
   company: textSchema,
+  logo: logoSchema,
   role: textSchema,
   place: textSchema,
   period: textSchema,
@@ -76,6 +80,7 @@ export const highlightSchema = z.object({
   name: textSchema,
   icon: z.enum(IconKey),
   text: textSchema,
+  commits: z.number().int().positive().optional(),
 });
 export type HighlightInput = z.infer<typeof highlightSchema>;
 
@@ -118,8 +123,7 @@ export const studySchema = z.object({
   details: z.string().trim().default(""),
   period: textSchema,
   isFinished: z.boolean(),
-  notes: z.string().trim().default(""),
-  topics: z.array(textSchema).default([]),
+  notes: textSchema,
 });
 export type StudyInput = z.infer<typeof studySchema>;
 

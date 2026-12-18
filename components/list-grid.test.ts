@@ -1,101 +1,100 @@
-// Checks that a list of any length fills its rows with no card left alone, on a tablet and a laptop.
+// Checks that each card list fills its rows with no card alone, from a phone to a wide laptop.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findListGridClass, findListItemClass } from "./list-grid";
+import { LOCALIZED_CONTENT } from "@/content/locales";
+import { findListColumns, findListGridClass, isLevelCount, ListColumns } from "./list-grid";
 
-const WIDE_COLUMNS = 6;
+const Screen = { phone: "", tablet: "md:", laptop: "lg:", wide: "xl:" } as const;
+type Screen = (typeof Screen)[keyof typeof Screen];
 
-const MEDIUM_COLUMNS = 2;
+const SCREEN_ORDER: readonly Screen[] = Object.values(Screen);
 
-function findSpan(itemClass: string, prefix: string): number {
-  const match = itemClass.match(new RegExp(`(?:^| )${prefix}:col-span-(\\d+)`));
+function findColumnsOn(gridClass: string, screen: Screen): number {
+  const upTo = SCREEN_ORDER.slice(0, SCREEN_ORDER.indexOf(screen) + 1);
+  let columns = 1;
 
-  return match?.[1] === undefined ? 1 : Number(match[1]);
+  for (const prefix of upTo) {
+    const match = gridClass.match(new RegExp(`(?:^| )${prefix}grid-cols-(\\d+)(?: |$)`));
+    columns = match?.[1] === undefined ? columns : Number(match[1]);
+  }
+
+  return columns;
 }
 
-function buildRows(count: number, prefix: string, columns: number): number[][] {
-  const rows: number[][] = [[]];
+function listRowLengths(count: number, columns: number): number[] {
+  const rows: number[] = [];
 
-  for (let index = 0; index < count; index += 1) {
-    const span = findSpan(findListItemClass(count, index), prefix);
-    const row = rows.at(-1) ?? [];
-    const used = row.reduce((total, rowSpan) => total + rowSpan, 0);
-
-    if (used + span > columns) {
-      rows.push([span]);
-    } else {
-      row.push(span);
-    }
+  for (let left = count; left > 0; left -= columns) {
+    rows.push(Math.min(left, columns));
   }
 
   return rows;
 }
 
-test("a single card takes the whole width at every size", () => {
-  assert.equal(findListGridClass(1).includes("grid-cols-"), true);
-  assert.equal(/(?:md|lg):grid-cols-/.test(findListGridClass(1)), false);
-  assert.equal(findListItemClass(1, 0).includes("col-span"), false);
-});
-
-test("from lg up the rows are what the owner asked for", () => {
+test("rows from 1280 px up are what the owner asked for", () => {
   const expected: Record<number, number[]> = {
+    1: [1],
     2: [2],
     3: [3],
     4: [2, 2],
-    5: [3, 2],
     6: [3, 3],
-    7: [3, 2, 2],
-    8: [3, 3, 2],
+    8: [2, 2, 2, 2],
     9: [3, 3, 3],
-    10: [3, 3, 2, 2],
   };
 
   for (const [count, rowLengths] of Object.entries(expected)) {
-    const rows = buildRows(Number(count), "lg", WIDE_COLUMNS);
+    const columns = findColumnsOn(findListGridClass(Number(count)), Screen.wide);
 
-    assert.deepEqual(
-      rows.map((row) => row.length),
-      rowLengths,
-      `${count} cards`,
-    );
+    assert.deepEqual(listRowLengths(Number(count), columns), rowLengths, `${count} cards`);
   }
 });
 
-test("every row is full and no card is alone in one, from 2 to 30 cards", () => {
+test("a level count fills every row at every size", () => {
   for (let count = 2; count <= 30; count += 1) {
-    assert.equal(findListGridClass(count).includes(`lg:grid-cols-${WIDE_COLUMNS}`), true);
+    if (!isLevelCount(count)) continue;
 
-    for (const row of buildRows(count, "lg", WIDE_COLUMNS)) {
-      assert.equal(
-        row.reduce((total, span) => total + span, 0),
-        WIDE_COLUMNS,
-        `${count} cards`,
-      );
-      assert.equal(row.length > 1, true, `${count} cards`);
+    for (const screen of SCREEN_ORDER) {
+      const columns = findColumnsOn(findListGridClass(count), screen);
+
+      for (const length of listRowLengths(count, columns)) {
+        assert.equal(length, columns, `${count} cards on "${screen}"`);
+      }
     }
   }
 });
 
-test("on a tablet cards pair up and an odd last card spans the row", () => {
-  for (let count = 2; count <= 30; count += 1) {
-    assert.equal(findListGridClass(count).includes(`md:grid-cols-${MEDIUM_COLUMNS}`), true);
+test("one card takes the whole width and a phone shows one card a row", () => {
+  assert.equal(findListColumns(1), ListColumns.one);
 
-    for (const row of buildRows(count, "md", MEDIUM_COLUMNS)) {
-      assert.equal(
-        row.reduce((total, span) => total + span, 0),
-        MEDIUM_COLUMNS,
-        `${count} cards`,
-      );
-    }
+  for (const screen of SCREEN_ORDER) {
+    assert.equal(findColumnsOn(findListGridClass(1), screen), 1);
+  }
+
+  for (let count = 0; count <= 12; count += 1) {
+    assert.equal(findColumnsOn(findListGridClass(count), Screen.phone), 1, `${count} cards`);
   }
 });
 
-test("a phone shows one card to a row", () => {
-  for (let count = 0; count <= 10; count += 1) {
-    assert.equal(findListGridClass(count).split(" ").includes("grid-cols-1"), true);
+test("5 and 7 are the counts no grid can level", () => {
+  assert.deepEqual(
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((count) => !isLevelCount(count)),
+    [5, 7],
+  );
+});
 
-    for (let index = 0; index < count; index += 1) {
-      assert.equal(/(?:^| )col-span-/.test(findListItemClass(count, index)), false);
+test("every card list on both pages has a count that fills its rows", () => {
+  for (const [locale, { profile }] of Object.entries(LOCALIZED_CONTENT)) {
+    const lists = {
+      experience: profile.experience,
+      mainProjects: profile.projects.filter(({ isSmall }) => !isSmall),
+      smallProjects: profile.projects.filter(({ isSmall }) => isSmall),
+      education: profile.education,
+      awards: profile.awards,
+      contacts: profile.contacts,
+    };
+
+    for (const [name, list] of Object.entries(lists)) {
+      assert.equal(isLevelCount(list.length), true, `${locale} ${name}: ${list.length} cards`);
     }
   }
 });
