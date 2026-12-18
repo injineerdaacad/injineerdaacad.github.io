@@ -264,7 +264,7 @@ export const profileSo = profileSchema.parse({
       period: "Ogosto 2013 – Juun 2021",
       isFinished: true,
       notes:
-        "Al-Imra ayaan wax ka bartay 2013 ilaa 2021, dugsiga hoose dhexe iyo dugsiga sare. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
+        "Al-Imra ayaan wax ka bartay 2013 ilaa 2021, hoose dhexe iyo sare. Waxay i siisay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
     },
   ],
   awards: [
@@ -275,7 +275,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Maarso 2025",
       notes:
-        "Waxaan ka mid ahaa lixda ku guulaystay deeqda waxbarasho ee Dugsiiye 2025. Sannadkaas waxaan bilaabay barnaamijkooda laba sano ah ee Full-Stack iyo AI Engineering.",
+        "Waxaan ka mid ahaa lixdii ku guulaystay deeqda Dugsiiye 2025, ee barnaamijka laba sano ah ee Full-Stack iyo AI Engineering.",
     },
     {
       title: "Shahaadada tababarka",
@@ -284,7 +284,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oktoobar 2025",
       notes:
-        "Waxaa la i siiyay lixdii bilood ee aan Taskplete tababarte ka ahaa, Maajo ilaa Oktoobar 2025. Waxaan ahaa horumariye Full-Stack, front end iyo back end.",
+        "Waxaa la i siiyay lixdii bilood ee aan Taskplete tababarte Full-Stack ka ahaa, Maajo ilaa Oktoobar 2025.",
     },
     {
       title: "Warqadda khibradda tababarka",
@@ -293,7 +293,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.snu, alt: snu.name },
       issueDate: "Nofembar 2026",
       notes:
-        "Agaasimaha HR-ka ee SNU ayaa saxiixay warqaddan. Waxay ku saabsan tahay tababarkii aan ka qaatay Qaybta Software-ka ee ICT, Febraayo ilaa Ogosto 2026.",
+        "Agaasimaha HR-ka ee SNU ayaa u saxiixay tababarkii aan ka qaatay Qaybta Software-ka ee ICT, Febraayo ilaa Ogosto 2026.",
     },
     {
       title: "Shahaado sharaf",
@@ -302,7 +302,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "Maajo 2021",
       notes:
-        "Al-Imra ayaa shahaadadan i siisay, anigoo ahaa kaabaha fasalka ee ugu fiican sannad-dugsiyeedka 2020–2021, oo ahaa sannadkii iigu dambeeyay dugsiga sare.",
+        "Al-Imra ayaa i siisay, anigoo ahaa kaabaha fasalka ee ugu fiican sannad-dugsiyeedka 2020–2021.",
     },
   ],
   contacts: [

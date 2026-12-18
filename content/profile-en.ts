@@ -279,7 +279,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oct 2025",
       notes:
-        "For my six months as a full-stack developer intern at Taskplete, from May to October 2025, on both the front end and the back end.",
+        "For my six months at Taskplete as a full-stack developer intern, from May to October 2025.",
     },
     {
       title: "Internship experience letter",
@@ -288,7 +288,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.snu, alt: snu.name },
       issueDate: "Nov 2026",
       notes:
-        "SNU's HR director signed this letter for my internship in its ICT Software Section, as a software development intern from February to August 2026.",
+        "SNU's HR director signed it for my internship in the ICT Software Section, from February to August 2026.",
     },
     {
       title: "Certificate of honour",
