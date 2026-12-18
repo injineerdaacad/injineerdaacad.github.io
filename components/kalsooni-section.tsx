@@ -47,7 +47,7 @@ export function KalsooniSection({ locale }: { readonly locale: Locale }) {
         icon={Building2}
         tone={findCardTone(findSectionIndex(SectionId.kalsooni))}
         subtitle={kalsooni.role}
-        details={[kalsooni.period]}
+        details={[kalsooni.place, kalsooni.period]}
       >
         <p className="break-words">
           <Sentences>{kalsooni.about}</Sentences>
