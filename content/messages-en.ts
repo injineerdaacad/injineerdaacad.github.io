@@ -55,6 +55,8 @@ export const messagesEn = {
   projects: {
     stack: "Built with",
     smaller: "Smaller projects",
+    updated: "Updated",
+    stars: "GitHub stars",
   },
   skills: {
     areaColumn: "Area",

@@ -1,6 +1,7 @@
 // What the Somali page says about me: the English page's facts, written in Somali by meaning.
 import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
 import {
+  DUGSIIYE_TOPICS,
   EMAIL,
   GITHUB_URL,
   HANDLE,
@@ -244,37 +245,16 @@ export const profileSo = profileSchema.parse({
         "Waxaan Computer Science ku bartay Jaamacadda Ummadda Soomaaliyeed, waxaanan ka qalin-jebiyay shahaadada BSc. Sannadkii 2026 waxaan sidoo kale tababar ka qaatay Qaybta Software-ka ee ICT.",
     },
     {
-      title: "Barnaamijka Full-Stack iyo AI Engineering",
+      title: "Full-Stack iyo AI Engineering",
       icon: IconKey.bookOpen,
       school: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
-      details: "Online, barnaamij laba sano ah",
+      details: "Online",
       period: "Maarso 2025 – Febraayo 2027",
       isFinished: false,
       notes:
         "Waxaan dhammeeyay koorsooyinka oo dhan iyo layliyada ay macallimiintu dib u eegeen, qaybta full-stack iyo qaybta AI engineering labadaba. Shahaadada waa la sugayaa.",
-      topics: [
-        "HTML",
-        "CSS",
-        "Tailwind",
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "SQL",
-        "MongoDB",
-        "Node.js",
-        "Express",
-        "MERN",
-        "Next.js",
-        "React Native",
-        "Docker",
-        "VPS deployment",
-        "SaaS engineering",
-        "LLM apps",
-        "RAG",
-        "Multi-agent systems",
-        "Claude Code",
-      ],
+      topics: DUGSIIYE_TOPICS,
     },
     {
       title: "Dugsiga sare",
@@ -285,7 +265,7 @@ export const profileSo = profileSchema.parse({
       period: "2021",
       isFinished: true,
       notes:
-        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, maadaama aan ahaa kan ugu fiican fasalka.",
+        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, maadaama aan ahaa kan ugu fiican fasalka sannad-dugsiyeedka 2020–2021.",
     },
   ],
   awards: [
@@ -299,7 +279,7 @@ export const profileSo = profileSchema.parse({
         "Waxaan ka mid ahaa lixda ku guulaystay deeqda waxbarasho ee Dugsiiye 2025. Sannadkaas waxaan bilaabay barnaamijkooda laba sano ah ee Full-Stack iyo AI Engineering.",
     },
     {
-      title: "Shahaadada dhammaystirka tababarka",
+      title: "Shahaadada tababarka",
       icon: IconKey.badgeCheck,
       issuer: taskplete.name,
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
@@ -314,7 +294,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
       notes:
-        "Dugsiga Al-Imra ayaa shahaadadan i siiyay sannadkii 2021, sannadkii aan dugsiga sare dhammeeyay, maadaama aan ahaa kan ugu fiican fasalka.",
+        "Al-Imra ayaa shahaadadan i siisay, maadaama aan ahaa kan ugu fiican fasalka sannad-dugsiyeedka 2020–2021, oo ahaa sannadkii iigu dambeeyay dugsiga sare.",
     },
   ],
   contacts: [

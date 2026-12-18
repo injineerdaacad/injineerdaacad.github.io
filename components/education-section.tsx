@@ -35,7 +35,7 @@ export function EducationSection({ locale }: { readonly locale: Locale }) {
               )}
 
               {study.topics.length === 0 ? null : (
-                <ul className="flex flex-wrap gap-1.5">
+                <ul className="mt-auto flex flex-wrap gap-1.5">
                   {study.topics.map((topic) => (
                     <li key={topic} className={CHIP_CLASS}>
                       {topic}

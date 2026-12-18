@@ -78,6 +78,29 @@ export const KALSOONI_STACK = [
   "Nginx",
 ];
 
+export const DUGSIIYE_TOPICS = [
+  "HTML",
+  "CSS",
+  "Tailwind",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "SQL",
+  "MongoDB",
+  "Node.js",
+  "Express",
+  "MERN",
+  "Next.js",
+  "React Native",
+  "Docker",
+  "VPS deployment",
+  "SaaS engineering",
+  "LLM apps",
+  "RAG",
+  "Multi-agent systems",
+  "Claude Code",
+];
+
 export const ProjectStack = {
   ovs: [
     "Node.js",

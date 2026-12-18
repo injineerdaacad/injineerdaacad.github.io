@@ -9,7 +9,7 @@ import {
 export function ProfilePhoto({ alt }: { readonly alt: string }) {
   // On a laptop the photo fills its column's height, so it ends level with the text beside it.
   return (
-    <figure className="mx-auto w-full max-w-60 rounded-lg border border-border border-s-4 border-s-primary bg-surface p-2 md:max-w-none lg:relative lg:min-h-80">
+    <figure className="mx-auto w-full max-w-60 rounded-lg border border-border bg-surface p-2 md:max-w-none lg:relative lg:min-h-80">
       <picture className="block lg:absolute lg:inset-2">
         <source srcSet={PROFILE_PHOTO_WEBP_PATH} type="image/webp" />
         <img

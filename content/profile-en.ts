@@ -1,6 +1,7 @@
 // What the English page says about me, from my CV, profiles.md and my certificates.
 import { ContactKind, IconKey, JobKind, LinkKind } from "./constants";
 import {
+  DUGSIIYE_TOPICS,
   EMAIL,
   GITHUB_URL,
   HANDLE,
@@ -238,37 +239,16 @@ export const profileEn = profileSchema.parse({
         "I studied Computer Science at Somali National University and graduated with a BSc. In 2026 I also interned in its ICT Software Section.",
     },
     {
-      title: "Full-Stack and AI Engineering programme",
+      title: "Full-Stack and AI Engineering",
       icon: IconKey.bookOpen,
       school: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
-      details: "Online, two years",
+      details: "Online",
       period: "Mar 2025 – Feb 2027",
       isFinished: false,
       notes:
         "I've finished every course and every mentor-reviewed exercise, in both the full-stack and the AI engineering parts. The certificate is pending.",
-      topics: [
-        "HTML",
-        "CSS",
-        "Tailwind",
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "SQL",
-        "MongoDB",
-        "Node.js",
-        "Express",
-        "MERN",
-        "Next.js",
-        "React Native",
-        "Docker",
-        "VPS deployment",
-        "SaaS engineering",
-        "LLM apps",
-        "RAG",
-        "Multi-agent systems",
-        "Claude Code",
-      ],
+      topics: DUGSIIYE_TOPICS,
     },
     {
       title: "Secondary school",
@@ -279,7 +259,7 @@ export const profileEn = profileSchema.parse({
       period: "2021",
       isFinished: true,
       notes:
-        "I finished secondary school at Al-Imra in 2021. The school gave me a certificate of honour for being the top of my class.",
+        "I finished secondary school at Al-Imra in 2021. The school gave me a certificate of honour as the best in my class for 2020–2021.",
     },
   ],
   awards: [
@@ -308,7 +288,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
       notes:
-        "Al-Imra gave me this certificate in 2021 for being the top of my class, the year I finished secondary school.",
+        "Al-Imra gave me this certificate as the best in my class for the 2020–2021 school year, my last year of secondary school.",
     },
   ],
   contacts: [
