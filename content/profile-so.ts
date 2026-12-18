@@ -50,8 +50,7 @@ export const profileSo = profileSchema.parse({
     `Waxaan injineer full-stack iyo DevOps ka ahay ${bulaal.name}. Waxaan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor, sannad iyo bar ayaan ${taskplete.name} uga shaqeeyay InfinitiERP. Waxaan ahaa horumariyaha ugu weyn ee nidaamyadiisa diyaaradaha iyo wakaaladaha safarka.`,
   ],
   now: [`Aasaasaha ${kalsooni.name}`, `Full-Stack & DevOps, ${bulaal.name}`],
-  openTo:
-    "Waxaan diyaar u ahay shaqo ku saabsan nidaamyada ERP, SaaS, iyo app-yada full-stack ama AI.",
+  openTo: "Waxaan diyaar u ahay shaqo ku saabsan ERP, SaaS iyo app-yada full-stack ama AI.",
   kalsooni: {
     company: kalsooni.name,
     role: "Aasaasaha",
