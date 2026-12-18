@@ -6,7 +6,8 @@ export function buildClasses(...classes: readonly (string | false | null | undef
 export const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-export const CONTAINER_CLASS = "mx-auto w-full max-w-5xl px-4 sm:px-6";
+// Wide enough for the eight menu links on one row at 1280 px, in Somali too.
+export const CONTAINER_CLASS = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
 // A narrow row wraps whole segments, never a segment's word a letter at a time.
 export const SEGMENTED_CLASS =
