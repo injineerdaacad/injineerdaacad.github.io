@@ -295,7 +295,7 @@ export const profileEn = profileSchema.parse({
       icon: IconKey.award,
       issuer: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
-      issueDate: "2021",
+      issueDate: "May 2021",
       notes:
         "Al-Imra gave me this certificate as the best class monitor of the 2020–2021 school year, my last year of secondary school.",
     },

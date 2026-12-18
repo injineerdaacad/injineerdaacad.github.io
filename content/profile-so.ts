@@ -300,7 +300,7 @@ export const profileSo = profileSchema.parse({
       icon: IconKey.award,
       issuer: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
-      issueDate: "2021",
+      issueDate: "Maajo 2021",
       notes:
         "Al-Imra ayaa shahaadadan i siisay, anigoo ahaa kaabaha fasalka ee ugu fiican sannad-dugsiyeedka 2020–2021, oo ahaa sannadkii iigu dambeeyay dugsiga sare.",
     },
