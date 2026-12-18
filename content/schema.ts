@@ -118,6 +118,7 @@ export const studySchema = z.object({
   period: textSchema,
   isFinished: z.boolean(),
   notes: z.string().trim().default(""),
+  topics: z.array(textSchema).default([]),
 });
 export type StudyInput = z.infer<typeof studySchema>;
 
