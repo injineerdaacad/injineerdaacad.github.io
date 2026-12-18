@@ -256,15 +256,15 @@ export const profileSo = profileSchema.parse({
       topics: DUGSIIYE_TOPICS,
     },
     {
-      title: "Dugsiga sare",
+      title: "Dugsiga hoose dhexe iyo sare",
       icon: IconKey.school,
       school: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       details: "Hodan, Muqdisho",
-      period: "2021",
+      period: "2013 – 2021",
       isFinished: true,
       notes:
-        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
+        "Al-Imra ayaan wax ka bartay 2013 ilaa 2021, dugsiga hoose dhexe iyo dugsiga sare. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
     },
   ],
   awards: [
