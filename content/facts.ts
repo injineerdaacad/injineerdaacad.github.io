@@ -32,6 +32,7 @@ export const Organisation = {
     name: "Kalsooni ICT Solutions",
     url: "https://kalsooni.com",
     domain: "kalsooni.com",
+    locality: "Taleh, Hodan, Mogadishu",
     isLive: false,
   },
   bulaal: { name: "Bulaal Consultancy", url: "https://www.bulaal.com" },

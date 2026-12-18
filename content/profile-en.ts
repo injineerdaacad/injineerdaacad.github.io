@@ -49,10 +49,11 @@ export const profileEn = profileSchema.parse({
     `I work at ${bulaal.name} as a full-stack and DevOps engineer. I also founded ${kalsooni.name} to build Kalsooni, a subscription ERP for businesses in Somalia. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, as the main developer of its airline and travel agency products.`,
   ],
   now: [`Founder, ${kalsooni.name}`, `Full-Stack & DevOps Engineer, ${bulaal.name}`],
-  openTo: "I'm open to work on ERP systems, SaaS products, and full-stack or AI apps.",
+  openTo: "I'm open to remote or on-site work on ERP systems, SaaS, and full-stack or AI apps.",
   kalsooni: {
     company: kalsooni.name,
     role: "Founder",
+    place: kalsooni.locality,
     period: "Nov 2026 – present",
     about:
       "Kalsooni is an ERP that businesses in Somalia pay for by subscription. It starts with accounting, stock, selling and buying. Point of sale, HR and payroll, and fixed assets come next.",
@@ -152,7 +153,7 @@ export const profileEn = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "An election platform for universities, with an admin dashboard, a student mobile app and one API behind both.",
+        "An election platform for SNU, with an admin dashboard, a student mobile app and one API behind both.",
       points: [
         "The database itself makes sure each student votes only once in an election.",
         "Results update live over Socket.IO.",
