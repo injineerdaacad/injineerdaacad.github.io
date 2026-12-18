@@ -2,6 +2,7 @@
 import { type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { SectionCard } from "./card";
+import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS } from "./content-icons";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
@@ -37,6 +38,16 @@ export function EducationSection({ locale }: { readonly locale: Locale }) {
                 <p className="break-words">
                   <Sentences>{study.notes}</Sentences>
                 </p>
+              )}
+
+              {study.topics.length === 0 ? null : (
+                <ul className="flex flex-wrap gap-1.5">
+                  {study.topics.map((topic) => (
+                    <li key={topic} className={CHIP_CLASS}>
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
               )}
             </SectionCard>
           </li>

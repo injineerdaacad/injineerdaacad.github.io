@@ -18,8 +18,7 @@ import { profileSchema } from "./schema";
 
 const { kalsooni, bulaal, taskplete, snu, dugsiiye, alImra } = Organisation;
 
-const DUGSIIYE_EXERCISE =
-  "I built it as an exercise for the AI engineering part of my Dugsiiye programme.";
+const DUGSIIYE_EXERCISE = "I built it as a Dugsiiye AI engineering exercise.";
 
 export const profileEn = profileSchema.parse({
   person: {
@@ -171,12 +170,11 @@ export const profileEn = profileSchema.parse({
       name: "SITS",
       icon: IconKey.bus,
       summary:
-        "The Somali Intercity Transport System, for booking bus seats and cargo between cities.",
+        "The Somali Intercity Transport System, for booking bus seats and cargo between cities. It runs on Vercel.",
       points: [
         "It manages cities, stations, routes and vehicles in one place.",
         "Passenger bookings, cargo bookings and payments share one system.",
-        "Super Admins, Admins and Users each get their own dashboard, and Supabase Row Level Security enforces the roles in the database.",
-        "It runs on Vercel.",
+        "Super Admins, Admins and Users each get a dashboard, and Supabase Row Level Security enforces the roles in the database.",
       ],
       isSmall: true,
       stack: ProjectStack.sits,
@@ -190,10 +188,9 @@ export const profileEn = profileSchema.parse({
       icon: IconKey.heartPulse,
       summary: `A RAG chatbot that gives farmers advice on livestock health. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "It answers from a knowledge base of 22 diseases of camels, goats, sheep and cattle, not from the model alone.",
+        "It answers from a knowledge base of 22 camel, goat, sheep and cattle diseases, not the model alone.",
         "It finds the closest disease with Gemini embeddings and cosine similarity.",
-        "Farmers can send a photo, and it replies in Somali or English.",
-        "For urgent cases, it points the farmer to the nearest vet.",
+        "It takes photos, replies in Somali or English, and points urgent cases to the nearest vet.",
       ],
       isSmall: true,
       stack: ProjectStack.livestockDoctor,
@@ -204,8 +201,9 @@ export const profileEn = profileSchema.parse({
       icon: IconKey.tag,
       summary: `A price comparison agent that finds real sellers and their prices. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "It runs a multi-agent pipeline in six stages: product understanding, search, verification, matching, normalisation and ranking.",
-        "It checks every result against a real web page before showing it, so fewer made-up sellers and prices get through.",
+        "It runs a multi-agent pipeline in six stages.",
+        "The stages are product understanding, search, verification, matching, normalisation and ranking.",
+        "It checks each result against a real web page before showing it, so fewer made-up sellers and prices get through.",
       ],
       isSmall: true,
       stack: ProjectStack.priceAgent,
@@ -236,7 +234,8 @@ export const profileEn = profileSchema.parse({
       details: "Mogadishu",
       period: "Sep 2021 – Feb 2026",
       isFinished: true,
-      notes: "I'm a Computer Science graduate of Somali National University.",
+      notes:
+        "I studied Computer Science at Somali National University and graduated with a BSc. In 2026 I also interned in its ICT Software Section.",
     },
     {
       title: "Full-Stack and AI Engineering programme",
@@ -247,7 +246,29 @@ export const profileEn = profileSchema.parse({
       period: "Mar 2025 – Feb 2027",
       isFinished: false,
       notes:
-        "I've finished all the courses and the mentor-reviewed exercises. The certificate is pending. It covered HTML, CSS, Tailwind, JavaScript, TypeScript, React, SQL and MongoDB, Node.js and Express, MERN, Next.js, React Native, Docker and VPS deployment, and SaaS engineering. Its AI engineering part covered LLM apps, RAG, multi-agent systems and agentic coding with Claude Code.",
+        "I've finished every course and every mentor-reviewed exercise, in both the full-stack and the AI engineering parts. The certificate is pending.",
+      topics: [
+        "HTML",
+        "CSS",
+        "Tailwind",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "SQL",
+        "MongoDB",
+        "Node.js",
+        "Express",
+        "MERN",
+        "Next.js",
+        "React Native",
+        "Docker",
+        "VPS deployment",
+        "SaaS engineering",
+        "LLM apps",
+        "RAG",
+        "Multi-agent systems",
+        "Claude Code",
+      ],
     },
     {
       title: "Secondary school",
@@ -257,7 +278,8 @@ export const profileEn = profileSchema.parse({
       details: alImra.locality,
       period: "2021",
       isFinished: true,
-      notes: "I finished secondary school at Al-Imra in 2021.",
+      notes:
+        "I finished secondary school at Al-Imra in 2021. The school gave me a certificate of honour for being the top of my class.",
     },
   ],
   awards: [
@@ -267,7 +289,8 @@ export const profileEn = profileSchema.parse({
       issuer: dugsiiye.name,
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Mar 2025",
-      notes: "I was one of six winners of the Dugsiiye scholarship in 2025.",
+      notes:
+        "I was one of six winners of the Dugsiiye scholarship in 2025. That year I started Dugsiiye's two-year Full-Stack and AI Engineering programme.",
     },
     {
       title: "Internship completion certificate",
@@ -276,7 +299,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.taskplete, alt: taskplete.name },
       issueDate: "Oct 2025",
       notes:
-        "For my six months as a full-stack developer intern, from May to October 2025, on both the front end and the back end.",
+        "For my six months as a full-stack developer intern at Taskplete, from May to October 2025, on both the front end and the back end.",
     },
     {
       title: "Certificate of honour",
@@ -284,7 +307,8 @@ export const profileEn = profileSchema.parse({
       issuer: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
-      notes: "For being the top of my class.",
+      notes:
+        "Al-Imra gave me this certificate in 2021 for being the top of my class, the year I finished secondary school.",
     },
   ],
   contacts: [
