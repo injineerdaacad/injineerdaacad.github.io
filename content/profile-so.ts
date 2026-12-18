@@ -51,7 +51,7 @@ export const profileSo = profileSchema.parse({
   ],
   now: [`Aasaasaha ${kalsooni.name}`, `Full-Stack & DevOps, ${bulaal.name}`],
   openTo:
-    "Waxaan diyaar u ahay shaqo ku saabsan nidaamyada ERP, SaaS, iyo app-yada full-stack ama AI.",
+    "Waxaan diyaar u ahay shaqo ku saabsan ERP, SaaS iyo app-yada full-stack ama AI.",
   kalsooni: {
     company: kalsooni.name,
     role: "Aasaasaha",
