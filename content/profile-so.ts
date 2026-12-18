@@ -60,8 +60,7 @@ export const profileSo = profileSchema.parse({
     facts: [
       {
         label: "Lacag bixinta",
-        value:
-          "Caddaan, bangi iyo lacagta mobile-ka. Mid kasta lambarka macaamilka (transaction ID) ayaa lala qoraa.",
+        value: "Mobile wallet-ka iyo bangiga, mid kasta waa la xaqiijiyaa",
       },
       { label: "Lacagaha", value: "USD, SOS iyo SLSH" },
       { label: "Luqadaha", value: "Ingiriisi iyo Soomaali" },
@@ -242,7 +241,7 @@ export const profileSo = profileSchema.parse({
       period: "Sebtembar 2021 – Febraayo 2026",
       isFinished: true,
       notes:
-        "Waxaan Computer Science ku bartay Jaamacadda Ummadda Soomaaliyeed, waxaanan ka qalin-jebiyay shahaadada BSc. Sannadkii 2026 waxaan sidoo kale tababar ka qaatay Qaybta Software-ka ee ICT.",
+        "Waxaan jaamacadda ka qalin-jebiyay BSc Computer Science. Sannadkii 2026 waxaan tababar ka qaatay Qaybta Software-ka ee ICT-da jaamacadda.",
     },
     {
       title: "Full-Stack iyo AI Engineering",
@@ -265,7 +264,7 @@ export const profileSo = profileSchema.parse({
       period: "2021",
       isFinished: true,
       notes:
-        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, maadaama aan ahaa kan ugu fiican fasalka sannad-dugsiyeedka 2020–2021.",
+        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kan ugu fiican fasalka 2020–2021.",
     },
   ],
   awards: [

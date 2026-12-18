@@ -56,7 +56,7 @@ export const profileEn = profileSchema.parse({
     about:
       "Kalsooni is an ERP that businesses in Somalia pay for by subscription. It starts with accounting, stock, selling and buying. Point of sale, HR and payroll, and fixed assets come next.",
     facts: [
-      { label: "Payments", value: "Cash, bank and mobile money, recorded with the transaction ID" },
+      { label: "Payments", value: "Mobile wallet and bank, each one confirmed" },
       { label: "Currencies", value: "USD, SOS and SLSH" },
       { label: "Languages", value: "English and Somali" },
     ],
@@ -270,7 +270,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.dugsiiye, alt: dugsiiye.name },
       issueDate: "Mar 2025",
       notes:
-        "I was one of six winners of the Dugsiiye scholarship in 2025. That year I started Dugsiiye's two-year Full-Stack and AI Engineering programme.",
+        "I was one of six winners of the Dugsiiye scholarship in 2025, and started its two-year Full-Stack and AI Engineering programme.",
     },
     {
       title: "Internship completion certificate",
