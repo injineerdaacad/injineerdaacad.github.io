@@ -46,11 +46,10 @@ export function KalsooniSection({ locale }: { readonly locale: Locale }) {
         title={kalsooni.company}
         icon={Building2}
         tone={findCardTone(findSectionIndex(SectionId.kalsooni))}
-        meta={
-          <p className="text-sm font-semibold text-text-muted">{`${kalsooni.role} · ${kalsooni.period}`}</p>
-        }
+        subtitle={kalsooni.role}
+        details={[kalsooni.period]}
       >
-        <p className="text-base break-words">
+        <p className="break-words">
           <Sentences>{kalsooni.about}</Sentences>
         </p>
 

@@ -36,7 +36,7 @@ function ProjectCard({
         ))}
       </ul>
 
-      <div className="flex flex-col gap-2">
+      <div className="mt-auto flex flex-col gap-2">
         <h4 className="text-sm font-bold">{stackLabel}</h4>
 
         <ul className="flex flex-wrap gap-1.5">
@@ -48,7 +48,7 @@ function ProjectCard({
         </ul>
       </div>
 
-      <div className="mt-auto flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {project.links.map((link, linkIndex) => (
           <LinkButton
             key={link.href}
