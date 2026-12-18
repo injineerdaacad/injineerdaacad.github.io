@@ -1,7 +1,10 @@
 // The projects anyone can read the code of: what each does, what it's built with, its links.
+import { Star } from "lucide-react";
 import { type Locale, SectionId } from "@/content/constants";
+import { findRepoStats, toDisplayDate } from "@/content/github";
 import { LOCALIZED_CONTENT } from "@/content/locales";
-import type { ProjectInput } from "@/content/schema";
+import type { Messages } from "@/content/messages-en";
+import type { LinkInput, ProjectInput } from "@/content/schema";
 import { SectionCard } from "./card";
 import { CHIP_CLASS } from "./class-names";
 import { CONTENT_ICONS, LINK_ICONS } from "./content-icons";
@@ -9,14 +12,45 @@ import { LinkButton } from "./link-button";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { findCardTone, findChartTone } from "./tones";
 
+async function RepoMeta({
+  links,
+  messages,
+}: {
+  readonly links: readonly LinkInput[];
+  readonly messages: Messages;
+}) {
+  const repo = await findRepoStats(links);
+  if (repo === null) {
+    return null;
+  }
+
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold text-text-muted">
+      {repo.stars === null ? null : (
+        <span className="inline-flex items-center gap-1">
+          <Star aria-hidden="true" className="size-4 fill-current text-accent" />
+          <span className="sr-only">{messages.projects.stars}</span>
+          {repo.stars}
+        </span>
+      )}
+      <span>
+        {`${messages.projects.updated} `}
+        <time dateTime={repo.pushedAt.toISOString()}>
+          {toDisplayDate(repo.pushedAt, messages.months)}
+        </time>
+      </span>
+    </p>
+  );
+}
+
 function ProjectCard({
   project,
   index,
-  stackLabel,
+  messages,
 }: {
   readonly project: ProjectInput;
   readonly index: number;
-  readonly stackLabel: string;
+  readonly messages: Messages;
 }) {
   return (
     <SectionCard
@@ -25,6 +59,7 @@ function ProjectCard({
       icon={CONTENT_ICONS[project.icon]}
       tone={findCardTone(findSectionIndex(SectionId.projects) + index)}
       description={project.summary}
+      meta={<RepoMeta links={project.links} messages={messages} />}
       className="w-full"
     >
       <ul className="flex list-disc flex-col gap-1.5 ps-5 marker:text-(--tone)">
@@ -36,7 +71,7 @@ function ProjectCard({
       </ul>
 
       <div className="flex flex-col gap-2">
-        <h4 className="text-sm font-bold">{stackLabel}</h4>
+        <h4 className="text-sm font-bold">{messages.projects.stack}</h4>
 
         <ul className="flex flex-wrap gap-1.5">
           {project.stack.map((item) => (
@@ -73,7 +108,7 @@ export function ProjectsSection({ locale }: { readonly locale: Locale }) {
       <ul className="grid gap-4">
         {mainProjects.map((project, index) => (
           <li key={project.name} className="flex min-w-0">
-            <ProjectCard project={project} index={index} stackLabel={messages.projects.stack} />
+            <ProjectCard project={project} index={index} messages={messages} />
           </li>
         ))}
       </ul>
@@ -86,7 +121,7 @@ export function ProjectsSection({ locale }: { readonly locale: Locale }) {
             <ProjectCard
               project={project}
               index={mainProjects.length + index}
-              stackLabel={messages.projects.stack}
+              messages={messages}
             />
           </li>
         ))}

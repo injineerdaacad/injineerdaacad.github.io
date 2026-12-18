@@ -55,7 +55,10 @@ export const messagesEn = {
   projects: {
     stack: "Built with",
     smaller: "Smaller projects",
+    updated: "Updated",
+    stars: "GitHub stars",
   },
+  months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   skills: {
     areaColumn: "Area",
     toolsColumn: "Languages and Tools",

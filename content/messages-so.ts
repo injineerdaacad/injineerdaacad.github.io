@@ -56,7 +56,23 @@ export const messagesSo: Messages = {
   projects: {
     stack: "Waxaa lagu dhisay",
     smaller: "Mashaariic yaryar",
+    updated: "La cusboonaysiiyay",
+    stars: "Xiddigaha GitHub",
   },
+  months: [
+    "Janaayo",
+    "Febraayo",
+    "Maarso",
+    "Abriil",
+    "Maajo",
+    "Juun",
+    "Luulyo",
+    "Ogost",
+    "Sebtembar",
+    "Oktoobar",
+    "Nofembar",
+    "Diseembar",
+  ],
   skills: {
     areaColumn: "Qaybta",
     toolsColumn: "Luqadaha iyo qalabka",
