@@ -302,12 +302,18 @@ export const profileEn = profileSchema.parse({
     },
   ],
   contacts: [
-    { kind: ContactKind.email, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
     {
       kind: ContactKind.siteEmail,
       label: "Website email",
       value: SITE_EMAIL,
       href: `mailto:${SITE_EMAIL}`,
+    },
+    { kind: ContactKind.email, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      kind: ContactKind.kalsooniEmail,
+      label: "Kalsooni email",
+      value: KALSOONI_EMAIL,
+      href: `mailto:${KALSOONI_EMAIL}`,
     },
     {
       kind: ContactKind.linkedIn,
@@ -322,12 +328,6 @@ export const profileEn = profileSchema.parse({
       href: GITHUB_URL,
     },
     { kind: ContactKind.x, label: "X", value: `@${HANDLE}`, href: X_URL },
-    {
-      kind: ContactKind.kalsooniEmail,
-      label: "Kalsooni email",
-      value: KALSOONI_EMAIL,
-      href: `mailto:${KALSOONI_EMAIL}`,
-    },
   ],
   siteSource: `${GITHUB_URL}/injineerdaacad.github.io`,
 });
