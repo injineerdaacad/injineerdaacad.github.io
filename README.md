@@ -36,7 +36,21 @@ My name is written one way in each language, with the title and the nickname: **
 
 Versions are pinned exactly. Installs never run a package's own scripts (`--ignore-scripts`).
 
-The site follows the same rules and design as Kalsooni. The colours are Kalsooni ICT Solutions' tokens. Neighbouring cards never share a colour, red is never used, and no background is pure white or black. Inter and Plus Jakarta Sans are downloaded once at build time and served from the site itself.
+The site follows the same rules and design as Kalsooni. The colours are Kalsooni ICT Solutions' tokens, red is never used, and the UI rules below say the rest. Inter and Plus Jakarta Sans are downloaded once at build time and served from the site itself.
+
+## UI rules
+
+The same seven rules, in the same words, as in Kalsooni's repositories (2026-12-18):
+
+1. No white or black background or text anywhere, in light or dark mode: every colour comes from the theme's tokens (the site's own colours). Only printed paper is white. `bun run check:colours` fails a white or black colour in the code.
+2. Cards side by side never share a colour; each card takes its icon's tone.
+3. Every card in a group has the same shape: a one-line title and the same number of short lines of text, so a row ends level.
+4. Rows fill by count: 1 full width, 2 or 4 in two columns, 3, 6 or 9 in three; no card alone on a row.
+5. One order everywhere for the same list (menus, cards, footer, tables), and lists of modules follow the ERP's order: Selling, Buying, Stock, POS, Accounting, HR, Attendance, Payroll, Settings.
+6. Nothing overflows or wraps badly; the top menu fits one row on a desktop.
+7. Words are plain business language a customer understands, in both languages.
+
+`tools/colours.config.ts` lists the files allowed white or black, each with its reason. Today there are none.
 
 ## Layout
 
@@ -66,6 +80,9 @@ public/
   og-image.png          the picture English link previews show
   og-image-so.png       the picture Somali link previews show
   images/               my photos, and the logos of the places I've worked and studied
+tools/
+  check-colours.ts      bun run check:colours: no white or black colour in the code
+  colours.config.ts     the files allowed white or black, each with its reason
 .github/workflows/
   pages.yml        build and publish to GitHub Pages
 ```
@@ -77,7 +94,7 @@ To change what the site says, edit `content/profile-en.ts` and `content/profile-
 ```bash
 bun install --ignore-scripts
 bun dev                 # http://localhost:3000
-bun run check           # Biome: lint and format
+bun run check           # Biome (lint and format), then the colour check
 bun run typecheck       # route types, then tsc
 bun run build           # static files go to out/
 ```
