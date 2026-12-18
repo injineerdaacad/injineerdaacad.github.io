@@ -37,10 +37,13 @@ export const languageSchema = z.object({
 export type LanguageInput = z.infer<typeof languageSchema>;
 
 // No given or family name: Somali names are patronymic, so the last name isn't a surname.
+// Only the Somali page names the other language's form; the English page never shows the Somali name.
 export const personSchema = z.object({
   name: textSchema,
   alias: textSchema,
-  otherLanguageName: z.object({ label: textSchema, name: textSchema, code: localeCodeSchema }),
+  otherLanguageName: z
+    .object({ label: textSchema, name: textSchema, code: localeCodeSchema })
+    .optional(),
   role: textSchema,
   city: textSchema,
   country: textSchema,

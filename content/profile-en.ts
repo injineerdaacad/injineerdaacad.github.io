@@ -25,11 +25,6 @@ export const profileEn = profileSchema.parse({
   person: {
     name: "Eng. Mohamed Ahmed Yusuf",
     alias: "Engineer Honest",
-    otherLanguageName: {
-      label: "In Somali:",
-      name: "Injineer Maxamed Axmed Yuusuf (Injineer Daacad)",
-      code: "so",
-    },
     role: "Full-Stack, AI & DevOps Engineer",
     city: "Mogadishu",
     country: "Somalia",
@@ -42,7 +37,7 @@ export const profileEn = profileSchema.parse({
   },
   pageTitle: "Eng. Mohamed Ahmed Yusuf (Engineer Honest) · Full-Stack, AI & DevOps · Mogadishu",
   summary:
-    "I'm Eng. Mohamed Ahmed Yusuf (Engineer Honest), a full-stack, AI and DevOps engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the web and mobile apps that use them. In Somali: Injineer Maxamed Axmed Yuusuf (Injineer Daacad).",
+    "I'm Eng. Mohamed Ahmed Yusuf (Engineer Honest), a full-stack, AI and DevOps engineer in Mogadishu, Somalia, and the founder of Kalsooni ICT Solutions. I build ERP systems and the web and mobile apps that use them.",
   intro: [
     "I build business software: ERP systems, their APIs, and the web and mobile apps that use them. I write Python with Flask, and TypeScript with the MERN stack, Next.js and React Native. Most of my work is on the back end: accounting, HR, reports, REST APIs, payments and security.",
     `I founded ${kalsooni.name} to build Kalsooni, a subscription ERP for businesses in Somalia. I also work at ${bulaal.name} as a full-stack, AI and DevOps engineer. Before that I spent a year and a half at ${taskplete.name} on InfinitiERP, as the main developer of its airline and travel agency products.`,
@@ -58,7 +53,10 @@ export const profileEn = profileSchema.parse({
     about:
       "Kalsooni is an ERP that businesses in Somalia pay for by subscription. It starts with accounting, stock, selling and buying. Point of sale, HR and payroll, and fixed assets come next.",
     facts: [
-      { label: "Payments", value: "Mobile wallet and bank, each one confirmed" },
+      {
+        label: "Payments",
+        value: "Cash, bank and mobile money, each recorded with its transaction ID",
+      },
       { label: "Currencies", value: "USD, SOS and SLSH" },
       { label: "Languages", value: "Somali and English" },
     ],

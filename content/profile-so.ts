@@ -61,7 +61,8 @@ export const profileSo = profileSchema.parse({
     facts: [
       {
         label: "Lacag bixinta",
-        value: "Mobile wallet-ka iyo bangiga, mid kasta waa la xaqiijiyaa",
+        value:
+          "Lacag caddaan, bangi iyo lacagta mobile-ka, mid walba lambarka macaamilkeeda ayaa lagu qoraa",
       },
       { label: "Lacagaha", value: "USD, SOS iyo SLSH" },
       { label: "Luqadaha", value: "Soomaali iyo Ingiriisi" },

@@ -18,7 +18,7 @@ It's one page in English at `/` and the same page in Somali at `/so/`, built ahe
 
 Everything it says comes from my CV and `profiles.md` in my career notes, then my GitHub and LinkedIn profiles and my certificates. Names and dates match my other profiles exactly.
 
-My name is written one way in each language, with the title and the nickname: **Eng. Mohamed Ahmed Yusuf (Engineer Honest)** in English and **Injineer Maxamed Axmed Yuusuf (Injineer Daacad)** in Somali. Each page also says the other language's form once, so a search in either finds both. The data for search engines lists the forms without a title too. Both pages link to each other with `hreflang`, and both are in the sitemap.
+My name is written one way in each language, with the title and the nickname: **Eng. Mohamed Ahmed Yusuf (Engineer Honest)** in English and **Injineer Maxamed Axmed Yuusuf (Injineer Daacad)** in Somali. The English page shows only the English form; the Somali page gives the English form once too. The data for search engines lists every form, with and without the title, so a search in either language finds both. Both pages link to each other with `hreflang`, and both are in the sitemap.
 
 ## Stack
 
