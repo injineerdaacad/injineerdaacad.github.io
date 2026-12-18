@@ -1,7 +1,7 @@
 // The calm card of one subject, the coloured tile or logo above its title, and the bordered table.
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { LogoInput } from "@/content/schema";
 import { buildClasses, CARD_CLASS } from "./class-names";
 import { Sentences } from "./sentences";
@@ -84,7 +84,8 @@ export function SectionCard({
   readonly className?: string;
   readonly children?: ReactNode;
 }) {
-  const detailLine = details.filter((detail) => detail !== "").join(DETAIL_SEPARATOR);
+  // Each detail is one inline block, so a narrow card breaks between details, not inside one.
+  const shownDetails = details.filter((detail) => detail !== "");
 
   return (
     <article
@@ -112,13 +113,20 @@ export function SectionCard({
             <p className="text-sm font-medium break-words">{subtitle}</p>
           )}
 
-          {detailLine === "" ? null : (
-            <p className="text-sm break-words text-text-muted">{detailLine}</p>
+          {shownDetails.length === 0 ? null : (
+            <p className="text-sm break-words text-text-muted">
+              {shownDetails.map((detail, index) => (
+                <Fragment key={detail}>
+                  {index === 0 ? null : DETAIL_SEPARATOR}
+                  <span className="inline-block max-w-full">{detail}</span>
+                </Fragment>
+              ))}
+            </p>
           )}
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-4 leading-relaxed">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 leading-relaxed [&_p]:max-w-[72ch] [&>ul]:max-w-[72ch]">
         {description === undefined ? null : (
           <p className="break-words">
             <Sentences>{description}</Sentences>
