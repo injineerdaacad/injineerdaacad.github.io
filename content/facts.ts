@@ -15,7 +15,6 @@ export const SAME_AS = [LINKEDIN_URL, GITHUB_URL, X_URL, FACEBOOK_URL];
 export const PERSON_NAME = "Eng. Mohamed Ahmed Yusuf";
 export const PERSON_ALTERNATE_NAMES = [
   "Mohamed Ahmed Yusuf",
-  "Eng. Honest",
   "Engineer Honest",
   "Injineer Maxamed Axmed Yuusuf",
   "Maxamed Axmed Yuusuf",
