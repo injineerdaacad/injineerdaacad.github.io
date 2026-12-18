@@ -256,7 +256,7 @@ export const profileEn = profileSchema.parse({
       school: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       details: alImra.locality,
-      period: "2013 – 2021",
+      period: "Aug 2013 – Jun 2021",
       isFinished: true,
       notes:
         "I studied at Al-Imra from 2013 to 2021, from primary through secondary school. It gave me a certificate of honour as the best class monitor of 2020–2021.",

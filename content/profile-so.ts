@@ -261,7 +261,7 @@ export const profileSo = profileSchema.parse({
       school: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       details: "Hodan, Muqdisho",
-      period: "2013 – 2021",
+      period: "Ogosto 2013 – Juun 2021",
       isFinished: true,
       notes:
         "Al-Imra ayaan wax ka bartay 2013 ilaa 2021, dugsiga hoose dhexe iyo dugsiga sare. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
