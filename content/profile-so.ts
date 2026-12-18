@@ -264,7 +264,7 @@ export const profileSo = profileSchema.parse({
       period: "2021",
       isFinished: true,
       notes:
-        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kan ugu fiican fasalka 2020–2021.",
+        "Waxaan dugsiga sare ka dhammeeyay Al-Imra sannadkii 2021. Dugsigu wuxuu i siiyay shahaado sharaf, anigoo ahaa kaabaha fasalka ee ugu fiican 2020–2021.",
     },
   ],
   awards: [
@@ -293,7 +293,7 @@ export const profileSo = profileSchema.parse({
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
       notes:
-        "Al-Imra ayaa shahaadadan i siisay, maadaama aan ahaa kan ugu fiican fasalka sannad-dugsiyeedka 2020–2021, oo ahaa sannadkii iigu dambeeyay dugsiga sare.",
+        "Al-Imra ayaa shahaadadan i siisay, anigoo ahaa kaabaha fasalka ee ugu fiican sannad-dugsiyeedka 2020–2021, oo ahaa sannadkii iigu dambeeyay dugsiga sare.",
     },
   ],
   contacts: [

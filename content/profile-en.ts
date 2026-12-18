@@ -259,7 +259,7 @@ export const profileEn = profileSchema.parse({
       period: "2021",
       isFinished: true,
       notes:
-        "I finished secondary school at Al-Imra in 2021. The school gave me a certificate of honour as the best in my class for 2020–2021.",
+        "I finished secondary school at Al-Imra in 2021. The school gave me a certificate of honour as the best class monitor of 2020–2021.",
     },
   ],
   awards: [
@@ -288,7 +288,7 @@ export const profileEn = profileSchema.parse({
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
       issueDate: "2021",
       notes:
-        "Al-Imra gave me this certificate as the best in my class for the 2020–2021 school year, my last year of secondary school.",
+        "Al-Imra gave me this certificate as the best class monitor of the 2020–2021 school year, my last year of secondary school.",
     },
   ],
   contacts: [
