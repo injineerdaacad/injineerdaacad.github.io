@@ -148,7 +148,7 @@ export const profileSo = profileSchema.parse({
       isCurrent: false,
       logo: { ...LOGO_FILES.snu, alt: snu.somaliName },
       summary:
-        "Anigoo la kormeerayo, waxaan ka shaqeeyay nidaamka waxbarashada ee jaamacadda, oo lagu dhisay Flask iyo PostgreSQL. Waxaan sameeyay in ka badan 100 commit. Shaqadayda ugu weyn waxay ahayd habka oggolaanshaha natiijooyinka, si kulliyad kastaa u oggolaato oo u daabacdo natiijooyinkeeda oo keliya. Sidoo kale waxaan tijaabiyay isbeddellada, waxaan qoray dukumentiyada qaybihii aan ka shaqeeyay, waxaanan ka caawiyay hubinta joogtada ah ee Linux iyo deployment-ka Contabo.",
+        "Anigoo la kormeerayo, waxaan ka shaqeeyay nidaamka waxbarashada ee jaamacadda, oo lagu dhisay Flask iyo PostgreSQL. Waxaan sameeyay in ka badan 100 commit. Shaqadayda ugu weyn waxay ahayd habka oggolaanshaha natiijooyinka, si kulliyad kastaa u oggolaato oo u daabacdo natiijooyinka ardaydeeda oo keliya. Sidoo kale waxaan tijaabiyay isbeddellada, waxaan qoray dukumentiyada qaybihii aan ka shaqeeyay, waxaanan ka caawiyay hubinta joogtada ah ee Linux iyo deployment-ka Contabo.",
     },
   ],
   projects: [
@@ -156,11 +156,11 @@ export const profileSo = profileSchema.parse({
       name: "Online Voting System",
       icon: IconKey.vote,
       summary:
-        "Nidaam doorasho oo jaamacadaha loogu talagalay. Wuxuu leeyahay dashboard maamul, app mobile oo lagu codeeyo iyo API ay labadaas wadaagaan.",
+        "Nidaam doorasho oo jaamacadaha loogu talagalay. Wuxuu leeyahay dashboard maamul, app mobile oo ardaydu ku codeeyaan iyo API ay labadaas wadaagaan.",
       points: [
-        "Qof kastaa doorasho kasta hal mar oo keliya ayuu ku codeyn karaa. Xadkaas waxaa ilaaliya database-ka laftiisa.",
+        "Arday kastaa doorasho kasta hal mar oo keliya ayuu ku codeyn karaa. Xadkaas waxaa ilaaliya database-ka laftiisa.",
         "Natiijooyinku waxay si toos ah ugu cusboonaadaan Socket.IO.",
-        "Kaaliye AI ah oo ku jira app-ka codbixinta ayaa marka hore ka jawaaba jawaabo hore loo diyaariyay iyo kuwo doorashadaas gaar u ah. Haddii uusan halkaas jawaab ka helin, wuxuu u gudbaa Gemini, isagoo leh cache iyo xad maalinle ah.",
+        "Kaaliye AI ah oo ku jira app-ka ardayda ayaa marka hore ka jawaaba jawaabo hore loo diyaariyay iyo kuwo doorashadaas gaar u ah. Haddii uusan halkaas jawaab ka helin, wuxuu u gudbaa Gemini, isagoo leh cache iyo xad maalinle ah.",
         "Saddex nooc oo isticmaale ayaa jira, mid kastaa awood u gaar ah ayuu leeyahay.",
         "Wuxuu ku shaqeeyaa Vercel, isagoo Cloudflare ka dambeeya.",
       ],
@@ -169,7 +169,7 @@ export const profileSo = profileSchema.parse({
       links: [
         { kind: LinkKind.code, label: "Code-ka", href: ProjectUrl.ovsCode },
         { kind: LinkKind.live, label: "Dashboard-ka maamulka", href: ProjectUrl.ovsAdmin },
-        { kind: LinkKind.live, label: "App-ka codbixinta (web)", href: ProjectUrl.ovsStudents },
+        { kind: LinkKind.live, label: "App-ka ardayda (web)", href: ProjectUrl.ovsStudents },
       ],
     },
     {
