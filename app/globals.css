@@ -223,9 +223,9 @@
 @layer components {
   /* Each card wears its own tone, so cards side by side never look the same. */
   .card {
-    border: 1px solid color-mix(in srgb, var(--tone, var(--primary)) 25%, var(--border));
+    border: 1px solid color-mix(in srgb, var(--tone, var(--primary)) 45%, var(--border));
     border-radius: 0.75rem;
-    background-color: color-mix(in srgb, var(--tone, var(--primary)) 7%, var(--surface));
+    background-color: color-mix(in srgb, var(--tone, var(--primary)) 18%, var(--surface));
     box-shadow: 0 1px 2px var(--shadow-tint);
     transition-property: translate, border-color, box-shadow;
     transition-duration: var(--duration-base);
@@ -234,7 +234,7 @@
 
   /* Keyboard focus only: a mouse click on a link inside shouldn't leave the card raised. */
   .card:is(:focus-visible, :has(:focus-visible)) {
-    border-color: color-mix(in srgb, var(--tone, var(--primary)) 45%, var(--border));
+    border-color: color-mix(in srgb, var(--tone, var(--primary)) 70%, var(--border));
     box-shadow:
       0 12px 24px -16px var(--shadow-tint),
       0 1px 2px var(--shadow-tint);
@@ -243,7 +243,7 @@
   /* A phone keeps :hover after a tap, so only a real pointer lifts a card. */
   @media (hover: hover) {
     .card:hover {
-      border-color: color-mix(in srgb, var(--tone, var(--primary)) 45%, var(--border));
+      border-color: color-mix(in srgb, var(--tone, var(--primary)) 70%, var(--border));
       box-shadow:
         0 12px 24px -16px var(--shadow-tint),
         0 1px 2px var(--shadow-tint);
