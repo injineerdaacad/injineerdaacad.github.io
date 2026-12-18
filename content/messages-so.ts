@@ -28,7 +28,7 @@ export const messagesSo: Messages = {
     [SectionId.education]: { title: "Waxbarashada", description: "" },
     [SectionId.awards]: {
       title: "Abaalmarinnada",
-      description: "Deeq waxbarasho, shahaadada tababarkayga iyo sharaf aan dugsiga ka helay.",
+      description: "Deeq waxbarasho, laba warqadood oo tababar iyo sharaf aan dugsiga ka helay.",
     },
     [SectionId.contact]: {
       title: "La xiriir",

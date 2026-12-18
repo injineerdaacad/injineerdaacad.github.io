@@ -282,6 +282,15 @@ export const profileEn = profileSchema.parse({
         "For my six months as a full-stack developer intern at Taskplete, from May to October 2025, on both the front end and the back end.",
     },
     {
+      title: "Internship experience letter",
+      icon: IconKey.graduationCap,
+      issuer: snu.name,
+      logo: { ...LOGO_FILES.snu, alt: snu.name },
+      issueDate: "Nov 2026",
+      notes:
+        "SNU's HR director signed this letter for my internship in its ICT Software Section, as a software development intern from February to August 2026.",
+    },
+    {
       title: "Certificate of honour",
       icon: IconKey.award,
       issuer: alImra.name,

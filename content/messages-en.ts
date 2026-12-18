@@ -26,7 +26,7 @@ export const messagesEn = {
     [SectionId.education]: { title: "Education", description: "" },
     [SectionId.awards]: {
       title: "Awards",
-      description: "A scholarship, my internship certificate and a school honour.",
+      description: "A scholarship, two internship letters and a school honour.",
     },
     [SectionId.contact]: {
       title: "Contact",

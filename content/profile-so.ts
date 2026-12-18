@@ -287,6 +287,15 @@ export const profileSo = profileSchema.parse({
         "Waxaa la i siiyay lixdii bilood ee aan Taskplete tababarte ka ahaa, Maajo ilaa Oktoobar 2025. Waxaan ahaa horumariye Full-Stack, front end iyo back end.",
     },
     {
+      title: "Warqadda khibradda tababarka",
+      icon: IconKey.graduationCap,
+      issuer: snu.name,
+      logo: { ...LOGO_FILES.snu, alt: snu.name },
+      issueDate: "Nofembar 2026",
+      notes:
+        "Agaasimaha HR-ka ee SNU ayaa saxiixay warqaddan. Waxay ku saabsan tahay tababarkii aan ka qaatay Qaybta Software-ka ee ICT, Febraayo ilaa Ogosto 2026.",
+    },
+    {
       title: "Shahaado sharaf",
       icon: IconKey.award,
       issuer: alImra.name,
