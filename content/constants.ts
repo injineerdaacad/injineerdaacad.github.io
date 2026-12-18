@@ -12,6 +12,7 @@ export const PROFILE_PHOTO_HEIGHT = 800;
 export const AVATAR_PATH = "/images/avatar.jpg";
 export const CONTENT_ID = "content";
 export const MAILTO_SCHEME = "mailto:";
+export const LIST_SEPARATOR = " · ";
 
 // The same as --primary in globals.css, for the browser's own bar around the page.
 export const THEME_COLOR_LIGHT = "#0f6b5f";

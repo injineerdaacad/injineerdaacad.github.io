@@ -1,6 +1,6 @@
 // The introduction: who I am, my photo, what I build, and where to go from here.
 import { ArrowDown, Mail } from "lucide-react";
-import { type Locale, MAILTO_SCHEME, SectionId } from "@/content/constants";
+import { LIST_SEPARATOR, type Locale, MAILTO_SCHEME, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { CONTAINER_CLASS } from "./class-names";
 import { FactList } from "./fact-list";
@@ -20,20 +20,12 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
     {
       key: "languages",
       label: messages.about.languages,
-      value: person.languages.map((language) => (
-        <span key={language.code} className="block">
-          {language.label}
-        </span>
-      )),
+      value: person.languages.map(({ label }) => label).join(LIST_SEPARATOR),
     },
     {
       key: "now",
       label: messages.about.now,
-      value: now.map((line) => (
-        <span key={line} className="block">
-          {line}
-        </span>
-      )),
+      value: now.join(LIST_SEPARATOR),
     },
   ];
 

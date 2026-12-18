@@ -35,7 +35,7 @@ export const profileSo = profileSchema.parse({
     city: "Muqdisho",
     country: "Soomaaliya",
     languages: [
-      { label: "Soomaali (afka hooyo)", code: "so" },
+      { label: "Soomaali (af hooyo)", code: "so" },
       { label: "Ingiriisi", code: "en" },
     ],
     email: EMAIL,
@@ -49,7 +49,7 @@ export const profileSo = profileSchema.parse({
     "Waxaan dhisaa software ganacsi: nidaamyada ERP, API-yada ka dambeeya, iyo app-yada web iyo mobile ee isticmaala. Luqadaha aan ku shaqeeyo waa Python (Flask) iyo TypeScript (MERN stack, Next.js iyo React Native). Shaqadayda badankeedu waa back end-ka: xisaabaadka, maamulka shaqaalaha, warbixinnada, REST API-yada, lacag bixinta iyo amniga.",
     `Waxaan injineer full-stack iyo DevOps ka ahay ${bulaal.name}. Waxaan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor, sannad iyo bar ayaan ${taskplete.name} uga shaqeeyay InfinitiERP. Waxaan ahaa horumariyaha ugu weyn ee nidaamyadiisa diyaaradaha iyo wakaaladaha safarka.`,
   ],
-  now: [`Aasaasaha, ${kalsooni.name}`, `Injineer Full-Stack iyo DevOps, ${bulaal.name}`],
+  now: [`Aasaasaha ${kalsooni.name}`, `Full-Stack & DevOps, ${bulaal.name}`],
   openTo:
     "Waxaan diyaar u ahay shaqo ku saabsan nidaamyada ERP, SaaS, iyo app-yada full-stack ama AI.",
   kalsooni: {

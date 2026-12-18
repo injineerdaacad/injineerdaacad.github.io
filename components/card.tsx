@@ -2,12 +2,11 @@
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
+import { LIST_SEPARATOR } from "@/content/constants";
 import type { LogoInput } from "@/content/schema";
 import { buildClasses, CARD_CLASS } from "./class-names";
 import { Sentences } from "./sentences";
 import type { ChartTone } from "./tones";
-
-const DETAIL_SEPARATOR = " · ";
 
 // Literal class names, so Tailwind finds each one.
 const SWING_ON = {
@@ -117,7 +116,7 @@ export function SectionCard({
             <p className="text-sm break-words text-text-muted">
               {shownDetails.map((detail, index) => (
                 <Fragment key={detail}>
-                  {index === 0 ? null : DETAIL_SEPARATOR}
+                  {index === 0 ? null : LIST_SEPARATOR}
                   <span className="inline-block max-w-full">{detail}</span>
                 </Fragment>
               ))}
