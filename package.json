@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check": "biome check .",
+    "check": "biome check . && bun tools/check-colours.ts",
+    "check:colours": "bun tools/check-colours.ts",
     "format": "biome check --write .",
     "typecheck": "next typegen && tsc --noEmit"
   },
