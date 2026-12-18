@@ -1,6 +1,6 @@
 // The introduction: who I am, my photo, what I build, and where to go from here.
 import { ArrowDown, Mail } from "lucide-react";
-import { type Locale, MAILTO_SCHEME, SectionId } from "@/content/constants";
+import { LIST_SEPARATOR, type Locale, MAILTO_SCHEME, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { CONTAINER_CLASS } from "./class-names";
 import { FactList } from "./fact-list";
@@ -20,20 +20,12 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
     {
       key: "languages",
       label: messages.about.languages,
-      value: person.languages.map((language) => (
-        <span key={language.code} className="block">
-          {language.label}
-        </span>
-      )),
+      value: person.languages.map(({ label }) => label).join(LIST_SEPARATOR),
     },
     {
       key: "now",
       label: messages.about.now,
-      value: now.map((line) => (
-        <span key={line} className="block">
-          {line}
-        </span>
-      )),
+      value: now.join(LIST_SEPARATOR),
     },
   ];
 
@@ -41,7 +33,7 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
     <section
       id={SectionId.about}
       aria-labelledby={titleId}
-      className={`${CONTAINER_CLASS} grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start`}
+      className={`${CONTAINER_CLASS} grid gap-6 md:grid-cols-[minmax(0,1fr)_16rem] md:items-start lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch lg:gap-x-10`}
     >
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
@@ -49,7 +41,8 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
             id={titleId}
             className="font-display text-3xl leading-tight font-bold break-words sm:text-4xl"
           >
-            {person.name} <span className="text-accent">{`(${person.alias})`}</span>
+            {person.name}{" "}
+            <span className="whitespace-nowrap text-accent">{`(${person.alias})`}</span>
           </h1>
 
           <p className="text-sm text-text-muted">
@@ -63,12 +56,12 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
         </div>
 
         {intro.map((paragraph) => (
-          <p key={paragraph} className="max-w-prose text-base break-words">
+          <p key={paragraph} className="text-base break-words">
             <Sentences>{paragraph}</Sentences>
           </p>
         ))}
 
-        <p className="max-w-prose break-words text-text-muted">{openTo}</p>
+        <p className="break-words text-text-muted">{openTo}</p>
 
         <div className="flex flex-wrap gap-2">
           <LinkButton href={`${MAILTO_SCHEME}${person.email}`} icon={Mail}>
@@ -85,8 +78,9 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4">
-        <ProfilePhoto alt={person.name} />
+      <ProfilePhoto alt={person.name} />
+
+      <div className="min-w-0 md:col-span-2">
         <FactList facts={facts} isFramed />
       </div>
     </section>
