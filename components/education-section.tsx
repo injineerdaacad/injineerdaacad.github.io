@@ -23,15 +23,8 @@ export function EducationSection({ locale }: { readonly locale: Locale }) {
               logo={study.logo}
               tone={findCardTone(sectionIndex + index)}
               className="w-full"
-              meta={
-                <div className="flex flex-col text-sm">
-                  <span className="font-bold break-words">{study.school}</span>
-                  {study.details === "" ? null : (
-                    <span className="break-words text-text-muted">{study.details}</span>
-                  )}
-                  <span className="text-text-muted">{study.period}</span>
-                </div>
-              }
+              subtitle={study.school}
+              details={[study.details, study.period]}
             >
               {study.notes === "" ? null : (
                 <p className="break-words">

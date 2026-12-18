@@ -3,7 +3,7 @@ import { AtSign, BriefcaseBusiness, FolderGit2, Inbox, type LucideIcon, Mail } f
 import { ContactKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
 import { ToneTile } from "./card";
-import { buildClasses, FOCUS_RING } from "./class-names";
+import { buildClasses, CARD_CLASS, FOCUS_RING } from "./class-names";
 import { findSectionIndex, PageSection } from "./page-section";
 import { findCardTone } from "./tones";
 
@@ -32,8 +32,9 @@ export function ContactSection({ locale }: { readonly locale: Locale }) {
               <a
                 href={contact.href}
                 className={buildClasses(
-                  "group/link flex w-full min-w-0 items-center gap-3 rounded-lg border border-s-4 border-s-(--tone) p-4 hover:border-(--tone)",
-                  tone.panel,
+                  "group/link flex w-full min-w-0 items-center gap-3 p-4",
+                  CARD_CLASS,
+                  tone.toneClass,
                   FOCUS_RING,
                 )}
               >

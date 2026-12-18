@@ -23,12 +23,8 @@ export function AwardsSection({ locale }: { readonly locale: Locale }) {
               logo={award.logo}
               tone={findCardTone(sectionIndex + index)}
               className="w-full"
-              meta={
-                <div className="flex flex-col text-sm">
-                  <span className="font-bold break-words">{award.issuer}</span>
-                  <span className="text-text-muted">{award.issueDate}</span>
-                </div>
-              }
+              subtitle={award.issuer}
+              details={[award.issueDate]}
             >
               <p className="break-words">
                 <Sentences>{award.notes}</Sentences>
