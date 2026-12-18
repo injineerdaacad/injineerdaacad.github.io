@@ -13,7 +13,7 @@ const LIST_CLASSES = {
 
 const ITEM_CLASSES = {
   base: "flex min-w-0",
-  lastOfPairs: "md:col-span-2",
+  oddLast: "md:col-span-2",
   third: "lg:col-span-2",
   half: "lg:col-span-3",
 } as const;
@@ -39,7 +39,7 @@ export function findListItemClass(count: number, index: number): string {
 
   return buildClasses(
     ITEM_CLASSES.base,
-    isOddLast && ITEM_CLASSES.lastOfPairs,
+    isOddLast && ITEM_CLASSES.oddLast,
     index >= count - pairedCount ? ITEM_CLASSES.half : ITEM_CLASSES.third,
   );
 }
