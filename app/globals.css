@@ -6,39 +6,41 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #d9eae8;
-  --surface: #e9f6f4;
-  --surface-raised: #ecf8f7;
-  --surface-sunken: #d4e8e5;
-  --border: #c0d8d5;
+  --bg: #c7e3e0;
+  --surface: #d7eeeb;
+  --surface-raised: #dcf1ee;
+  --surface-sunken: #bfddda;
+  --border: #aacac7;
   --border-strong: #678984;
   --text: #123631;
   --text-muted: #3c625d;
   --primary: #0f6b5f;
   --primary-hover: #0b5a50;
   --primary-pressed: #094a42;
-  --on-primary: #f2fbf9;
-  --primary-subtle: #d3e8e5;
+  --on-primary: #d6f2ee;
+  --primary-subtle: #b9dfdb;
   --accent: #9e500a;
   --info: #1f5ea6;
-  --info-subtle: #e6eef8;
+  --info-subtle: #ccdcf2;
   --chart-1: #0f6b5f;
   --chart-2: #9e500a;
   --chart-3: #1f5ea6;
   --chart-4: #676b1e;
   --chart-5: #6b4a9e;
   --shadow-tint: color-mix(in srgb, var(--text) 12%, transparent);
+  /* Set once per theme, so the brand bar's light text doesn't change it. */
+  --ink: var(--text);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #152825;
-  --surface: #1c302e;
-  --surface-raised: #243a38;
-  --surface-sunken: #112220;
+  --bg: #172c29;
+  --surface: #203532;
+  --surface-raised: #273e3b;
+  --surface-sunken: #132623;
   --border: #3d5c58;
   --border-strong: #6c8985;
-  --text: #e3eeec;
+  --text: #d0e7e3;
   --text-muted: #a8bdba;
   --primary: #3db5a2;
   --primary-hover: #5cc6b5;
@@ -54,11 +56,12 @@
   --chart-4: #c3c86a;
   --chart-5: #b9a0ee;
   --shadow-tint: color-mix(in srgb, var(--surface-sunken) 80%, transparent);
+  --ink: var(--text);
 }
 
 :root {
   /* Light in both themes, so logos drawn for white paper still read in dark mode. */
-  --logo-tile: #f2fbf9;
+  --logo-tile: #d9efeb;
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -218,10 +221,11 @@
 }
 
 @layer components {
+  /* Each card wears its own tone, so cards side by side never look the same. */
   .card {
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--tone, var(--primary)) 25%, var(--border));
     border-radius: 0.75rem;
-    background-color: var(--surface);
+    background-color: color-mix(in srgb, var(--tone, var(--primary)) 7%, var(--surface));
     box-shadow: 0 1px 2px var(--shadow-tint);
     transition-property: translate, border-color, box-shadow;
     transition-duration: var(--duration-base);
@@ -270,16 +274,22 @@
 
 /* Mixed with the page's background, which the brand bar doesn't change, so it reads there too. */
 .toned {
+  --tone-ink: color-mix(in srgb, var(--tone) 80%, var(--ink));
   border-color: color-mix(in srgb, var(--tone) 40%, transparent);
   background-color: color-mix(in srgb, var(--tone) 14%, var(--bg));
-  color: var(--tone);
+  color: var(--tone-ink);
 
   &:is(a, button):hover,
   &:is([aria-current="true"], [aria-pressed="true"]) {
-    border-color: var(--tone);
-    background-color: var(--tone);
+    border-color: var(--tone-ink);
+    background-color: var(--tone-ink);
     color: var(--bg);
   }
+}
+
+/* A tone pulled towards the theme's text, so words and icons in it stay readable on tinted surfaces. */
+@utility text-tone {
+  color: color-mix(in srgb, var(--tone) 80%, var(--ink));
 }
 
 @media (prefers-reduced-motion: reduce) {

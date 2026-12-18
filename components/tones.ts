@@ -5,7 +5,7 @@ export type ChartTone = {
 };
 
 const TILE_CLASS =
-  "border border-(--tone)/30 bg-[color-mix(in_srgb,var(--tone)_14%,var(--surface))] text-(--tone)";
+  "border border-(--tone)/30 bg-[color-mix(in_srgb,var(--tone)_14%,var(--surface))] text-tone";
 
 function buildTone(toneClass: string): ChartTone {
   return { toneClass, tile: `${toneClass} ${TILE_CLASS}` };

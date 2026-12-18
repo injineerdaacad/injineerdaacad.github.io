@@ -59,6 +59,7 @@ export type WebsiteInput = z.infer<typeof websiteSchema>;
 
 export const kalsooniSchema = z.object({
   company: textSchema,
+  logo: logoSchema,
   role: textSchema,
   place: textSchema,
   period: textSchema,
@@ -76,6 +77,7 @@ export const highlightSchema = z.object({
   name: textSchema,
   icon: z.enum(IconKey),
   text: textSchema,
+  commits: z.number().int().positive().optional(),
 });
 export type HighlightInput = z.infer<typeof highlightSchema>;
 
@@ -118,8 +120,7 @@ export const studySchema = z.object({
   details: z.string().trim().default(""),
   period: textSchema,
   isFinished: z.boolean(),
-  notes: z.string().trim().default(""),
-  topics: z.array(textSchema).default([]),
+  notes: textSchema,
 });
 export type StudyInput = z.infer<typeof studySchema>;
 

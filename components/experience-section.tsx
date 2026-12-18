@@ -1,4 +1,4 @@
-// Where I've worked, newest first, with the products I built at Taskplete in a table.
+// Where I've worked, newest first, then my part in each area of InfinitiERP in a table.
 import { BriefcaseBusiness, type LucideIcon, Rocket, School } from "lucide-react";
 import { JobKind, type Locale, SectionId } from "@/content/constants";
 import { LOCALIZED_CONTENT } from "@/content/locales";
@@ -6,6 +6,7 @@ import type { Messages } from "@/content/messages-en";
 import type { HighlightInput } from "@/content/schema";
 import { CardTable, SectionCard, ToneTile } from "./card";
 import { CONTENT_ICONS } from "./content-icons";
+import { findListGridClass, LIST_ITEM_CLASS } from "./list-grid";
 import { findSectionIndex, PageSection, toCardId } from "./page-section";
 import { Sentences } from "./sentences";
 import { findCardTone, findChartTone } from "./tones";
@@ -24,8 +25,9 @@ function HighlightTable({
   readonly words: Messages["experience"];
 }) {
   const columns = [
-    { key: "area", label: words.areaColumn, className: "w-1/3" },
+    { key: "area", label: words.areaColumn, className: "w-1/4" },
     { key: "work", label: words.workColumn },
+    { key: "commits", label: words.commitsColumn, className: "w-24" },
   ];
 
   return (
@@ -46,6 +48,8 @@ function HighlightTable({
           <td className="break-words">
             <Sentences>{highlight.text}</Sentences>
           </td>
+
+          <td className="text-end tabular-nums">{highlight.commits}</td>
         </tr>
       ))}
     </CardTable>
@@ -55,12 +59,13 @@ function HighlightTable({
 export function ExperienceSection({ locale }: { readonly locale: Locale }) {
   const { profile, messages } = LOCALIZED_CONTENT[locale];
   const sectionIndex = findSectionIndex(SectionId.experience);
+  const highlights = profile.experience.flatMap((job) => job.highlights);
 
   return (
     <PageSection id={SectionId.experience} locale={locale}>
-      <ol className="flex flex-col gap-4">
+      <ol className={findListGridClass(profile.experience.length)}>
         {profile.experience.map((job, index) => (
-          <li key={job.company}>
+          <li key={job.company} className={LIST_ITEM_CLASS}>
             <SectionCard
               id={toCardId(SectionId.experience, index)}
               title={job.company}
@@ -69,18 +74,19 @@ export function ExperienceSection({ locale }: { readonly locale: Locale }) {
               tone={findCardTone(sectionIndex + index)}
               subtitle={job.role}
               details={[job.period, job.terms]}
-            >
-              <p className="break-words">
-                <Sentences>{job.summary}</Sentences>
-              </p>
-
-              {job.highlights.length === 0 ? null : (
-                <HighlightTable highlights={job.highlights} words={messages.experience} />
-              )}
-            </SectionCard>
+              description={job.summary}
+              className="w-full"
+            />
           </li>
         ))}
       </ol>
+
+      {highlights.length === 0 ? null : (
+        <>
+          <h3 className="font-display text-lg font-semibold">{messages.experience.tableLabel}</h3>
+          <HighlightTable highlights={highlights} words={messages.experience} />
+        </>
+      )}
     </PageSection>
   );
 }
