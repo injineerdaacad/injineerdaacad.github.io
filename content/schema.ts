@@ -60,6 +60,7 @@ export type WebsiteInput = z.infer<typeof websiteSchema>;
 export const kalsooniSchema = z.object({
   company: textSchema,
   role: textSchema,
+  place: textSchema,
   period: textSchema,
   about: textSchema,
   facts: z.array(factSchema).min(1),
