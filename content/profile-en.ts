@@ -154,14 +154,12 @@ export const profileEn = profileSchema.parse({
     {
       name: "Online Voting System",
       icon: IconKey.vote,
-      summary:
-        "An election platform for SNU, with an admin dashboard, a student mobile app and one API behind both.",
+      summary: `An election platform for ${snu.name}, with an admin dashboard, a student mobile app and one API behind both.`,
       points: [
         "The database itself makes sure each student votes only once in an election.",
         "Results update live over Socket.IO.",
-        "The student app's AI assistant tries prepared and election-specific answers first, then asks Gemini, with caching and a daily limit.",
-        "It has three user roles, each with its own access.",
-        "It runs on Vercel behind Cloudflare.",
+        "The student app's AI election assistant answers from prepared and election-specific answers first, then asks Gemini, with caching and a daily limit.",
+        "It has three user roles, each with its own access, and runs on Vercel behind Cloudflare.",
       ],
       isSmall: false,
       stack: ProjectStack.ovs,
@@ -175,11 +173,11 @@ export const profileEn = profileSchema.parse({
       name: "SITS",
       icon: IconKey.bus,
       summary:
-        "The Somali Intercity Transport System. It books bus seats and cargo. It runs on Vercel.",
+        "A bus booking platform for routes, passengers and cargo, with three role-based dashboards. It runs on Vercel.",
       points: [
         "It manages cities, stations, routes and vehicles in one place.",
         "Passenger bookings, cargo bookings and payments share one system.",
-        "Supabase Row Level Security guards each role's dashboard.",
+        "Supabase Row Level Security enforces each role's access in the database.",
       ],
       isSmall: true,
       stack: ProjectStack.sits,
@@ -191,11 +189,11 @@ export const profileEn = profileSchema.parse({
     {
       name: "Livestock Doctor",
       icon: IconKey.heartPulse,
-      summary: `A RAG chatbot for livestock health. It advises farmers in Somali or English. ${DUGSIIYE_EXERCISE}`,
+      summary: `A RAG chatbot that gives farmers livestock health advice in Somali or English. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "It answers from 22 camel, goat, sheep and cattle diseases.",
-        "Gemini embeddings and cosine similarity find the closest one.",
-        "It takes photos, and sends urgent cases to the nearest vet.",
+        "It answers from a knowledge base of 22 camel, goat, sheep and cattle diseases, not from the model alone.",
+        "Gemini embeddings and cosine similarity find the closest disease.",
+        "It takes photos, and points urgent cases to the nearest vet.",
       ],
       isSmall: true,
       stack: ProjectStack.livestockDoctor,
@@ -204,11 +202,10 @@ export const profileEn = profileSchema.parse({
     {
       name: "Price Agent",
       icon: IconKey.tag,
-      summary: `A price comparison agent. It finds real sellers and their prices. ${DUGSIIYE_EXERCISE}`,
+      summary: `A price comparison agent that finds real sellers and their prices. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "A multi-agent pipeline does the work in six stages.",
-        "It understands, searches, verifies, matches, normalises and ranks.",
-        "It checks each result on a real web page before showing it.",
+        "A multi-agent pipeline works in six stages: understand, search, verify, match, normalise and rank.",
+        "It checks each result against a real web page before showing it, so it doesn't make up sellers or prices.",
       ],
       isSmall: true,
       stack: ProjectStack.priceAgent,
