@@ -161,14 +161,12 @@ export const profileSo = profileSchema.parse({
     {
       name: "Online Voting System",
       icon: IconKey.vote,
-      summary:
-        "Nidaam doorasho oo SNU loogu talagalay. Wuxuu leeyahay dashboard maamul, app mobile oo ardaydu ku codeeyaan iyo API ay labadaas wadaagaan.",
+      summary: `Nidaam doorasho oo loogu talagalay ${snu.somaliName}. Wuxuu leeyahay dashboard maamul, app mobile oo ardayda u gaar ah, iyo hal API oo labadaba ka dambeeya.`,
       points: [
-        "Arday kastaa doorasho kasta hal mar oo keliya ayuu ku codeyn karaa. Xadkaas waxaa ilaaliya database-ka laftiisa.",
+        "Database-ka laftiisa ayaa hubiya in arday kastaa doorasho kasta hal mar oo keliya ku codeeyo.",
         "Natiijooyinku waxay si toos ah ugu cusboonaadaan Socket.IO.",
-        "Kaaliyaha AI ee app-ka ardayda wuxuu marka hore ka jawaabaa jawaabo diyaarsan iyo kuwo doorashada gaar u ah. Kadib wuxuu weydiiyaa Gemini, isagoo leh cache iyo xad maalinle ah.",
-        "Saddex nooc oo isticmaale ayaa jira, mid kastaa awood u gaar ah ayuu leeyahay.",
-        "Wuxuu ku shaqeeyaa Vercel, isagoo Cloudflare ka dambeeya.",
+        "App-ka ardayda waxaa ku jira kaaliye doorasho oo AI ah. Marka hore wuxuu ka jawaabaa jawaabo diyaarsan iyo kuwo doorashadaas u gaar ah. Kadib wuxuu weydiiyaa Gemini, isagoo leh cache iyo xad maalinle ah.",
+        "Saddex door oo isticmaale ayaa jira, mid kastaa awood u gaar ah ayuu leeyahay. Wuxuu ku shaqeeyaa Vercel, isagoo Cloudflare ka dambeeya.",
       ],
       isSmall: false,
       stack: ProjectStack.ovs,
@@ -182,11 +180,11 @@ export const profileSo = profileSchema.parse({
       name: "SITS",
       icon: IconKey.bus,
       summary:
-        "Somali Intercity Transport System. Kursi iyo xamuul ayuu ballansadaa. Wuxuu ku shaqeeyaa Vercel.",
+        "Nidaam ballansasho bas oo loogu talagalay waddooyinka, rakaabka iyo xamuulka, oo leh saddex dashboard oo door kasta u gaar ah. Wuxuu ku shaqeeyaa Vercel.",
       points: [
-        "Magaalooyinka, saldhigyada, waddooyinka iyo gaadiidka hal meel.",
-        "Ballansashada rakaabka, xamuulka iyo lacag bixintu waa hal nidaam.",
-        "Supabase Row Level Security ayaa ilaalisa dashboard door kasta.",
+        "Magaalooyinka, saldhigyada, waddooyinka iyo gaadiidka hal meel ayuu ku maamulaa.",
+        "Ballansashada rakaabka, ballansashada xamuulka iyo lacag bixintu hal nidaam ayay wadaagaan.",
+        "Awoodda door kasta waxaa database-ka dhexdiisa ku ilaaliya Supabase Row Level Security.",
       ],
       isSmall: true,
       stack: ProjectStack.sits,
@@ -198,11 +196,11 @@ export const profileSo = profileSchema.parse({
     {
       name: "Livestock Doctor",
       icon: IconKey.heartPulse,
-      summary: `Chatbot RAG, caafimaadka xoolaha. Soomaali ama Ingiriisi ayuu ku taliyaa. ${DUGSIIYE_EXERCISE}`,
+      summary: `Chatbot RAG ah oo xoolo-dhaqatada kula taliya caafimaadka xoolaha, af Soomaali ama Ingiriisi. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Wuxuu ka jawaabaa 22 cudur oo geela, riyaha, idaha iyo lo'da.",
-        "Gemini embeddings iyo cosine similarity ayaa cudurka hela.",
-        "Sawir ayuu aqbalaa, degdegna dhakhtarka u dhow u diraa.",
+        "Wuxuu ka jawaabaa kayd aqooneed oo leh 22 cudur oo ku dhaca geela, riyaha, idaha iyo lo'da. Kuma tiirsana model-ka oo keliya.",
+        "Gemini embeddings iyo cosine similarity ayaa hela cudurka ugu shabbaha.",
+        "Sawirro ayuu aqbalaa, xaaladaha degdegga ahna wuxuu u tilmaamaa dhakhtarka xoolaha ee ugu dhow.",
       ],
       isSmall: true,
       stack: ProjectStack.livestockDoctor,
@@ -211,11 +209,10 @@ export const profileSo = profileSchema.parse({
     {
       name: "Price Agent",
       icon: IconKey.tag,
-      summary: `Agent isbarbardhiga qiimaha alaabta. Iibiyeyaal dhab ah ayuu qiimo ka helaa. ${DUGSIIYE_EXERCISE}`,
+      summary: `Agent isbarbardhiga qiimaha, oo hela iibiyeyaal dhab ah iyo qiimahooda. ${DUGSIIYE_EXERCISE}`,
       points: [
-        "Pipeline multi-agent ah ayaa shaqada ku qabta lix marxaladood.",
-        "Fahan, raadin, hubin, isku-aadin, habayn iyo kala-horreysiin.",
-        "Natiijo kasta bog dhab ah ayuu ku hubiyaa intuusan muujin.",
+        "Pipeline multi-agent ah ayaa ku shaqeeya lix marxaladood: fahan, raadin, hubin, isku-aadin, habayn iyo kala-horreysiin.",
+        "Natiijo kasta bog web oo dhab ah ayuu ku hubiyaa intuusan muujin. Sidaas darteed ma sameeyo iibiyeyaal ama qiimo aan jirin.",
       ],
       isSmall: true,
       stack: ProjectStack.priceAgent,
