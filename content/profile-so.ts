@@ -101,7 +101,7 @@ export const profileSo = profileSchema.parse({
     {
       kind: JobKind.employee,
       company: taskplete.name,
-      role: "Horumariye Full-Stack, InfinitiERP",
+      role: "Horumariye Full-Stack iyo DevOps, InfinitiERP",
       period: "May 2025 – Okt 2026",
       terms: "Tababarte, kadib waqti buuxa · Xafiis iyo guri",
       isCurrent: false,
@@ -263,7 +263,7 @@ export const profileSo = profileSchema.parse({
       icon: IconKey.school,
       school: alImra.name,
       logo: { ...LOGO_FILES.alImra, alt: alImra.name },
-      details: "Hodan, Muqdisho",
+      details: "Taleex, Hodan, Muqdisho",
       period: "Ogs 2013 – Jun 2021",
       isFinished: true,
       notes: "Siddeed sano ayaan halkan ku bartay. Waxaan ahaa kaabihii ugu fiicnaa.",

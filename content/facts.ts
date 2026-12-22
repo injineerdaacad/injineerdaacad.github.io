@@ -42,7 +42,7 @@ export const Organisation = {
     url: "https://snu.edu.so",
   },
   dugsiiye: { name: "Dugsiiye", url: "https://dugsiiye.com" },
-  alImra: { name: "Al-Imra Primary & Secondary School", locality: "Hodan, Mogadishu" },
+  alImra: { name: "Al-Imra Primary & Secondary School", locality: "Taleex, Hodan, Mogadishu" },
 } as const;
 
 export const DEGREE_NAME = "BSc in Computer Science";
