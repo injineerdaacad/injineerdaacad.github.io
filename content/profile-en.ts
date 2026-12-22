@@ -94,7 +94,7 @@ export const profileEn = profileSchema.parse({
     {
       kind: JobKind.employee,
       company: taskplete.name,
-      role: "Full-Stack Developer, InfinitiERP",
+      role: "Full-Stack & DevOps Developer, InfinitiERP",
       period: "May 2025 – Oct 2026",
       terms: "Intern, then full-time · Hybrid",
       isCurrent: false,
