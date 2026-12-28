@@ -46,7 +46,7 @@ export function ToneTile({
 }
 
 // Multiply turns a logo's white paper into the tile's colour, so it sits on the tile cleanly.
-export function LogoTile({ logo }: { readonly logo: LogoInput }) {
+function LogoTile({ logo }: { readonly logo: LogoInput }) {
   return (
     <span className="isolate inline-flex h-12 shrink-0 items-center self-start rounded-lg border border-border bg-logo-tile px-2">
       <Image

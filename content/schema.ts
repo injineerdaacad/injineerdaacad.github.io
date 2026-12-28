@@ -7,19 +7,19 @@ const httpsUrlSchema = z.url({ protocol: /^https$/ });
 const mailtoSchema = z.string().regex(/^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/);
 const logoPathSchema = z.string().regex(/^\/images\/logos\/[a-z0-9-]+\.(?:png|jpg|svg)$/);
 
-export const linkSchema = z.object({
+const linkSchema = z.object({
   kind: z.enum(LinkKind),
   label: textSchema,
   href: httpsUrlSchema,
 });
 export type LinkInput = z.infer<typeof linkSchema>;
 
-export const factSchema = z.object({
+const factSchema = z.object({
   label: textSchema,
   value: textSchema,
 });
 
-export const logoSchema = z.object({
+const logoSchema = z.object({
   src: logoPathSchema,
   alt: textSchema,
   width: z.number().int().positive(),
@@ -29,14 +29,14 @@ export type LogoInput = z.infer<typeof logoSchema>;
 
 const localeCodeSchema = z.string().regex(/^[a-z]{2}$/);
 
-export const languageSchema = z.object({
+const languageSchema = z.object({
   label: textSchema,
   code: localeCodeSchema,
 });
 
 // No given or family name: Somali names are patronymic, so the last name isn't a surname.
 // Only the Somali page names the other language's form; the English page never shows the Somali name.
-export const personSchema = z.object({
+const personSchema = z.object({
   name: textSchema,
   alias: textSchema,
   otherLanguageName: z
@@ -50,13 +50,13 @@ export const personSchema = z.object({
   handle: textSchema,
 });
 
-export const websiteSchema = z.object({
+const websiteSchema = z.object({
   label: textSchema,
   href: httpsUrlSchema,
   isLive: z.boolean(),
 });
 
-export const kalsooniSchema = z.object({
+const kalsooniSchema = z.object({
   company: textSchema,
   logo: logoSchema,
   role: textSchema,
@@ -71,7 +71,7 @@ export const kalsooniSchema = z.object({
   website: websiteSchema,
 });
 
-export const highlightSchema = z.object({
+const highlightSchema = z.object({
   name: textSchema,
   icon: z.enum(IconKey),
   text: textSchema,
@@ -79,7 +79,7 @@ export const highlightSchema = z.object({
 });
 export type HighlightInput = z.infer<typeof highlightSchema>;
 
-export const jobSchema = z.object({
+const jobSchema = z.object({
   kind: z.enum(JobKind),
   company: textSchema,
   role: textSchema,
@@ -91,7 +91,7 @@ export const jobSchema = z.object({
   highlights: z.array(highlightSchema).default([]),
 });
 
-export const projectSchema = z.object({
+const projectSchema = z.object({
   name: textSchema,
   icon: z.enum(IconKey),
   summary: textSchema,
@@ -102,13 +102,13 @@ export const projectSchema = z.object({
 });
 export type ProjectInput = z.infer<typeof projectSchema>;
 
-export const skillGroupSchema = z.object({
+const skillGroupSchema = z.object({
   name: textSchema,
   icon: z.enum(IconKey),
   items: z.array(textSchema).min(1),
 });
 
-export const studySchema = z.object({
+const studySchema = z.object({
   title: textSchema,
   icon: z.enum(IconKey),
   school: textSchema,
@@ -119,7 +119,7 @@ export const studySchema = z.object({
   notes: textSchema,
 });
 
-export const awardSchema = z.object({
+const awardSchema = z.object({
   title: textSchema,
   icon: z.enum(IconKey),
   issuer: textSchema,
@@ -128,7 +128,7 @@ export const awardSchema = z.object({
   notes: textSchema,
 });
 
-export const contactSchema = z.object({
+const contactSchema = z.object({
   kind: z.enum(ContactKind),
   label: textSchema,
   value: textSchema,

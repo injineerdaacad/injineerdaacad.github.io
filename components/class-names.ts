@@ -15,7 +15,7 @@ export const SEGMENTED_CLASS =
 
 export const SEGMENT_CLASS = `toned inline-flex h-7 shrink-0 items-center justify-center gap-1.5 rounded-sm border px-3 text-sm font-semibold whitespace-nowrap [&_svg]:size-4 ${FOCUS_RING}`;
 
-export const BUTTON_CLASS = `inline-flex min-h-9 max-w-full items-center justify-center gap-2 rounded-md border px-4 py-1.5 text-sm font-semibold active:scale-98 [&_svg]:size-4 [&_svg]:shrink-0 ${FOCUS_RING}`;
+const BUTTON_CLASS = `inline-flex min-h-9 max-w-full items-center justify-center gap-2 rounded-md border px-4 py-1.5 text-sm font-semibold active:scale-98 [&_svg]:size-4 [&_svg]:shrink-0 ${FOCUS_RING}`;
 
 export const PRIMARY_BUTTON_CLASS = `${BUTTON_CLASS} border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover`;
 
