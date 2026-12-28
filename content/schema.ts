@@ -18,7 +18,6 @@ export const factSchema = z.object({
   label: textSchema,
   value: textSchema,
 });
-export type FactInput = z.infer<typeof factSchema>;
 
 export const logoSchema = z.object({
   src: logoPathSchema,
@@ -34,7 +33,6 @@ export const languageSchema = z.object({
   label: textSchema,
   code: localeCodeSchema,
 });
-export type LanguageInput = z.infer<typeof languageSchema>;
 
 // No given or family name: Somali names are patronymic, so the last name isn't a surname.
 // Only the Somali page names the other language's form; the English page never shows the Somali name.
@@ -51,14 +49,12 @@ export const personSchema = z.object({
   email: z.email(),
   handle: textSchema,
 });
-export type PersonInput = z.infer<typeof personSchema>;
 
 export const websiteSchema = z.object({
   label: textSchema,
   href: httpsUrlSchema,
   isLive: z.boolean(),
 });
-export type WebsiteInput = z.infer<typeof websiteSchema>;
 
 export const kalsooniSchema = z.object({
   company: textSchema,
@@ -74,7 +70,6 @@ export const kalsooniSchema = z.object({
   stackNote: textSchema,
   website: websiteSchema,
 });
-export type KalsooniInput = z.infer<typeof kalsooniSchema>;
 
 export const highlightSchema = z.object({
   name: textSchema,
@@ -95,7 +90,6 @@ export const jobSchema = z.object({
   summary: textSchema,
   highlights: z.array(highlightSchema).default([]),
 });
-export type JobInput = z.infer<typeof jobSchema>;
 
 export const projectSchema = z.object({
   name: textSchema,
@@ -113,7 +107,6 @@ export const skillGroupSchema = z.object({
   icon: z.enum(IconKey),
   items: z.array(textSchema).min(1),
 });
-export type SkillGroupInput = z.infer<typeof skillGroupSchema>;
 
 export const studySchema = z.object({
   title: textSchema,
@@ -125,7 +118,6 @@ export const studySchema = z.object({
   isFinished: z.boolean(),
   notes: textSchema,
 });
-export type StudyInput = z.infer<typeof studySchema>;
 
 export const awardSchema = z.object({
   title: textSchema,
@@ -135,7 +127,6 @@ export const awardSchema = z.object({
   issueDate: textSchema,
   notes: textSchema,
 });
-export type AwardInput = z.infer<typeof awardSchema>;
 
 export const contactSchema = z.object({
   kind: z.enum(ContactKind),
@@ -143,7 +134,6 @@ export const contactSchema = z.object({
   value: textSchema,
   href: z.union([httpsUrlSchema, mailtoSchema]),
 });
-export type ContactInput = z.infer<typeof contactSchema>;
 
 export const profileSchema = z.object({
   person: personSchema,
