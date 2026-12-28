@@ -36,7 +36,7 @@ const CARD_TONES: readonly ChartTone[] = [
   buildTone("[--tone:color-mix(in_srgb,var(--chart-1),var(--chart-5))]"),
 ];
 
-// Items side by side in a row never share a colour (the owner's design rule).
+// Items side by side in a row never share a colour.
 export function findChartTone(index: number): ChartTone {
   return ROW_TONES[index % ROW_TONES.length] ?? CHART_TONES[1];
 }

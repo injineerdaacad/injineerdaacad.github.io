@@ -19,7 +19,7 @@ const GitHubHeader = {
 
 const GitHubField = { stars: "stargazers_count", pushedAt: "pushed_at" } as const;
 
-// Mogadishu's day, not the build server's; short English months in both languages (owner's rule).
+// Mogadishu's day, not the build server's; short English months in both languages.
 const DATE_PARTS_FORMAT = new Intl.DateTimeFormat("en", {
   timeZone: "Africa/Mogadishu",
   day: "2-digit",

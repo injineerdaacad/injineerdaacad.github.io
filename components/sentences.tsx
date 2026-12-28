@@ -1,4 +1,4 @@
-// A description with each sentence on its own line, as the owner's other sites show text.
+// A description with each sentence on its own line.
 import type { ReactNode } from "react";
 import { DEFAULT_LOCALE } from "@/content/constants";
 
@@ -11,7 +11,7 @@ function listSentences(text: string): string[] {
   );
 }
 
-// A sentence a line reads at a glance where one block didn't (the owner's design rule).
+// A sentence a line reads at a glance where one block didn't.
 export function Sentences({ children }: { readonly children: ReactNode }) {
   if (typeof children !== "string") return children;
 

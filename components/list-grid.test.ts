@@ -31,7 +31,7 @@ function listRowLengths(count: number, columns: number): number[] {
   return rows;
 }
 
-test("rows from 1280 px up are what the owner asked for", () => {
+test("rows from 1280 px up fill by count, with no card alone on a row", () => {
   const expected: Record<number, number[]> = {
     1: [1],
     2: [2],
