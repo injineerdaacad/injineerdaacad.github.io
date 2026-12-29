@@ -129,7 +129,7 @@ export const profileEn = profileSchema.parse({
         {
           name: "Security",
           icon: IconKey.shield,
-          text: "2FA/OTP, forced password changes, rate limiting, reCAPTCHA, sign-in audit logs and IP blocking, and a fix for an open-redirect vulnerability.",
+          text: "MFA/OTP, forced password changes, rate limiting, reCAPTCHA, sign-in audit logs and IP blocking, and a fix for an open-redirect vulnerability.",
         },
         {
           name: "Backups and deployment",

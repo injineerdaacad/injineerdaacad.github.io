@@ -145,6 +145,6 @@ export const SkillItems = {
     "Railway",
     "VPS deployment",
   ],
-  security: ["JWT", "RBAC", "2FA/OTP", "Rate limiting", "reCAPTCHA", "Audit logs", "IP blocking"],
+  security: ["JWT", "RBAC", "MFA/OTP", "Rate limiting", "reCAPTCHA", "Audit logs", "IP blocking"],
   integrations: ["WaafiPay", "WhatsApp", "SMS", "Email", "Cloudinary"],
 } as const;

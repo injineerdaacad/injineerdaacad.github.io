@@ -62,7 +62,7 @@ export const profileSo = profileSchema.parse({
       {
         label: "Lacag bixinta",
         value:
-          "Lacag caddaan, bangi iyo lacagta mobile-ka, mid walba lambarka macaamilkeeda ayaa lagu qoraa",
+          "Lacag caddaan, bangi iyo lacagta moobaylka, mid walba lambarka macaamilkeeda ayaa lagu qoraa",
       },
       { label: "Lacagaha", value: "USD, SOS iyo SLSH" },
       { label: "Luqadaha", value: "Ingiriisi iyo Soomaali" },
@@ -113,7 +113,7 @@ export const profileSo = profileSchema.parse({
           name: "AMS (diyaaradaha)",
           icon: IconKey.plane,
           commits: 277,
-          text: "Horumariyaha ugu weyn ayaan ahaa. Jadwalka duullimaadyada, qiimaha tigidhada, ballansashada, daabacaadda tigidhada, lacag celinta iyo liiska rakaabka duullimaadka. Sidoo kale REST API nuqullo (versions) iyo Swagger docs leh, oo loo sameeyay app-ka ballansashada ee mobile-ka.",
+          text: "Horumariyaha ugu weyn ayaan ahaa. Jadwalka duullimaadyada, qiimaha tigidhada, ballansashada, daabacaadda tigidhada, lacag celinta iyo liiska rakaabka duullimaadka. Sidoo kale REST API nuqullo (versions) iyo Swagger docs leh, oo loo sameeyay app-ka ballansashada ee moobaylka.",
         },
         {
           name: "TAMS (wakaaladaha safarka)",
@@ -136,7 +136,7 @@ export const profileSo = profileSchema.parse({
         {
           name: "Amniga",
           icon: IconKey.shield,
-          text: "2FA/OTP, ku qasbidda beddelka furaha sirta, rate limiting, reCAPTCHA, diiwaanka soo gelidda iyo xannibaadda IP. Sidoo kale waxaan xiray dalool amni oo open-redirect ah.",
+          text: "MFA/OTP, ku qasbidda beddelka furaha sirta, rate limiting, reCAPTCHA, diiwaanka soo gelidda iyo xannibaadda IP. Sidoo kale waxaan xiray dalool amni oo open-redirect ah.",
         },
         {
           name: "Kaydka iyo deployment-ka",
@@ -227,7 +227,7 @@ export const profileSo = profileSchema.parse({
     },
     { name: "Back end", icon: IconKey.server, items: SkillItems.backEnd },
     { name: "Front end", icon: IconKey.layout, items: SkillItems.frontEnd },
-    { name: "Mobile", icon: IconKey.smartphone, items: SkillItems.mobile },
+    { name: "Moobayl", icon: IconKey.smartphone, items: SkillItems.mobile },
     { name: "Database-yada", icon: IconKey.database, items: SkillItems.databases },
     { name: "AI", icon: IconKey.sparkles, items: SkillItems.ai },
     { name: "DevOps", icon: IconKey.cloud, items: SkillItems.devOps },
