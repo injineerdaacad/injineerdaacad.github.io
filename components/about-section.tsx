@@ -41,8 +41,7 @@ export function AboutSection({ locale }: { readonly locale: Locale }) {
             id={titleId}
             className="font-display text-3xl leading-tight font-bold break-words sm:text-4xl"
           >
-            {person.name}{" "}
-            <span className="whitespace-nowrap text-accent">{`(${person.alias})`}</span>
+            {person.name}
           </h1>
 
           {person.otherLanguageName === undefined ? null : (
