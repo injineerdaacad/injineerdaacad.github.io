@@ -11,10 +11,10 @@ export const KALSOONI_EMAIL = "info@kalsooni.com";
 
 export const SAME_AS = [LINKEDIN_URL, GITHUB_URL, X_URL, FACEBOOK_URL];
 
-// The owner's name rule: shown with the title everywhere, in each page's language, never a fourth name.
-export const PERSON_NAME = "Eng. Mohamed Ahmed Yusuf";
+// The owner's name rule: the name alone, with no title or nickname, in each page's language, never a fourth name.
+export const PERSON_NAME = "Mohamed Ahmed Yusuf";
 export const PERSON_ALTERNATE_NAMES = [
-  "Mohamed Ahmed Yusuf",
+  "Eng. Mohamed Ahmed Yusuf",
   "Engineer Honest",
   "Injineer Maxamed Axmed Yuusuf",
   "Maxamed Axmed Yuusuf",

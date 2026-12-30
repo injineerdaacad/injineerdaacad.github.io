@@ -23,11 +23,10 @@ const DUGSIIYE_EXERCISE = "Waa layli AI engineering ee Dugsiiye.";
 
 export const profileSo = profileSchema.parse({
   person: {
-    name: "Injineer Maxamed Axmed Yuusuf",
-    alias: "Injineer Daacad",
+    name: "Maxamed Axmed Yuusuf",
     otherLanguageName: {
       label: "Af Ingiriisi:",
-      name: "Eng. Mohamed Ahmed Yusuf (Engineer Honest)",
+      name: "Mohamed Ahmed Yusuf",
       code: "en",
     },
     role: "Injineer Full-Stack, AI iyo DevOps",
@@ -40,10 +39,9 @@ export const profileSo = profileSchema.parse({
     email: EMAIL,
     handle: HANDLE,
   },
-  pageTitle:
-    "Injineer Maxamed Axmed Yuusuf (Injineer Daacad) · Full-Stack, AI iyo DevOps · Muqdisho",
+  pageTitle: "Maxamed Axmed Yuusuf · Full-Stack, AI iyo DevOps · Muqdisho",
   summary:
-    "Magacaygu waa Injineer Maxamed Axmed Yuusuf (Injineer Daacad). Waxaan ahay injineer Full-Stack, AI iyo DevOps ah oo ku nool Muqdisho, Soomaaliya. Waxaan aasaasay Kalsooni ICT Solutions, waxaanan dhisaa nidaamyada ERP iyo app-yada web iyo mobile ee isticmaala. Af Ingiriisi: Eng. Mohamed Ahmed Yusuf (Engineer Honest).",
+    "Magacaygu waa Maxamed Axmed Yuusuf. Waxaan ahay injineer Full-Stack, AI iyo DevOps ah oo ku nool Muqdisho, Soomaaliya. Waxaan aasaasay Kalsooni ICT Solutions, waxaanan dhisaa nidaamyada ERP iyo app-yada web iyo mobile ee isticmaala. Af Ingiriisi: Mohamed Ahmed Yusuf.",
   intro: [
     "Waxaan dhisaa software ganacsi: nidaamyada ERP, API-yada ka dambeeya, iyo app-yada web iyo mobile ee isticmaala. Luqadaha aan ku shaqeeyo waa Python (Flask) iyo TypeScript (MERN stack, Next.js iyo React Native). Shaqadayda badankeedu waa back end-ka: xisaabaadka, maamulka shaqaalaha, warbixinnada, REST API-yada, lacag bixinta iyo amniga.",
     `Waxaan injineer full-stack, AI iyo DevOps ka ahay ${bulaal.name}. Waxaan aasaasay ${kalsooni.name} si aan u dhiso Kalsooni, ERP ganacsiyada Soomaaliya loo iibiyo qaab subscription ah. Intaas ka hor, sannad iyo bar ayaan ${taskplete.name} uga shaqeeyay InfinitiERP. Waxaan ahaa horumariyaha ugu weyn ee nidaamyadiisa diyaaradaha iyo wakaaladaha safarka.`,

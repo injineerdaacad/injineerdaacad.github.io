@@ -37,7 +37,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
               <span className="font-display text-lg leading-tight font-bold break-words">
                 {profile.person.name}
               </span>
-              <span className="text-sm font-semibold">{profile.person.alias}</span>
+              <span className="text-sm font-semibold">{profile.person.role}</span>
             </span>
           </a>
 

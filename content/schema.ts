@@ -40,7 +40,6 @@ export type LanguageInput = z.infer<typeof languageSchema>;
 // Only the Somali page names the other language's form; the English page never shows the Somali name.
 export const personSchema = z.object({
   name: textSchema,
-  alias: textSchema,
   otherLanguageName: z
     .object({ label: textSchema, name: textSchema, code: localeCodeSchema })
     .optional(),
